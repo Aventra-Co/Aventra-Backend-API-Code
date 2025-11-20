@@ -1,0 +1,1974 @@
+{
+	"info": {
+		"_postman_id": "e48160ab-c28b-436b-976e-65ea08be4c71",
+		"name": "Boat App API User Side",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47214277",
+		"_collection_link": "https://apis22-6705.postman.co/workspace/apis-Workspace~b1c89d3b-f804-4f26-81ec-aa37c698a9fb/collection/40328069-e48160ab-c28b-436b-976e-65ea08be4c71?action=share&source=collection_link&creator=47214277"
+	},
+	"item": [
+		{
+			"name": "sign_up",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var template = `\r",
+							"<style type=\"text/css\">\r",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}\r",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}\r",
+							"    .tftable tr {background-color:#ffffff;}\r",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}\r",
+							"    .tftable tr:hover {background-color:#e0ffff;}\r",
+							"</style>\r",
+							"\r",
+							"<table class=\"tftable\" border=\"1\">\r",
+							"    <tr>\r",
+							"        <th>Field</th>\r",
+							"        <th>Value</th>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Success</td>\r",
+							"        <td>{{response.success}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Message</td>\r",
+							"        <td>{{response.msg.[0]}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>User ID</td>\r",
+							"        <td>{{response.userDataArray.user_id}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Login Type</td>\r",
+							"        <td>{{response.userDataArray.login_type}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Email</td>\r",
+							"        <td>{{response.userDataArray.email}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Name</td>\r",
+							"        <td>{{response.userDataArray.name}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>First Name</td>\r",
+							"        <td>{{response.userDataArray.f_name}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Last Name</td>\r",
+							"        <td>{{response.userDataArray.l_name}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Date of Birth</td>\r",
+							"        <td>{{response.userDataArray.dob}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Age</td>\r",
+							"        <td>{{response.userDataArray.age}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Mobile</td>\r",
+							"        <td>{{response.userDataArray.mobile}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Bio</td>\r",
+							"        <td>{{response.userDataArray.bio}}</td>\r",
+							"    </tr>\r",
+							"</table>\r",
+							"`;\r",
+							"\r",
+							"function constructVisualizerPayload() {\r",
+							"    return { response: pm.response.json() }\r",
+							"}\r",
+							"\r",
+							"pm.visualizer.set(template, constructVisualizerPayload());"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "f_name",
+							"value": "john",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "doe",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "email",
+							"value": "uploadingapp.youngdecade@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "8888888888",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "password",
+							"value": "123456",
+							"description": " 1 = user ,",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "dob",
+							"value": "2009-07-09",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "city_id",
+							"value": "12",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "country_id",
+							"value": "3",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "user_type",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "player_id",
+							"value": "123456",
+							"type": "text"
+						},
+						{
+							"key": "device_type",
+							"value": "ios",
+							"type": "text"
+						},
+						{
+							"key": "login_type",
+							"value": "apple",
+							"description": "app,google,apple,facebook",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}sign_up",
+					"host": [
+						"{{API_URL}}sign_up"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "otp_verify",
+			"request": {
+				"auth": {
+					"type": "jwt",
+					"jwt": [
+						{
+							"key": "algorithm",
+							"value": "HS256",
+							"type": "string"
+						},
+						{
+							"key": "isSecretBase64Encoded",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "payload",
+							"value": "{}",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "queryParamKey",
+							"value": "token",
+							"type": "string"
+						},
+						{
+							"key": "header",
+							"value": "{}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "12",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "104",
+							"type": "text"
+						},
+						{
+							"key": "otp",
+							"value": "123456",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}otp_verify",
+					"host": [
+						"{{API_URL}}otp_verify"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "otp_resend",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "2",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}otp_resend",
+					"host": [
+						"{{API_URL}}otp_resend"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot_password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "mobile",
+							"value": "25002500",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}forgot_password",
+					"host": [
+						"{{API_URL}}forgot_password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot_password_resend_otp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "mobile",
+							"value": "7878787879",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}forgot_password_resend_otp",
+					"host": [
+						"{{API_URL}}forgot_password_resend_otp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot_password_otp_verify",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "otp",
+							"value": "123456",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}forgot_password_otp_verify",
+					"host": [
+						"{{API_URL}}forgot_password_otp_verify"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot_change_password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "new_password",
+							"value": "1234567",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}forgot_change_password",
+					"host": [
+						"{{API_URL}}forgot_change_password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "change_password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "110",
+							"type": "text"
+						},
+						{
+							"key": "new_password",
+							"value": "1234567",
+							"type": "text"
+						},
+						{
+							"key": "current_password",
+							"value": "123456",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}change_password",
+					"host": [
+						"{{API_URL}}change_password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete_user_account",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "12",
+							"type": "text"
+						},
+						{
+							"key": "reason",
+							"value": "just delete",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}delete_user_account",
+					"host": [
+						"{{API_URL}}delete_user_account"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "sign_in",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWJqZWN0IjoyNTAwMjUwMCwiaWF0IjoxNzM3MDAyNzg5fQ.Hkjsg0X2_NFgotMpTZvcrZQDhr_lCFtZ7ZQxuE_P1h8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "email",
+							"value": "steve@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "123456",
+							"type": "text"
+						},
+						{
+							"key": "device_type",
+							"value": "android",
+							"type": "text"
+						},
+						{
+							"key": "player_id",
+							"value": "123456",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}sign_in",
+					"host": [
+						"{{API_URL}}sign_in"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "home_page_api",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}home_page_api?user_id=243",
+					"host": [
+						"{{API_URL}}home_page_api"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "243"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "view_all_destinations",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}view_all_destinations?user_id=106",
+					"host": [
+						"{{API_URL}}view_all_destinations"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "106"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "view_all_boats",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}view_all_boats?user_id=106",
+					"host": [
+						"{{API_URL}}view_all_boats"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "106"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_trip_according_boat",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_trip_according_boat?user_id=9&boat_id=1",
+					"host": [
+						"{{API_URL}}fetch_trip_according_boat"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "9"
+						},
+						{
+							"key": "boat_id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_trip_according_destination_activity",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_trip_according_destination_activity?user_id=0&destination_id=1&activity=2",
+					"host": [
+						"{{API_URL}}fetch_trip_according_destination_activity"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "0"
+						},
+						{
+							"key": "destination_id",
+							"value": "1"
+						},
+						{
+							"key": "activity",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_country_list",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_country_list",
+					"host": [
+						"{{API_URL}}fetch_country_list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_country_list Copy",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}get_all_content",
+					"host": [
+						"{{API_URL}}get_all_content"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_city_by_country",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_city_by_country?country_id=1",
+					"host": [
+						"{{API_URL}}fetch_city_by_country"
+					],
+					"query": [
+						{
+							"key": "country_id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_trip_addon",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}get_trip_addon?user_id=243&trip_id=1",
+					"host": [
+						"{{API_URL}}get_trip_addon"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "243"
+						},
+						{
+							"key": "trip_id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "contact_us",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "name",
+							"value": "new",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": " harry@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "hiiiii",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}contact_us",
+					"host": [
+						"{{API_URL}}contact_us"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "view_trip_by_id",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}view_trip_by_id?user_id=243&trip_id=39",
+					"host": [
+						"{{API_URL}}view_trip_by_id"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "243"
+						},
+						{
+							"key": "trip_id",
+							"value": "39"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_food_category",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "name",
+							"value": "new",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": " harry@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "hiiiii",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}get_all_food_category",
+					"host": [
+						"{{API_URL}}get_all_food_category"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check_coupon_discount",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "name",
+							"value": "new",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "email",
+							"value": " harry@mailinator.com",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "message",
+							"value": "hiiiii",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}check_coupon_discount?user_id=106&coupon_code=8QBKBZPV&trip_id=172",
+					"host": [
+						"{{API_URL}}check_coupon_discount"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "106"
+						},
+						{
+							"key": "coupon_code",
+							"value": "8QBKBZPV"
+						},
+						{
+							"key": "trip_id",
+							"value": "172"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_food_by_category_id",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "name",
+							"value": "new",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": " harry@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "hiiiii",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_food_by_category_id?user_id=9&trip_id=4&category_id=1",
+					"host": [
+						"{{API_URL}}fetch_food_by_category_id"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "9"
+						},
+						{
+							"key": "trip_id",
+							"value": "4"
+						},
+						{
+							"key": "category_id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_time_slots",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "name",
+							"value": "new",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": " harry@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "hiiiii",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_time_slots?user_id=248&trip_id=6&date=2025-02-27",
+					"host": [
+						"{{API_URL}}fetch_time_slots"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "248"
+						},
+						{
+							"key": "trip_id",
+							"value": "6"
+						},
+						{
+							"key": "date",
+							"value": "2025-02-27"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "trip_booking",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "261",
+							"type": "text"
+						},
+						{
+							"key": "trip_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "booking_date",
+							"value": "2025-10-31",
+							"type": "text"
+						},
+						{
+							"key": "hours",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "grand_total",
+							"value": "1500.0",
+							"type": "text"
+						},
+						{
+							"key": "transaction_id",
+							"value": "4802CA20AS35 ",
+							"type": "text"
+						},
+						{
+							"key": "addon_arr",
+							"value": "[]",
+							"type": "text"
+						},
+						{
+							"key": "addon_total_amount",
+							"value": "0.0",
+							"type": "text"
+						},
+						{
+							"key": "captain_fees",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "hours_price",
+							"value": "1500.0",
+							"type": "text"
+						},
+						{
+							"key": "booking_time",
+							"value": "07:00 AM",
+							"type": "text"
+						},
+						{
+							"key": "discount",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "coupon_discount",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "slot_ids",
+							"value": "29,30,31,32",
+							"type": "text"
+						},
+						{
+							"key": "ticket_count",
+							"value": "6",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}trip_booking",
+					"host": [
+						"{{API_URL}}trip_booking"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_my_booking",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_my_booking?user_id=243",
+					"host": [
+						"{{API_URL}}fetch_my_booking"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "243"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check_tickets_availibility",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}check_tickets_availibility?ticket_count=5000&booking_date=27-10-2025&slot_ids=14&trip_id=6",
+					"host": [
+						"{{API_URL}}check_tickets_availibility"
+					],
+					"query": [
+						{
+							"key": "ticket_count",
+							"value": "5000"
+						},
+						{
+							"key": "booking_date",
+							"value": "27-10-2025"
+						},
+						{
+							"key": "slot_ids",
+							"value": "14"
+						},
+						{
+							"key": "trip_id",
+							"value": "6"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_faqs",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}get_faqs?user_id=9",
+					"host": [
+						"{{API_URL}}get_faqs"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "9"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add_favourite",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "106",
+							"type": "text"
+						},
+						{
+							"key": "trip_id",
+							"value": "194",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}add_favourite",
+					"host": [
+						"{{API_URL}}add_favourite"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "file_upload_user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/C:/Deepak Sahu/Demo Images/pexels-evonics-1058277.jpg"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}file_upload_user",
+					"host": [
+						"{{API_URL}}file_upload_user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "my_favourite",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "9",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_id",
+							"value": "2",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}my_favourite?user_id=243",
+					"host": [
+						"{{API_URL}}my_favourite"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "243"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_notifications",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "12",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}get_all_notifications?user_id=106",
+					"host": [
+						"{{API_URL}}get_all_notifications"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "106"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_activity_by_destinations",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "12",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}get_activity_by_destinations?user_id=106&destination_id=2",
+					"host": [
+						"{{API_URL}}get_activity_by_destinations"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "106"
+						},
+						{
+							"key": "destination_id",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_trip_status",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "12",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}get_trip_status?trip_booking_id=160",
+					"host": [
+						"{{API_URL}}get_trip_status"
+					],
+					"query": [
+						{
+							"key": "trip_booking_id",
+							"value": "160"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete_single_notification",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "9",
+							"type": "text"
+						},
+						{
+							"key": "notification_message_id",
+							"value": "9",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}delete_single_notification",
+					"host": [
+						"{{API_URL}}delete_single_notification"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "clear_all_notification",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "12",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}clear_all_notification",
+					"host": [
+						"{{API_URL}}clear_all_notification"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "edit_user_profile",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "189",
+							"type": "text"
+						},
+						{
+							"key": "f_name",
+							"value": "steve",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "rogers",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "uploadingapp.youngdecade@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "112223333",
+							"type": "text"
+						},
+						{
+							"key": "country_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "city_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "dob",
+							"value": "2000-09-20",
+							"type": "text"
+						},
+						{
+							"key": "address",
+							"value": "mr10",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": []
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}edit_user_profile",
+					"host": [
+						"{{API_URL}}edit_user_profile"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "send_reminder_emails",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "223",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "samantha@mailinator.com",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}send_reminder_emails",
+					"host": [
+						"{{API_URL}}send_reminder_emails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "view_booking_details",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "1",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}view_booking_details?user_id=243&trip_booking_id=3",
+					"host": [
+						"{{API_URL}}view_booking_details"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "243"
+						},
+						{
+							"key": "trip_booking_id",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check_availability_slots",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}check_availability_slots?trip_id=8&date=2025-10-29&slot_ids=19,20&ticket_count=2",
+					"host": [
+						"{{API_URL}}check_availability_slots"
+					],
+					"query": [
+						{
+							"key": "trip_id",
+							"value": "8"
+						},
+						{
+							"key": "date",
+							"value": "2025-10-29"
+						},
+						{
+							"key": "slot_ids",
+							"value": "19,20"
+						},
+						{
+							"key": "ticket_count",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "cancel_trip",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "trip_booking_id",
+							"value": " 199",
+							"type": "text"
+						},
+						{
+							"key": "user_id",
+							"value": " 106",
+							"type": "text"
+						},
+						{
+							"key": "cancle_reason",
+							"value": "New plan",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}cancel_trip",
+					"host": [
+						"{{API_URL}}cancel_trip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add_maintenance_request",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "trip_booking_id",
+							"value": " 199",
+							"type": "text"
+						},
+						{
+							"key": "user_id",
+							"value": " 106",
+							"type": "text"
+						},
+						{
+							"key": "cancle_reason",
+							"value": "New plan",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}cancel_trip",
+					"host": [
+						"{{API_URL}}cancel_trip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_available_slot_status",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}get_available_slot_status?trip_id=7&user_id=243&boat_id=1&date=2025-11-05",
+					"host": [
+						"{{API_URL}}get_available_slot_status"
+					],
+					"query": [
+						{
+							"key": "trip_id",
+							"value": "7"
+						},
+						{
+							"key": "user_id",
+							"value": "243"
+						},
+						{
+							"key": "boat_id",
+							"value": "1"
+						},
+						{
+							"key": "date",
+							"value": "2025-11-05"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_user_trip_history",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}get_user_trip_history?user_id=248",
+					"host": [
+						"{{API_URL}}get_user_trip_history"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "248"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "https://meribhiapp.com/2025/my_boat/server/userAPI/social_login_user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "social_type",
+							"value": "google",
+							"type": "text"
+						},
+						{
+							"key": "social_id",
+							"value": "105552882127980951887",
+							"type": "text"
+						},
+						{
+							"key": "device_type",
+							"value": "android",
+							"type": "text"
+						},
+						{
+							"key": "player_id",
+							"value": "ff910f8e-1861-4512-b497-c8283371dc0c",
+							"type": "text"
+						},
+						{
+							"key": "social_email",
+							"value": "test.youngdecade1@gmail.com",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://meribhiapp.com/2025/my_boat/server/userAPI/social_login_user",
+					"protocol": "https",
+					"host": [
+						"meribhiapp",
+						"com"
+					],
+					"path": [
+						"2025",
+						"my_boat",
+						"server",
+						"userAPI",
+						"social_login_user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "https://meribhiapp.com/2025/my_boat/server/userAPI/social_login_user Copy",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "social_type",
+							"value": "google",
+							"type": "text"
+						},
+						{
+							"key": "social_id",
+							"value": "105552882127980951887",
+							"type": "text"
+						},
+						{
+							"key": "device_type",
+							"value": "android",
+							"type": "text"
+						},
+						{
+							"key": "player_id",
+							"value": "ff910f8e-1861-4512-b497-c8283371dc0c",
+							"type": "text"
+						},
+						{
+							"key": "social_email",
+							"value": "test.youngdecade1@gmail.com",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://myboatonline.com/app/server/userAPI/social_login_user",
+					"protocol": "https",
+					"host": [
+						"myboatonline",
+						"com"
+					],
+					"path": [
+						"app",
+						"server",
+						"userAPI",
+						"social_login_user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "payment",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"customerName\":\"Stoiness\",\r\n    \"customerEmail\":\"Stoiness@gmail.com\",\r\n    \"amount\":\"2004\" ,\r\n    \"paymethod\":2\r\n    // paymethod == 1 for \"credit\"\r\n    // paymethod == 2 for \"KNET\"\r\n    // paymethod == 3 for \"amex\"\r\n    // paymethod == 4 for\"Bookeey\"\r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://meribhiapp.com/2025/my_boat/server/userAPI/create_payment",
+					"protocol": "https",
+					"host": [
+						"meribhiapp",
+						"com"
+					],
+					"path": [
+						"2025",
+						"my_boat",
+						"server",
+						"userAPI",
+						"create_payment"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://myboatonline.com/app/server/userAPI/fetch_country_list",
+					"protocol": "https",
+					"host": [
+						"myboatonline",
+						"com"
+					],
+					"path": [
+						"app",
+						"server",
+						"userAPI",
+						"fetch_country_list"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWJqZWN0IjoxMjMxMjMxMjAwLCJpYXQiOjE3NDc3MjQzMjN9.RYIl4KPCFQia4VUjipBQx_IiCrwonQgdKEpTG1yKILc",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "API_URL",
+			"value": "https://meribhiapp.com/2025/my_boat/server/userAPI/"
+		}
+	]
+}

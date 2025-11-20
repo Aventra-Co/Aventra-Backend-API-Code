@@ -1,0 +1,3437 @@
+{
+	"info": {
+		"_postman_id": "ebf22f67-4f6c-45a7-8534-cbfb25408a17",
+		"name": "Boat App API Owner Side",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47214277",
+		"_collection_link": "https://apis22-6705.postman.co/workspace/apis-Workspace~b1c89d3b-f804-4f26-81ec-aa37c698a9fb/collection/40328069-ebf22f67-4f6c-45a7-8534-cbfb25408a17?action=share&source=collection_link&creator=47214277"
+	},
+	"item": [
+		{
+			"name": "sign_up",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var template = `\r",
+							"<style type=\"text/css\">\r",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}\r",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}\r",
+							"    .tftable tr {background-color:#ffffff;}\r",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}\r",
+							"    .tftable tr:hover {background-color:#e0ffff;}\r",
+							"</style>\r",
+							"\r",
+							"<table class=\"tftable\" border=\"1\">\r",
+							"    <tr>\r",
+							"        <th>Field</th>\r",
+							"        <th>Value</th>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Success</td>\r",
+							"        <td>{{response.success}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Message</td>\r",
+							"        <td>{{response.msg.[0]}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>User ID</td>\r",
+							"        <td>{{response.userDataArray.user_id}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Login Type</td>\r",
+							"        <td>{{response.userDataArray.login_type}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Email</td>\r",
+							"        <td>{{response.userDataArray.email}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Name</td>\r",
+							"        <td>{{response.userDataArray.name}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>First Name</td>\r",
+							"        <td>{{response.userDataArray.f_name}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Last Name</td>\r",
+							"        <td>{{response.userDataArray.l_name}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Date of Birth</td>\r",
+							"        <td>{{response.userDataArray.dob}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Age</td>\r",
+							"        <td>{{response.userDataArray.age}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Mobile</td>\r",
+							"        <td>{{response.userDataArray.mobile}}</td>\r",
+							"    </tr>\r",
+							"    <tr>\r",
+							"        <td>Bio</td>\r",
+							"        <td>{{response.userDataArray.bio}}</td>\r",
+							"    </tr>\r",
+							"</table>\r",
+							"`;\r",
+							"\r",
+							"function constructVisualizerPayload() {\r",
+							"    return { response: pm.response.json() }\r",
+							"}\r",
+							"\r",
+							"pm.visualizer.set(template, constructVisualizerPayload());"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "f_name",
+							"value": "Max",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "jess",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "max@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "250025001",
+							"type": "text"
+						},
+						{
+							"key": "user_type",
+							"value": "2",
+							"description": " 1 = user , 2 = staff",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "123456",
+							"type": "text"
+						},
+						{
+							"key": "player_id",
+							"value": "1234567",
+							"type": "text"
+						},
+						{
+							"key": "device_type",
+							"value": "android",
+							"type": "text"
+						},
+						{
+							"key": "role_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "country_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "city_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "dob",
+							"value": "2000-09-29",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "0",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}sign_up",
+					"host": [
+						"{{API_URL}}sign_up"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "otp_verify",
+			"request": {
+				"auth": {
+					"type": "jwt",
+					"jwt": [
+						{
+							"key": "algorithm",
+							"value": "HS256",
+							"type": "string"
+						},
+						{
+							"key": "isSecretBase64Encoded",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "payload",
+							"value": "{}",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "queryParamKey",
+							"value": "token",
+							"type": "string"
+						},
+						{
+							"key": "header",
+							"value": "{}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "12",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "6",
+							"type": "text"
+						},
+						{
+							"key": "otp",
+							"value": "123456",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}otp_verify",
+					"host": [
+						"{{API_URL}}otp_verify"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "otp_resend",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "2",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}otp_resend",
+					"host": [
+						"{{API_URL}}otp_resend"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot_password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "email",
+							"value": "chris@mailinator.com",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}forgot_password",
+					"host": [
+						"{{API_URL}}forgot_password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot_password_resend_otp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "mobile",
+							"value": "7878787879",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}forgot_password_resend_otp",
+					"host": [
+						"{{API_URL}}forgot_password_resend_otp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot_password_otp_verify",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "126",
+							"type": "text"
+						},
+						{
+							"key": "otp",
+							"value": "786044",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}forgot_password_otp_verify",
+					"host": [
+						"{{API_URL}}forgot_password_otp_verify"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot_change_password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "new_password",
+							"value": "1234567",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}forgot_change_password",
+					"host": [
+						"{{API_URL}}forgot_change_password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "sign_in",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWJqZWN0IjoyNTAwMjUwMCwiaWF0IjoxNzM3MDAyNzg5fQ.Hkjsg0X2_NFgotMpTZvcrZQDhr_lCFtZ7ZQxuE_P1h8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "Joseph@123",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "123456",
+							"type": "text"
+						},
+						{
+							"key": "device_type",
+							"value": "android",
+							"type": "text"
+						},
+						{
+							"key": "player_id",
+							"value": "c136206c-6115-48c5-a31e-accd24fb395e",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}sign_in",
+					"host": [
+						"{{API_URL}}sign_in"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "change_mobile_number",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "current_number",
+							"value": "7878787879",
+							"type": "text"
+						},
+						{
+							"key": "new_number",
+							"value": "7878787877",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}change_mobile_number",
+					"host": [
+						"{{API_URL}}change_mobile_number"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update_profile_details",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWJqZWN0IjoiaGFycnlAbWFpbGluYXRvci5jb20iLCJpYXQiOjE3MzY4MzAwOTF9.VaK4dYFYGraDx4gDMhOAdAwQtyXB-ibFeqao8_DrVo0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "24",
+							"type": "text"
+						},
+						{
+							"key": "f_name",
+							"value": "wilium",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "Thomas",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "1234567893",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "jack@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/C:/Users/Admin/Downloads/userimage.jpg"
+						},
+						{
+							"key": "bio",
+							"value": "Hey userrr",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}update_profile_details",
+					"host": [
+						"{{API_URL}}update_profile_details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "change_password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "current_password",
+							"value": "123456",
+							"type": "text"
+						},
+						{
+							"key": "new_password",
+							"value": "123456",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}change_password",
+					"host": [
+						"{{API_URL}}change_password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete_user_account",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "3",
+							"type": "text"
+						},
+						{
+							"key": "reason",
+							"value": "just delete",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}delete_user_account",
+					"host": [
+						"{{API_URL}}delete_user_account"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add_staff",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "Jesssss",
+							"type": "text"
+						},
+						{
+							"key": "fullname",
+							"value": "Markus",
+							"type": "text"
+						},
+						{
+							"key": "role_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "jess@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "view_home",
+							"value": "1",
+							"description": "0 = off , 1 On",
+							"type": "text"
+						},
+						{
+							"key": "manage_home",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "chat",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "view_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_wallet",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_history",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "2500250055",
+							"type": "text"
+						},
+						{
+							"key": "user_type",
+							"value": "2",
+							"description": "2 =   staff",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "123456",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": "wRvJz3zuU/licence_front.webp"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}add_staff",
+					"host": [
+						"{{API_URL}}add_staff"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "edit_staff_details",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "staff_id",
+							"value": "120",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "Johnnnn",
+							"type": "text"
+						},
+						{
+							"key": "fullname",
+							"value": "Markuss",
+							"type": "text"
+						},
+						{
+							"key": "role_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "john@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "view_home",
+							"value": "1",
+							"description": "0 = off , 1 On",
+							"type": "text"
+						},
+						{
+							"key": "manage_home",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "chat",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "view_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_wallet",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_history",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": "wRvJz3zuU/licence_front.webp"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}edit_staff_details",
+					"host": [
+						"{{API_URL}}edit_staff_details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete_staff",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "staff_id",
+							"value": "5",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}delete_staff",
+					"host": [
+						"{{API_URL}}delete_staff"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "file_upload_owner",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/C:/Deepak Sahu/Demo Images/bikerideimage.jpg"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}file_upload_owner",
+					"host": [
+						"{{API_URL}}file_upload_owner"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_country_list",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "f_name",
+							"value": "John",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "Markus",
+							"type": "text"
+						},
+						{
+							"key": "role_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "john@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "staff_id",
+							"type": "file",
+							"src": "wRvJz3zuU/licence_front.webp"
+						},
+						{
+							"key": "view_home",
+							"value": "1",
+							"description": "0 = off , 1 On",
+							"type": "text"
+						},
+						{
+							"key": "manage_home",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "chat",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "view_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_wallet",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_history",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "25002500",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_country_list?user_id=106",
+					"host": [
+						"{{API_URL}}fetch_country_list"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "106"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_trip_types",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}get_all_trip_types?user_id=105",
+					"host": [
+						"{{API_URL}}get_all_trip_types"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "105"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_city_by_country",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "f_name",
+							"value": "John",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "Markus",
+							"type": "text"
+						},
+						{
+							"key": "role_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "john@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "staff_id",
+							"type": "file",
+							"src": "wRvJz3zuU/licence_front.webp"
+						},
+						{
+							"key": "view_home",
+							"value": "1",
+							"description": "0 = off , 1 On",
+							"type": "text"
+						},
+						{
+							"key": "manage_home",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "chat",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "view_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_wallet",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_history",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "25002500",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_city_by_country?user_id=5&country_id=1",
+					"host": [
+						"{{API_URL}}fetch_city_by_country"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "5"
+						},
+						{
+							"key": "country_id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_staff",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "f_name",
+							"value": "John",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "Markus",
+							"type": "text"
+						},
+						{
+							"key": "role_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "john@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "staff_id",
+							"type": "file",
+							"src": "wRvJz3zuU/licence_front.webp"
+						},
+						{
+							"key": "view_home",
+							"value": "1",
+							"description": "0 = off , 1 On",
+							"type": "text"
+						},
+						{
+							"key": "manage_home",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "chat",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "view_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_wallet",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_history",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "25002500",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}get_all_staff?owner_id=106",
+					"host": [
+						"{{API_URL}}get_all_staff"
+					],
+					"query": [
+						{
+							"key": "owner_id",
+							"value": "106"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_role",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "f_name",
+							"value": "John",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "Markus",
+							"type": "text"
+						},
+						{
+							"key": "role_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "john@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "staff_id",
+							"type": "file",
+							"src": "wRvJz3zuU/licence_front.webp"
+						},
+						{
+							"key": "view_home",
+							"value": "1",
+							"description": "0 = off , 1 On",
+							"type": "text"
+						},
+						{
+							"key": "manage_home",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "chat",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "view_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_wallet",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_history",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "25002500",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_role",
+					"host": [
+						"{{API_URL}}fetch_role"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add_boat",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "owner_id",
+							"value": "164",
+							"type": "text"
+						},
+						{
+							"key": "boat_image",
+							"type": "file",
+							"src": []
+						},
+						{
+							"key": "boat_name_english",
+							"value": "Ten Thousands Roger",
+							"type": "text"
+						},
+						{
+							"key": "boat_name_arabic",
+							"value": "حرفة المياه",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_name_french",
+							"value": "Artisanat ",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_name_italian",
+							"value": "Imbarcazioni",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_name_korean",
+							"value": "물 공예",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_registration_number",
+							"value": "OP-2016-AB",
+							"type": "text"
+						},
+						{
+							"key": "boat_year",
+							"value": "2016",
+							"type": "text"
+						},
+						{
+							"key": "boat_size",
+							"value": "1024*1024",
+							"type": "text"
+						},
+						{
+							"key": "boat_capacity",
+							"value": "3500",
+							"type": "text"
+						},
+						{
+							"key": "cabins",
+							"value": "20",
+							"type": "text"
+						},
+						{
+							"key": "toilet",
+							"value": "10",
+							"type": "text"
+						},
+						{
+							"key": "boat_brand",
+							"value": "Rolls Boats",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}add_boat",
+					"host": [
+						"{{API_URL}}add_boat"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "edit_boat",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "boat_id",
+							"value": "32",
+							"type": "text"
+						},
+						{
+							"key": "owner_id",
+							"value": "164",
+							"type": "text"
+						},
+						{
+							"key": "boat_name_english",
+							"value": "Going Marry Boat",
+							"type": "text"
+						},
+						{
+							"key": "boat_name_arabic",
+							"value": "حرفة المياه",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_name_french",
+							"value": "Artisanat ",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_name_italian",
+							"value": "Imbarcazioni",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_name_korean",
+							"value": "물 공예",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_registration_number",
+							"value": "OP-2014-AB",
+							"type": "text"
+						},
+						{
+							"key": "boat_year",
+							"value": "2014",
+							"type": "text"
+						},
+						{
+							"key": "boat_size",
+							"value": "1024*1024",
+							"type": "text"
+						},
+						{
+							"key": "boat_capacity",
+							"value": "2000",
+							"type": "text"
+						},
+						{
+							"key": "cabins",
+							"value": "30",
+							"type": "text"
+						},
+						{
+							"key": "toilet",
+							"value": "15",
+							"type": "text"
+						},
+						{
+							"key": "boat_brand",
+							"value": "ZORO OP",
+							"type": "text"
+						},
+						{
+							"key": "boat_image",
+							"type": "file",
+							"src": "C_LNlz2Rt/jet.webp",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}edit_boat",
+					"host": [
+						"{{API_URL}}edit_boat"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete_boat",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "boat_id",
+							"value": "17",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}delete_boat",
+					"host": [
+						"{{API_URL}}delete_boat"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_all_boats",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_all_boats?owner_id=105&type=3",
+					"host": [
+						"{{API_URL}}fetch_all_boats"
+					],
+					"query": [
+						{
+							"key": "owner_id",
+							"value": "105"
+						},
+						{
+							"key": "type",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_trip_type",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_trip_type",
+					"host": [
+						"{{API_URL}}fetch_trip_type"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_equipment",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_equipment",
+					"host": [
+						"{{API_URL}}fetch_equipment"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_food_sub_category",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_food_sub_category",
+					"host": [
+						"{{API_URL}}fetch_food_sub_category"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_activity",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_activity",
+					"host": [
+						"{{API_URL}}fetch_activity"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_destinations",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}fetch_destinations",
+					"host": [
+						"{{API_URL}}fetch_destinations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add_trip",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "trip_name_english",
+							"value": "The Kuber Island Trip",
+							"type": "text"
+						},
+						{
+							"key": "trip_name_arabic",
+							"value": "رحلة جزيرة كوبير",
+							"type": "text"
+						},
+						{
+							"key": "trip_name_french",
+							"value": "Le voyage à l'île Kuber",
+							"type": "text"
+						},
+						{
+							"key": "trip_name_italian",
+							"value": "Il viaggio all'Isola di Kuber",
+							"type": "text"
+						},
+						{
+							"key": "trip_name_korean",
+							"value": "쿠버 섬 여행",
+							"type": "text"
+						},
+						{
+							"key": "advertisement_type",
+							"value": "0",
+							"description": "0 = private , 1 = public",
+							"type": "text"
+						},
+						{
+							"key": "captain_name_english",
+							"value": "Captain Fahd ",
+							"type": "text"
+						},
+						{
+							"key": "captain_name_arabic",
+							"value": "الكابتن فهد",
+							"type": "text"
+						},
+						{
+							"key": "captain_name_french",
+							"value": "Capitaine Léon ",
+							"type": "text"
+						},
+						{
+							"key": "captain_name_italian",
+							"value": "Capitano Mare",
+							"type": "text"
+						},
+						{
+							"key": "captain_name_korean",
+							"value": "선장 지훈 바다",
+							"type": "text"
+						},
+						{
+							"key": "contact_number",
+							"value": "12345678",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "0",
+							"description": "0 = Male, 1 = female , 2 = other",
+							"type": "text"
+						},
+						{
+							"key": "country_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "city_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "trip_type_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "boat_id",
+							"value": "3",
+							"type": "text"
+						},
+						{
+							"key": "pickup_point",
+							"value": "Kuwait, along the Arabian\nGulf coast",
+							"type": "text"
+						},
+						{
+							"key": "latitude",
+							"value": "22.7563242",
+							"type": "text"
+						},
+						{
+							"key": "longitude",
+							"value": "75.2536252",
+							"type": "text"
+						},
+						{
+							"key": "max_people",
+							"value": "200",
+							"type": "text"
+						},
+						{
+							"key": "description_english",
+							"value": "Fintas Beach is a public coastal area located in the Fintas \ndistrict of Kuwait. The beach offers a serene environment\nwith golden sands,making it a popular spot for relaxation\namong both residents and tourists.",
+							"type": "text"
+						},
+						{
+							"key": "description_arabic",
+							"value": "شاطئ الفنطاس هو منطقة ساحلية عامة تقع في منطقة الفنطاس في الكويت. يوفر الشاطئ بيئة هادئة مع رمال ذهبية، مما يجعله وجهة شهيرة للاسترخاء بين السكان والسياح على حد سواء.\n\n",
+							"type": "text"
+						},
+						{
+							"key": "description_french",
+							"value": "Fintas Beach est une zone côtière publique située dans le district de Fintas au Koweït. La plage offre un environnement serein avec du sable doré, ce qui en fait un endroit prisé pour la détente des résidents et des touristes.",
+							"type": "text"
+						},
+						{
+							"key": "description_italian",
+							"value": "Fintas Beach è un'area costiera pubblica situata nel distretto di Fintas, in Kuwait. La spiaggia offre un ambiente sereno con sabbia dorata, rendendola una meta popolare per il relax tra residenti e turisti.",
+							"type": "text"
+						},
+						{
+							"key": "description_korean",
+							"value": "핀타스 비치는 쿠웨이트 핀타스 지역에 위치한 공공 해안 지역입니다. 이 해변은 황금빛 모래와 함께 평온한 환경을 제공하여 주민들과 관광객들에게 인기 있는 휴식 장소입니다.",
+							"type": "text"
+						},
+						{
+							"key": "idle_hours",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "coupon_discount",
+							"value": "10",
+							"type": "text"
+						},
+						{
+							"key": "discount",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "trip_time",
+							"value": "0",
+							"description": "0 = open time , 1 = fixed time",
+							"type": "text"
+						},
+						{
+							"key": "from_time",
+							"value": "09:00:00",
+							"type": "text"
+						},
+						{
+							"key": "to_time",
+							"value": "14:00:00",
+							"type": "text"
+						},
+						{
+							"key": "minimum_hours",
+							"value": "3",
+							"type": "text"
+						},
+						{
+							"key": "price_per_hour",
+							"value": "30",
+							"type": "text"
+						},
+						{
+							"key": "trip_date",
+							"value": "1",
+							"description": "0 = all day, 1 = choose date , 2 = sat-sun",
+							"type": "text"
+						},
+						{
+							"key": "dates",
+							"value": "2025-02-18 , 2025-02-20",
+							"type": "text"
+						},
+						{
+							"key": "destination_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "free_to_cancel",
+							"value": "3",
+							"type": "text"
+						},
+						{
+							"key": "equipmentItem",
+							"value": "4,5",
+							"type": "text"
+						},
+						{
+							"key": "equipmentQuantity",
+							"value": "50,30",
+							"type": "text"
+						},
+						{
+							"key": "equipmentPrice",
+							"value": "100,200",
+							"type": "text"
+						},
+						{
+							"key": "foodItem",
+							"value": "5,6,3,4",
+							"type": "text"
+						},
+						{
+							"key": "foodQuantity",
+							"value": "10,15,15,20",
+							"type": "text"
+						},
+						{
+							"key": "foodPrice",
+							"value": "20,30,30,30",
+							"type": "text"
+						},
+						{
+							"key": "activityItem",
+							"value": "3,4",
+							"type": "text"
+						},
+						{
+							"key": "activityQuantity",
+							"value": "5,5",
+							"type": "text"
+						},
+						{
+							"key": "activityPrice",
+							"value": "50,50",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": [
+								"jgYe_Hxi7/tropical-island-palm-tree-beach-from-above.webp",
+								"jgYe_Hxi7/virgin-islands-beach.webp",
+								"jgYe_Hxi7/whitsundays-island-from-above-queensland-australia.webp"
+							]
+						},
+						{
+							"key": "trip_date_type",
+							"value": "0",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}add_trip",
+					"host": [
+						"{{API_URL}}add_trip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "edit_trip",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "captain_name_english",
+							"value": "William Joseph",
+							"type": "text"
+						},
+						{
+							"key": "user_id",
+							"value": "105",
+							"type": "text"
+						},
+						{
+							"key": "captain_name_arabic",
+							"value": "William Joseph",
+							"type": "text"
+						},
+						{
+							"key": "trip_time",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "trip_close_time",
+							"value": "14:00:00",
+							"type": "text"
+						},
+						{
+							"key": "trip_open_time",
+							"value": "17:00:00",
+							"type": "text"
+						},
+						{
+							"key": "fixed_time",
+							"value": "",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "max_people",
+							"value": "1",
+							"description": "0 = private , 1 = public",
+							"type": "text"
+						},
+						{
+							"key": "contact_number",
+							"value": "8676475533",
+							"type": "text"
+						},
+						{
+							"key": "discount",
+							"value": "50",
+							"type": "text"
+						},
+						{
+							"key": "coupon_discount",
+							"value": "20",
+							"type": "text"
+						},
+						{
+							"key": "description_english",
+							"value": "oin us on a memorable journey to [Destination], a perfect blend of nature, culture, adventure, and relaxation. This trip is designed to immerse you in the local traditions, explore iconic attractions, and enjoy authentic experiences tailored for curious travelers.",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "description_arabic",
+							"value": "oin us on a memorable journey to [Destination], a perfect blend of nature, culture, adventure, and relaxation. This trip is designed to immerse you in the local traditions, explore iconic attractions, and enjoy authentic experiences tailored for curious travelers.",
+							"type": "text"
+						},
+						{
+							"key": "country_id",
+							"value": "1",
+							"description": "0 = Male, 1 = female , 2 = other",
+							"type": "text"
+						},
+						{
+							"key": "city_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "trip_type_id",
+							"value": "8",
+							"type": "text"
+						},
+						{
+							"key": "trip_date_type",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "advertisement_type",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "boat_id",
+							"value": "15",
+							"type": "text"
+						},
+						{
+							"key": "pickup_point",
+							"value": "bhopal",
+							"type": "text"
+						},
+						{
+							"key": "latitude",
+							"value": "67.468484",
+							"type": "text"
+						},
+						{
+							"key": "longitude",
+							"value": "23.56454",
+							"type": "text"
+						},
+						{
+							"key": "price_per_hour",
+							"value": "12",
+							"type": "text"
+						},
+						{
+							"key": "minimum_hours",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "idle_hours",
+							"value": "6",
+							"type": "text"
+						},
+						{
+							"key": "free_to_cancel",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "trip_date",
+							"value": "",
+							"type": "text"
+						},
+						{
+							"key": "entertainment_arr",
+							"value": "[{\"addon_id\":4,\"addon_subcategory_id\":16,\"price\":\"67\",\"checked\":1,\"checkStatus\":1},{\"addon_id\":4,\"addon_subcategory_id\":10,\"price\":\"12\",\"checked\":1,\"checkStatus\":1}]",
+							"type": "text"
+						},
+						{
+							"key": "kids_play_area_arr",
+							"value": " [{\"addon_id\":5,\"addon_subcategory_id\":15,\"price\":\"55\",\"checked\":1,\"checkStatus\":1}]",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "food_arr",
+							"value": "[{\"addon_id\":3,\"addon_subcategory_id\":5,\"price\":\"12\",\"checked\":1,\"checkStatus\":1}]",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "equipment_arr",
+							"value": "[{\"addon_id\":1,\"addon_subcategory_id\":1,\"price\":\"32\",\"checked\":1,\"checkStatus\":1}]",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_id",
+							"value": "235",
+							"type": "text"
+						},
+						{
+							"key": "delete_image_id",
+							"value": "297,296,",
+							"type": "text"
+						},
+						{
+							"key": "destination_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": [
+								"mnLfEMyLq/aerial-view-of-tropical-island-in-ocean.webp",
+								"mnLfEMyLq/beach-island-7054907_640.webp",
+								"mnLfEMyLq/Boat.webp",
+								"mnLfEMyLq/tropical-island-palm-tree-beach-from-above.webp",
+								"mnLfEMyLq/virgin-islands-beach.webp"
+							]
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}edit_trip",
+					"host": [
+						"{{API_URL}}edit_trip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_trips",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": [
+								"mnLfEMyLq/aerial-view-of-tropical-island-in-ocean.webp",
+								"mnLfEMyLq/beach-island-7054907_640.webp",
+								"mnLfEMyLq/Boat.webp",
+								"mnLfEMyLq/tropical-island-palm-tree-beach-from-above.webp",
+								"mnLfEMyLq/virgin-islands-beach.webp",
+								"mnLfEMyLq/whitsundays-island-from-above-queensland-australia.webp"
+							],
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}get_all_trips?user_id=105",
+					"host": [
+						"{{API_URL}}get_all_trips"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "105"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "view_trip_details",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": [
+								"mnLfEMyLq/aerial-view-of-tropical-island-in-ocean.webp",
+								"mnLfEMyLq/beach-island-7054907_640.webp",
+								"mnLfEMyLq/Boat.webp",
+								"mnLfEMyLq/tropical-island-palm-tree-beach-from-above.webp",
+								"mnLfEMyLq/virgin-islands-beach.webp",
+								"mnLfEMyLq/whitsundays-island-from-above-queensland-australia.webp"
+							],
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}view_trip_details?trip_id=319",
+					"host": [
+						"{{API_URL}}view_trip_details"
+					],
+					"query": [
+						{
+							"key": "trip_id",
+							"value": "319"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete_trip",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "trip_id",
+							"value": "103",
+							"type": "text"
+						},
+						{
+							"key": "trip_name_english",
+							"value": "Mega Ocean Trip",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_name_arabic",
+							"value": "رحلة المحيط الضخمة ",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_name_french",
+							"value": "Voyage océanique méga",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_name_italian",
+							"value": "Viaggio mega oceanico",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_name_korean",
+							"value": "Viaggio mega oceanico",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "advertisement_type",
+							"value": "1",
+							"description": "0 = private , 1 = public",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "captain_name_english",
+							"value": "Captain Fahd the Mariner",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "captain_name_arabic",
+							"value": "الكابتن البحري فهد",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "captain_name_french",
+							"value": "Capitaine Léon Marin",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "captain_name_italian",
+							"value": "Capitano Adriano Mare",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "captain_name_korean",
+							"value": "선장 지훈 바다",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "contact_number",
+							"value": "1234567890",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "gender",
+							"value": "1",
+							"description": "0 = Male, 1 = female , 2 = other",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "country_id",
+							"value": "1",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "city_id",
+							"value": "1",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_type_id",
+							"value": "1",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_id",
+							"value": "1",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "pickup_point",
+							"value": "Kuwait, along the Arabian\nGulf coast",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "latitude",
+							"value": "22.7563242",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "longitude",
+							"value": "75.2536252",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "max_people",
+							"value": "150",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "description_english",
+							"value": "Fintas Beach is a public coastal area located in the Fintas \ndistrict of Kuwait. The beach offers a serene environment\nwith golden sands,making it a popular spot for relaxation\namong both residents and tourists.",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "description_arabic",
+							"value": "شاطئ الفنطاس هو منطقة ساحلية عامة تقع في منطقة الفنطاس في الكويت. يوفر الشاطئ بيئة هادئة مع رمال ذهبية، مما يجعله وجهة شهيرة للاسترخاء بين السكان والسياح على حد سواء.\n\n",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "description_french",
+							"value": "Fintas Beach est une zone côtière publique située dans le district de Fintas au Koweït. La plage offre un environnement serein avec du sable doré, ce qui en fait un endroit prisé pour la détente des résidents et des touristes.",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "description_italian",
+							"value": "Fintas Beach è un'area costiera pubblica situata nel distretto di Fintas, in Kuwait. La spiaggia offre un ambiente sereno con sabbia dorata, rendendola una meta popolare per il relax tra residenti e turisti.",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "description_korean",
+							"value": "핀타스 비치는 쿠웨이트 핀타스 지역에 위치한 공공 해안 지역입니다. 이 해변은 황금빛 모래와 함께 평온한 환경을 제공하여 주민들과 관광객들에게 인기 있는 휴식 장소입니다.",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "idle_hours",
+							"value": "5",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "coupon_discount",
+							"value": "10",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "discount",
+							"value": "5",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_time",
+							"value": "0",
+							"description": "0 = open time , 1 = fixed time",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "from_time",
+							"value": "",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "to_time",
+							"value": "",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "minimum_hours",
+							"value": "3",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "price_per_hour",
+							"value": "30",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "trip_date",
+							"value": "0",
+							"description": "0 = all day, 1 = choose date , 2 = sat-sun",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "from_date",
+							"value": "",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "to_date",
+							"value": "",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "destination_id",
+							"value": "1",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "free_to_cancel",
+							"value": "3",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "equipmentItem",
+							"value": "1,2",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "equipmentQuantity",
+							"value": "50,30",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "equipmentPrice",
+							"value": "100,200",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "foodItem",
+							"value": "1,2",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "foodQuantity",
+							"value": "10,15",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "foodPrice",
+							"value": "20,30",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "activityItem",
+							"value": "1,2,3",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "activityQuantity",
+							"value": "5,4,8",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "activityPrice",
+							"value": "500,400,600",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": [
+								"mnLfEMyLq/aerial-view-of-tropical-island-in-ocean.webp",
+								"mnLfEMyLq/beach-island-7054907_640.webp",
+								"mnLfEMyLq/Boat.webp",
+								"mnLfEMyLq/tropical-island-palm-tree-beach-from-above.webp",
+								"mnLfEMyLq/virgin-islands-beach.webp",
+								"mnLfEMyLq/whitsundays-island-from-above-queensland-australia.webp"
+							],
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}delete_trip",
+					"host": [
+						"{{API_URL}}delete_trip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add_unavailabilty",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "date",
+							"value": "2025-08-27",
+							"type": "text"
+						},
+						{
+							"key": "select_all",
+							"value": "1",
+							"description": "1 = select all , 0 = select provided boat id",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "boat_ids",
+							"value": "46",
+							"type": "text"
+						},
+						{
+							"key": "type",
+							"value": "1",
+							"description": "0 = full day , 1 = selected hours",
+							"type": "text"
+						},
+						{
+							"key": "from_time",
+							"value": "12:00:00",
+							"type": "text"
+						},
+						{
+							"key": "to_time",
+							"value": "19:00:00",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}add_unavailabilty",
+					"host": [
+						"{{API_URL}}add_unavailabilty"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_ratings",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}get_all_ratings?owner_id=105",
+					"host": [
+						"{{API_URL}}get_all_ratings"
+					],
+					"query": [
+						{
+							"key": "owner_id",
+							"value": "105"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "view_rating",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}view_rating?rating_review_id=102",
+					"host": [
+						"{{API_URL}}view_rating"
+					],
+					"query": [
+						{
+							"key": "rating_review_id",
+							"value": "102"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "view_profile",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}view_profile?user_id=105",
+					"host": [
+						"{{API_URL}}view_profile"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "105"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "edit_profile",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "f_name",
+							"value": "Joney",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "mark",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "joney@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "dob",
+							"value": "1999-01-01",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "0",
+							"description": "0 = male , 1 = female",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": "2wg8c6DsV/image3.webp"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}edit_profile",
+					"host": [
+						"{{API_URL}}edit_profile"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "contact_us",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "name",
+							"value": "Harry",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "harry@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "Hey Admin, how are you buddy.",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}contact_us",
+					"host": [
+						"{{API_URL}}contact_us"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_content",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "name",
+							"value": "Harry",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "harry@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "Hey Admin, how are you buddy.",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}get_all_content?language_id=1",
+					"host": [
+						"{{API_URL}}get_all_content"
+					],
+					"query": [
+						{
+							"key": "language_id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete_user_account",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "reason",
+							"value": "not",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}delete_user_account",
+					"host": [
+						"{{API_URL}}delete_user_account"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "change_password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "5",
+							"type": "text"
+						},
+						{
+							"key": "current_password",
+							"value": "1234567",
+							"type": "text"
+						},
+						{
+							"key": "new_password",
+							"value": "123456",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}change_password",
+					"host": [
+						"{{API_URL}}change_password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "home_page_api",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}home_page_api?user_id=286",
+					"host": [
+						"{{API_URL}}home_page_api"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "286"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_wallet_details",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "{{API_URL}}get_wallet_details?user_id=244",
+					"host": [
+						"{{API_URL}}get_wallet_details"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "244"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add_trip",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "captain_name_english",
+							"value": "swan shik",
+							"type": "text"
+						},
+						{
+							"key": "user_id",
+							"value": "105",
+							"type": "text"
+						},
+						{
+							"key": "captain_name_arabic",
+							"value": "swan shik",
+							"type": "text"
+						},
+						{
+							"key": "trip_time",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "trip_close_time",
+							"value": "14:08",
+							"type": "text"
+						},
+						{
+							"key": "trip_open_time",
+							"value": "17:03",
+							"type": "text"
+						},
+						{
+							"key": "fixed_time",
+							"value": "",
+							"type": "text"
+						},
+						{
+							"key": "max_people",
+							"value": "90",
+							"type": "text"
+						},
+						{
+							"key": "contact_number",
+							"value": "897678665",
+							"type": "text"
+						},
+						{
+							"key": "discount",
+							"value": "67",
+							"type": "text"
+						},
+						{
+							"key": "coupon_discount",
+							"value": "98",
+							"type": "text"
+						},
+						{
+							"key": "description_english",
+							"value": "good trip",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "description_arabic",
+							"value": "good trip",
+							"type": "text"
+						},
+						{
+							"key": "country_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "city_id",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "trip_type_id",
+							"value": "8",
+							"type": "text"
+						},
+						{
+							"key": "trip_date_type",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "advertisement_type",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "boat_id",
+							"value": "15",
+							"type": "text"
+						},
+						{
+							"key": "pickup_point",
+							"value": "indore",
+							"type": "text"
+						},
+						{
+							"key": "latitude",
+							"value": "67.468484",
+							"type": "text"
+						},
+						{
+							"key": "longitude",
+							"value": "23.56454",
+							"type": "text"
+						},
+						{
+							"key": "price_per_hour",
+							"value": "12",
+							"type": "text"
+						},
+						{
+							"key": "minimum_hours",
+							"value": "34",
+							"type": "text"
+						},
+						{
+							"key": "idle_hours",
+							"value": "6",
+							"type": "text"
+						},
+						{
+							"key": "free_to_cancel",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "trip_date",
+							"value": "",
+							"type": "text"
+						},
+						{
+							"key": "entertainment_arr",
+							"value": "[{\"addon_id\":4,\"addon_subcategory_id\":16,\"price\":\"67\",\"checked\":1,\"checkStatus\":1},{\"addon_id\":4,\"addon_subcategory_id\":10,\"price\":\"12\",\"checked\":1,\"checkStatus\":1}]",
+							"type": "text"
+						},
+						{
+							"key": "kids_play_area_arr",
+							"value": " [{\"addon_id\":5,\"addon_subcategory_id\":15,\"price\":\"55\",\"checked\":1,\"checkStatus\":1}]",
+							"type": "text"
+						},
+						{
+							"key": "food_arr",
+							"value": "[{\"addon_id\":3,\"addon_subcategory_id\":5,\"price\":\"12\",\"checked\":1,\"checkStatus\":1}]",
+							"type": "text"
+						},
+						{
+							"key": "equipments_arr",
+							"value": "[{\"addon_id\":1,\"addon_subcategory_id\":1,\"price\":\"32\",\"checked\":1,\"checkStatus\":1}]",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"value": "",
+							"type": "text"
+						},
+						{
+							"key": "coverImage",
+							"value": "",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}add_trip",
+					"host": [
+						"{{API_URL}}add_trip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_addons",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "f_name",
+							"value": "John",
+							"type": "text"
+						},
+						{
+							"key": "l_name",
+							"value": "Markus",
+							"type": "text"
+						},
+						{
+							"key": "role_id",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "john@mailinator.com",
+							"type": "text"
+						},
+						{
+							"key": "staff_id",
+							"type": "file",
+							"src": "wRvJz3zuU/licence_front.webp"
+						},
+						{
+							"key": "view_home",
+							"value": "1",
+							"description": "0 = off , 1 On",
+							"type": "text"
+						},
+						{
+							"key": "manage_home",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_my_add",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "chat",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "view_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "manage_unavailability",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_my_wallet",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "view_history",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "mobile",
+							"value": "25002500",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}get_addons",
+					"host": [
+						"{{API_URL}}get_addons"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "view_booking_details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{API_URL}}view_booking_details?user_id=242&trip_booking_id=1",
+					"host": [
+						"{{API_URL}}view_booking_details"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "242"
+						},
+						{
+							"key": "trip_booking_id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "cancel_trip_owner",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWJqZWN0IjoiaGFycnlAbWFpbGluYXRvci5jb20iLCJpYXQiOjE3MzY4MzAwOTF9.VaK4dYFYGraDx4gDMhOAdAwQtyXB-ibFeqao8_DrVo0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "trip_booking_id",
+							"value": " 18",
+							"type": "text"
+						},
+						{
+							"key": "user_id",
+							"value": " 105",
+							"type": "text"
+						},
+						{
+							"key": "cancle_reason",
+							"value": "Unavailability",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{API_URL}}cancel_trip_owner",
+					"host": [
+						"{{API_URL}}cancel_trip_owner"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_calender_date",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{API_URL}}get_calender_date?user_id=105",
+					"host": [
+						"{{API_URL}}get_calender_date"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "105"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_selected_trips",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{API_URL}}get_selected_trips?user_id=105&date=2025-07-03",
+					"host": [
+						"{{API_URL}}get_selected_trips"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "105"
+						},
+						{
+							"key": "date",
+							"value": "2025-07-03"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_unavailabilty_date",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{API_URL}}get_unavailabilty_date?user_id=105",
+					"host": [
+						"{{API_URL}}get_unavailabilty_date"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "105"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_boats_by_availability",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{API_URL}}get_boats_by_availability?user_id=105&date=2025-10-28&user_type=3",
+					"host": [
+						"{{API_URL}}get_boats_by_availability"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "105"
+						},
+						{
+							"key": "date",
+							"value": "2025-10-28"
+						},
+						{
+							"key": "user_type",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_trip_details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{API_URL}}get_trip_details?user_id=227&trip_id=370",
+					"host": [
+						"{{API_URL}}get_trip_details"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "227"
+						},
+						{
+							"key": "trip_id",
+							"value": "370"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "API_URL",
+			"value": "https://meribhiapp.com/2025/my_boat/server/ownerAPI/"
+		}
+	]
+}
