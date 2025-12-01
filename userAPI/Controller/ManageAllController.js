@@ -29,7 +29,7 @@ const multer = require("multer");
 const fetchCountry = async (request, response) => {
   try {
     let fetchCountry =
-      "SELECT country_id, country_name, createtime FROM country_master WHERE delete_flag = 0";
+      "SELECT country_id, country_name, country_name_arabic, createtime FROM country_master WHERE delete_flag = 0";
     connection.query(fetchCountry, async (error, info) => {
       if (error) {
         return response.status(200).json({
@@ -49,7 +49,8 @@ const fetchCountry = async (request, response) => {
       for (let data of info) {
         country_arr.push({
           country_id: data.country_id,
-          country_name: data.country_name,
+          country_name: [data.country_name, data.country_name_arabic],
+          country_name_arabic: data.country_name_arabic,
           createtime: moment(data.createtime).format("DD-MM-YYYY hh:ss A"),
         });
       }
@@ -81,7 +82,7 @@ const fetchCity = async (request, response) => {
     }
     let result = await new Promise((resolve, reject) => {
       let fetchCity =
-        "SELECT city_id, city_name FROM city_master WHERE country_id = ? AND delete_flag = 0";
+        "SELECT city_id, city_name, city_name_arabic FROM city_master WHERE country_id = ? AND delete_flag = 0";
       connection.query(fetchCity, [country_id], async (error, info) => {
         if (error) {
           reject(error);
@@ -101,7 +102,7 @@ const fetchCity = async (request, response) => {
     for (let data of result) {
       city_arr.push({
         city_id: data.city_id,
-        city_name: data.city_name,
+        city_name: [data.city_name, data.city_name_arabic],
       });
     }
     return response.status(200).json({
@@ -152,6 +153,10 @@ const homePageAPI = async (request, response) => {
       }
     }
 
+    //===============================================
+
+    //===============================================
+
     const deleteChat = "DELETE FROM chat_status_master WHERE user_id = ?";
     connection.query(
       deleteChat,
@@ -166,6 +171,7 @@ const homePageAPI = async (request, response) => {
         }
 
         const activity_arr = await getAllActivityHomePage();
+        const activity_arr_active = await getAllActivityHomePageActive();
         const banner_arr = await getAllBanner();
         const destination_arr = await getAllDestinations();
         const destination_arr_active = await getAllActiveDestinations();
@@ -175,7 +181,8 @@ const homePageAPI = async (request, response) => {
           success: true,
           msg: languageMessage.msgDataFound,
           notificationCount,
-          activity_arr: activity_arr,
+          activity_arr_active: activity_arr,
+          activity_arr: activity_arr_active,
           banner_arr: banner_arr,
           destination_arr: destination_arr,
           destination_arr_active: destination_arr_active,
@@ -244,6 +251,79 @@ async function getAllActivityHomePage() {
     });
   });
 }
+
+
+async function getAllActivityHomePageActive() {
+  return new Promise((resolve, reject) => {
+    // Step 1: Get all distinct trip_type_ids from trip_master (comma-separated)
+    const sqlTripTypes = `
+      SELECT DISTINCT trip_type_id 
+      FROM trip_master 
+      WHERE delete_flag = 0 AND trip_type_id IS NOT NULL AND trip_type_id != ''
+    `;
+
+    connection.query(sqlTripTypes, async (tripError, tripResult) => {
+      if (tripError) {
+        return reject(tripError.message);
+      }
+
+      // Step 2: Parse comma-separated values and get unique trip_type_ids
+      const tripTypeIdsSet = new Set();
+
+      tripResult.forEach(item => {
+        if (item.trip_type_id) {
+          // Split by comma and trim whitespace
+          const ids = item.trip_type_id.split(',').map(id => id.trim());
+          ids.forEach(id => {
+            if (id) tripTypeIdsSet.add(id);
+          });
+        }
+      });
+
+      const tripTypeIds = Array.from(tripTypeIdsSet);
+
+      // ✅ If no trip types found, return empty array
+      if (tripTypeIds.length === 0) {
+        return resolve([]);
+      }
+
+      // Step 3: Fetch trip_type details for those IDs
+      const sqlSelect = `
+        SELECT trip_type_id, name_english, name_arabic, image, vector_image, createtime 
+        FROM trip_type_master 
+        WHERE delete_flag = 0 AND trip_type_id IN (?) 
+        ORDER BY trip_type_id DESC
+      `;
+
+      connection.query(sqlSelect, [tripTypeIds], async (error, result) => {
+        if (error) {
+          return reject(error.message);
+        }
+
+        // ✅ Return empty array if no records
+        if (result.length === 0) {
+          return resolve([]);
+        }
+
+        const activity_arr = [];
+
+        for (const data of result) {
+          activity_arr.push({
+            trip_type_id: data.trip_type_id,
+            name_english: [data.name_english, data.name_arabic],
+            image: data.image,
+            vector_image: data.vector_image,
+            createtime: moment(data.createtime).format("DD-MM-YYYY HH:mm A"),
+          });
+        }
+
+        resolve(activity_arr);
+      });
+    });
+  });
+}
+
+
 // function for fetch banner
 async function getAllBanner() {
   return new Promise((resolve, reject) => {
@@ -993,7 +1073,7 @@ const fetchTripByDestinationActivity = async (request, response) => {
 
     // const queryParams = [destination_id, activity_id];
 
-    let query = `SELECT tm.trip_id, tm.advertisement_type, tm.trip_date, tm.dates, tm.trip_image,tm.max_people, tm.price_per_hour, tm.latitude, tm.pickup_point, tm.advertisement_type, tm.longitude,bm.boat_name_english, bm.boat_name_arabic,dm.destination_english, dm.destination_arabic FROM trip_master tm JOIN boat_master bm ON tm.boat_id = bm.boat_id JOIN destination_master dm ON tm.destination_id = dm.destination_id WHERE tm.delete_flag = 0 AND tm.destination_id = ?`;
+    let query = `SELECT tm.trip_id, tm.advertisement_type, tm.trip_date, tm.dates, tm.trip_image, tm.discount, tm.coupon_discount, ci.city_name, ci.city_name_arabic, tm.max_people, tm.price_per_hour, tm.latitude, tm.pickup_point, tm.advertisement_type, tm.longitude,bm.boat_name_english, bm.boat_name_arabic,dm.destination_english, dm.destination_arabic FROM trip_master tm JOIN boat_master bm ON tm.boat_id = bm.boat_id JOIN destination_master dm ON tm.destination_id = dm.destination_id JOIN city_master ci ON tm.city_id = ci.city_id WHERE tm.delete_flag = 0 AND tm.destination_id = ?`;
 
     var queryParams = [];
 
@@ -1088,13 +1168,16 @@ const fetchTripByDestinationActivity = async (request, response) => {
           trip_image: data.trip_image,
           max_people: data.max_people,
           advertisement_type: data.advertisement_type,
+          city_name: [data.city_name, data.city_name_arabic],
+          discount: data.discount,
+          coupon_discount: data.coupon_discount,
           price_per_hour: data.price_per_hour,
           pickup_point: data.pickup_point,
           latitude: data.latitude,
           longitude: data.longitude,
           boat_name: data.boat_name_english,
           destination: [data.destination_english, data.destination_arabic],
-          advertisement_type: data.advertisement_type,
+          // advertisement_type: data.advertisement_type,
           advertisement_type_label: "0 = private , 1 = public",
           favourite_status: await getFavouriteStatus(user_id, data.trip_id),
           favourite_status_label: "o for not favourite, 1 for favourite",
@@ -1835,7 +1918,7 @@ const viewTripById = async (request, response) => {
 
     let ViewTrip = await new Promise((resolve, reject) => {
       let tripQuery =
-        "SELECT um.name,um.owner_company_name, um.f_name,um.l_name,um.image,um.address,tm.trip_id, tm.user_id,tm.longitude,tm.latitude, tm.trip_name_english, tm.trip_image, tm.advertisement_type, tm.captain_name_english,tm.contact_number, tm.gender, tm.country_id, tm.trip_type_id, tm.coupon_discount, tm.boat_id, tm.city_id, tm.pickup_point,tm.max_people,tm.description_arabic, tm.description_english,tm.coupon_discount, tm.discount, tm.trip_time, tm.from_time, tm.to_time, tm.price_per_hour, tm.minimum_hours,tm.dates, tm.idle_hours, tm.trip_date, tm.dates, tm.destination_id, tm.free_to_cancel,tm.createtime , cm.country_name, ci.city_name, ttm.name_english AS trip_type_name,bm.boat_registration_number,bm.boat_year,bm.boat_size,bm.boat_capacity,bm.cabins,bm.toilet, bm.boat_name_english, bm.boat_id, bm.boat_brand, dm.destination_english, dm.destination_arabic FROM trip_master tm JOIN country_master cm ON tm.country_id = cm.country_id JOIN city_master ci ON tm.city_id = ci.city_id JOIN boat_master bm ON tm.boat_id = bm.boat_id JOIN trip_type_master ttm ON tm.trip_type_id = ttm.trip_type_id JOIN destination_master dm ON tm.destination_id = dm.destination_id JOIN user_master as um ON um.user_id = tm.user_id WHERE tm.delete_flag = 0 AND tm.trip_id = ?";
+        "SELECT um.name,um.owner_company_name, um.f_name,um.l_name,um.image,um.address,tm.trip_id, tm.user_id,tm.longitude,tm.latitude, tm.trip_name_english, tm.trip_image, tm.advertisement_type, tm.captain_name_english,tm.contact_number, tm.gender, tm.country_id, tm.trip_type_id, tm.coupon_discount, tm.boat_id, tm.city_id, tm.pickup_point,tm.max_people,tm.description_arabic, tm.description_english,tm.coupon_discount, tm.discount, tm.trip_time, tm.from_time, tm.to_time, tm.price_per_hour, tm.minimum_hours,tm.dates, tm.idle_hours, tm.trip_date, tm.dates, tm.destination_id, tm.free_to_cancel,tm.createtime , cm.country_name, cm.country_name_arabic, ci.city_name, ttm.name_english AS trip_type_name,bm.boat_registration_number,bm.boat_year,bm.boat_size,bm.boat_capacity,bm.cabins,bm.toilet, bm.boat_name_english, bm.boat_id, bm.boat_brand, dm.destination_english, dm.destination_arabic FROM trip_master tm JOIN country_master cm ON tm.country_id = cm.country_id JOIN city_master ci ON tm.city_id = ci.city_id JOIN boat_master bm ON tm.boat_id = bm.boat_id JOIN trip_type_master ttm ON tm.trip_type_id = ttm.trip_type_id JOIN destination_master dm ON tm.destination_id = dm.destination_id JOIN user_master as um ON um.user_id = tm.user_id WHERE tm.delete_flag = 0 AND tm.trip_id = ?";
       connection.query(tripQuery, [trip_id], async (error, result) => {
         if (error) {
           reject(error);
@@ -3952,7 +4035,7 @@ const fetchMyBookings = async (request, response) => {
             const tripQuery = `
                     SELECT tm.trip_id, tm.trip_date, tm.dates, tm.trip_image, tm.trip_name_french, tm.trip_name_italian, 
                            tm.trip_name_korean, tm.max_people, tm.price_per_hour,
-                           bm.boat_name_english, bm.boat_name_arabic, 
+                           bm.boat_name_english, bm.boat_name_arabic, tm.advertisement_type,
                            dm.destination_english, dm.destination_arabic 
                     FROM trip_master tm 
                     JOIN boat_master bm ON tm.boat_id = bm.boat_id 
@@ -3982,6 +4065,7 @@ const fetchMyBookings = async (request, response) => {
               ],
               time: slotArr.length > 0 ? slotArr[0].start_time : moment(data.booking_time, "HH:mm:ss").format("hh:mm A"),
               hour: data.hours,
+              advertisement_type: tripDetails.advertisement_type,
               booking_date: data.date
                 ? moment(data.date).format("MMM DD, YYYY")
                 : "NA",
@@ -4322,12 +4406,12 @@ const myFavourite = async (request, response) => {
           const tripDetails = await new Promise((resolve, reject) => {
             let fetchTrips = `SELECT tm.trip_id, tm.trip_date, tm.dates, tm.trip_image, tm.advertisement_type,
                     tm.trip_name_english, tm.trip_name_arabic, tm.trip_name_french, tm.trip_name_italian, tm.trip_name_korean, 
-                    tm.max_people, tm.price_per_hour, 
+                    tm.max_people, tm.price_per_hour, tm.discount, tm.coupon_discount, cc.city_name, cc.city_name_arabic,
                     bm.boat_name_english, bm.boat_name_arabic, bm.boat_name_french, bm.boat_name_italian, bm.boat_name_korean, 
                     dm.destination_english, dm.destination_arabic, dm.destination_french, dm.destination_italian, dm.destination_korean 
                     FROM trip_master tm 
                     JOIN boat_master bm ON tm.boat_id = bm.boat_id 
-                    JOIN destination_master dm ON tm.destination_id = dm.destination_id 
+                    JOIN destination_master dm ON tm.destination_id = dm.destination_id JOIN city_master cc ON cc.city_id = tm.city_id
                     WHERE tm.delete_flag = 0 AND tm.trip_id = ?`;
             connection.query(fetchTrips, [data.trip_id], (err, result) => {
               if (err) reject(err);
@@ -4342,6 +4426,9 @@ const myFavourite = async (request, response) => {
               trip_id: tripDetails[0].trip_id,
               trip_image: tripDetails[0].trip_image,
               advertisement_type: tripDetails[0].advertisement_type,
+              discount: tripDetails[0].discount,
+              coupon_discount: tripDetails[0].coupon_discount,
+              city_name: [tripDetails[0].city_name, tripDetails[0].city_name_arabic],
               favourite_status: await getFavouriteStatus(
                 user_id,
                 tripDetails[0].trip_id

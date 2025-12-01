@@ -232,7 +232,7 @@ const getHistory = async (request, response) => {
 // =============================================================================================================
 const fetchCountry = async (request, response) => {
     try {
-        let fetchCountry = "SELECT country_id, country_name, createtime FROM country_master WHERE delete_flag = 0";
+        let fetchCountry = "SELECT country_id, country_name, country_name_arabic, createtime FROM country_master WHERE delete_flag = 0";
         connection.query(fetchCountry, async (error, info) => {
             if (error) {
                 return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: error.message })
@@ -244,7 +244,8 @@ const fetchCountry = async (request, response) => {
             for (let data of info) {
                 country_arr.push({
                     country_id: data.country_id,
-                    country_name: data.country_name,
+                    country_name: [data.country_name, data.country_name_arabic],
+
                     createtime: moment(data.createtime).format("DD-MM-YYYY hh:ss A"),
                 })
             }
@@ -263,7 +264,7 @@ const fetchCity = async (request, response) => {
             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'country_id' });
         }
         let result = await new Promise((resolve, reject) => {
-            let fetchCity = "SELECT city_id, city_name FROM city_master WHERE country_id = ? AND delete_flag = 0";
+            let fetchCity = "SELECT city_id, city_name, city_name_arabic FROM city_master WHERE country_id = ? AND delete_flag = 0";
             connection.query(fetchCity, [country_id], async (error, info) => {
                 if (error) {
                     reject(error)
@@ -280,7 +281,7 @@ const fetchCity = async (request, response) => {
         for (let data of result) {
             city_arr.push({
                 city_id: data.city_id,
-                city_name: data.city_name,
+                city_name: [data.city_name, data.city_name_arabic],
             })
         }
         return response.status(200).json({ success: true, msg: languageMessage.msgDataFound, city_arr: city_arr })
@@ -2367,11 +2368,11 @@ const getAllTrips = async (request, response) => {
 
         const tripQuery = `
             SELECT 
-                tm.trip_id, tm.trip_image, tm.captain_name_english, tm.captain_name_arabic,
-                tm.boat_id, tm.destination_id, tm.max_people, tm.pickup_point,
+                tm.trip_id, tm.trip_image, tm.captain_name_english, tm.captain_name_arabic, tm.pickup_point, tm.advertisement_type,
+                tm.boat_id, tm.destination_id, tm.max_people, tm.pickup_point, c.city_name, c.city_name_arabic, tm.discount, tm.coupon_discount,
                 tm.price_per_hour, bm.boat_name_english, tm.createtime
             FROM trip_master tm
-            JOIN boat_master bm ON tm.boat_id = bm.boat_id
+            JOIN boat_master bm ON tm.boat_id = bm.boat_id JOIN city_master c ON c.city_id = tm.city_id
             WHERE tm.delete_flag = 0 
             AND bm.delete_flag = 0
             AND tm.user_id IN (?)
@@ -2405,10 +2406,14 @@ const getAllTrips = async (request, response) => {
                 trip_image: data.trip_image,
                 boat_name_english: data.boat_name_english,
                 captain_name: [data.captain_name_arabic, data.captain_name_arabic],
+                coupon_discount: data.coupon_discount,
+                discount: data.discount,
+                advertisement_type: data.advertisement_type,
                 destination_english: data.destination_english,
                 pickup_point: data.pickup_point,
                 max_people: data.max_people,
                 price_per_hour: data.price_per_hour,
+                city_name: [data.city_name, data.city_name_arabic],
                 destinaton: await getDestinatonData(data.destination_id),
                 rating: await getTripAverageAndTotalRating(data.trip_id),
                 createtime: moment(data.createtime).format("DD-MM-YYYY hh:ss A"),
@@ -3609,7 +3614,7 @@ const viewTripDetails = async (request, response) => {
                 tm.from_time, tm.fixed_time, tm.to_time, tm.price_per_hour, tm.minimum_hours, 
                 tm.idle_hours, tm.trip_date, tm.dates, tm.destination_id, tm.free_to_cancel,
                 tm.createtime, 
-                cm.country_name, ci.city_name, 
+                cm.country_name, cm.country_name_arabic, ci.city_name, ci.city_name_arabic,
                 ttm.name_english AS trip_type_name, 
                 bm.boat_capacity,
                 bm.boat_name_english
@@ -3741,8 +3746,8 @@ const viewTripDetails = async (request, response) => {
             destination_id: data.destination_id,
             trip_type_id: data.trip_type_id,
             boat_capacity: data.boat_capacity,
-            country_name: data.country_name,
-            city_name: data.city_name,
+            country_name: [data.country_name, data.country_name_arabic],
+            city_name: [data.city_name, data.city_name_arabic],
             trip_type_name: data.trip_type_name,
             boat_name_english: data.boat_name_english,
             description_english: data.description_english,
@@ -5181,6 +5186,7 @@ const getDestinaton = async (request, response) => {
 //   }
 // }
 
+
 const getTripDetails = async (request, response) => {
     const { trip_id } = request.query;
     try {
@@ -5203,128 +5209,275 @@ const getTripDetails = async (request, response) => {
         let getCoupon = await new Promise((resolve, reject) => {
             let getSql = "SELECT coupon_code, start_date, end_date, coupon_id FROM coupon_master WHERE trip_id = ? AND delete_flag = 0"
             connection.query(getSql, [trip_id], (err, res) => {
-                if (err) {
-                    reject(err)
-                } else {
-                    resolve(res)
-                }
+                if (err) reject(err);
+                else resolve(res);
             })
-        })
+        });
 
+        let newUserId = CheckTrip[0].user_id;
 
-        let newUserId = CheckTrip[0].user_id
-        const deleteChat = "DELETE FROM chat_status_master WHERE user_id = ?"
-        connection.query(deleteChat, [newUserId], async (deleteError, deleteResult) => {
-            if (deleteError) {
-                return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: deleteError.message })
+        // WRAP THIS IN A PROMISE TOO
+        await new Promise((resolve, reject) => {
+            const deleteChat = "DELETE FROM chat_status_master WHERE user_id = ?";
+            connection.query(deleteChat, [newUserId], (deleteError, deleteResult) => {
+                if (deleteError) reject(deleteError);
+                else resolve(deleteResult);
+            });
+        });
+
+        // NOW CONTINUE WITH THE REST
+        let ViewTrip = await new Promise((resolve, reject) => {
+            let tripQuery = `SELECT tm.trip_type_id, tm.trip_id, tm.country_id, tm.city_id, tm.user_id, tm.trip_name_english, tm.trip_image, 
+                tm.advertisement_type, tm.captain_name_english, tm.captain_name_arabic, tm.contact_number, tm.description_arabic, tm.gender, 
+                tm.boat_id, tm.pickup_point, tm.max_people, tm.description_english, tm.coupon_discount, tm.discount, tm.trip_time, 
+                tm.from_time, tm.to_time, tm.fixed_time, tm.price_per_hour, tm.minimum_hours, tm.idle_hours, tm.trip_date, tm.dates, 
+                tm.destination_id, tm.free_to_cancel, tm.createtime, cm.country_name, ci.city_name, ttm.name_english AS trip_type_name, tm.advertisement_type,
+                bm.boat_name_english, bm.boat_name_arabic 
+                FROM trip_master tm 
+                JOIN country_master cm ON tm.country_id = cm.country_id 
+                JOIN city_master ci ON tm.city_id = ci.city_id 
+                JOIN boat_master bm ON tm.boat_id = bm.boat_id 
+                JOIN trip_type_master ttm ON tm.trip_type_id = ttm.trip_type_id 
+                WHERE tm.delete_flag = 0 AND tm.trip_id = ?`;
+            connection.query(tripQuery, [trip_id], (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            });
+        });
+
+        if (ViewTrip.length === 0) {
+            return response.status(200).json({ success: false, msg: languageMessage.msgDataNotFound, trip_arr: [] });
+        }
+
+        let tripImages = await new Promise((resolve, reject) => {
+            let imageQuery = "SELECT trip_image_id , image FROM trip_image_master WHERE trip_id = ? AND delete_flag = 0";
+            connection.query(imageQuery, [trip_id], (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            });
+        });
+
+        let tripAddons = await new Promise((resolve, reject) => {
+            let addonQuery = `SELECT tam.trip_addon_id, tam.addon_id, tam.addon_subcategory_id, tam.trip_id, tam.price, tam.createtime,
+                am.addon_name, asm.sub_category_name 
+                FROM trip_addon_master tam 
+                LEFT JOIN addon_master am ON tam.addon_id = am.addon_id 
+                LEFT JOIN addon_subcategory_master asm ON tam.addon_subcategory_id = asm.addon_subcategory_id 
+                WHERE tam.trip_id = ? AND tam.delete_flag = 0`;
+            connection.query(addonQuery, [trip_id], (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            });
+        });
+
+        const data = ViewTrip[0];
+        const groupedAddons = [];
+        let totalAddonPrice1 = 0;
+
+        tripAddons.forEach(addon => {
+            const addonName = addon.addon_name || "Others";
+            const subCat = addon.sub_category_name || "NA";
+            const price = Number(addon.price) || 0;
+            totalAddonPrice1 += price;
+            const existing = groupedAddons.find(item => item.addonName === addonName);
+            if (existing) {
+                existing.subCat += `, ${subCat}`;
+            } else {
+                groupedAddons.push({ addonName: addonName, subCat: subCat, price: price });
             }
+        });
 
-            let ViewTrip = await new Promise((resolve, reject) => {
-                let tripQuery = `SELECT tm.trip_type_id, tm.trip_id, tm.country_id, tm.city_id, tm.user_id, tm.trip_name_english, tm.trip_image, 
-        tm.advertisement_type, tm.captain_name_english, tm.captain_name_arabic, tm.contact_number, tm.description_arabic, tm.gender, 
-        tm.boat_id, tm.pickup_point, tm.max_people, tm.description_english, tm.coupon_discount, tm.discount, tm.trip_time, 
-        tm.from_time, tm.to_time, tm.fixed_time, tm.price_per_hour, tm.minimum_hours, tm.idle_hours, tm.trip_date, tm.dates, 
-        tm.destination_id, tm.free_to_cancel, tm.createtime, cm.country_name, ci.city_name, ttm.name_english AS trip_type_name, 
-        bm.boat_name_english, bm.boat_name_arabic 
-        FROM trip_master tm 
-        JOIN country_master cm ON tm.country_id = cm.country_id 
-        JOIN city_master ci ON tm.city_id = ci.city_id 
-        JOIN boat_master bm ON tm.boat_id = bm.boat_id 
-        JOIN trip_type_master ttm ON tm.trip_type_id = ttm.trip_type_id 
-        WHERE tm.delete_flag = 0 AND tm.trip_id = ?`;
-                connection.query(tripQuery, [trip_id], (error, result) => {
-                    if (error) reject(error);
-                    else resolve(result);
-                });
-            });
+        let trip_arr = {
+            user_id: data.user_id,
+            trip_id: data.trip_id,
+            trip_image: data.trip_image,
+            advertisement_type: data.advertisement_type,
+            advertisement_type_label: data.advertisement_type === 0 ? "Private" : data.advertisement_type === 1 ? "Public" : "NA",
+            captain_name_english: [data.captain_name_english, data.captain_name_english],
+            contact_number: data.contact_number,
+            pickup_point: data.pickup_point,
+            max_people: data.max_people,
+            price_per_hour: data.price_per_hour,
+            minimum_hours: data.minimum_hours,
+            discount: data.discount,
+            coupon_discount: data.coupon_discount,
+            coupon_code: getCoupon.length > 0 ? getCoupon[0].coupon_code : "NA",
+            coupon_start_date: getCoupon.length > 0 ? moment(getCoupon[0].start_date).format("DD-MM-YYYY") : "NA",
+            coupon_end_date: getCoupon.length > 0 ? moment(getCoupon[0].end_date).format("DD-MM-YYYY") : "NA",
+            trip_time: data.trip_time === 0 ? moment(data.from_time, "HH:mm:ss").format("hh:mm A") + " - " + moment(data.to_time, "HH:mm:ss").format("hh:mm A") : data.trip_time == 1 ? moment(data.from_time, "HH:mm:ss").format("hh:mm A") : "NA",
+            idle_hours: data.idle_hours,
+            trip_date: data.trip_date === 0 ? "All Days" : data.trip_date === 1 ? data.dates : data.trip_date === 2 ? "Weekend(Friday-Saturday)" : "NA",
+            trip_date_type: data.trip_date,
+            destinaton: await getDestinatonData(data.destination_id),
+            activity: await getTripActivity(data.trip_type_id),
+            activity_ids: data.trip_type_id,
+            boat_id: data.boat_id,
+            destination_id: data.destination_id,
+            tripImages: tripImages.length > 0 ? tripImages : "NA",
+            createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A"),
+            description_english: [data.description_english, data.description_arabic],
+            cancle_day: data.free_to_cancel,
+            country_name: data.country_name,
+            city_name: data.city_name,
+            boat_name_english: [data.boat_name_english, data.boat_name_arabic],
+            totalAddonPrice: totalAddonPrice1,
+            addons: groupedAddons.length > 0 ? groupedAddons : "NA"
+        };
 
-            if (ViewTrip.length === 0) {
-                return response.status(200).json({ success: false, msg: languageMessage.msgDataNotFound, trip_arr: [] });
-            }
+        return response.status(200).json({ success: true, msg: languageMessage.msgDataFound, trip_arr: trip_arr });
 
-            let tripImages = await new Promise((resolve, reject) => {
-                let imageQuery = "SELECT trip_image_id , image FROM trip_image_master WHERE trip_id = ? AND delete_flag = 0";
-                connection.query(imageQuery, [trip_id], (error, result) => {
-                    if (error) reject(error);
-                    else resolve(result);
-                });
-            });
-
-            let tripAddons = await new Promise((resolve, reject) => {
-                let addonQuery = `SELECT tam.trip_addon_id, tam.addon_id, tam.addon_subcategory_id, tam.trip_id, tam.price, tam.createtime,
-        am.addon_name, asm.sub_category_name 
-        FROM trip_addon_master tam 
-        LEFT JOIN addon_master am ON tam.addon_id = am.addon_id 
-        LEFT JOIN addon_subcategory_master asm ON tam.addon_subcategory_id = asm.addon_subcategory_id 
-        WHERE tam.trip_id = ? AND tam.delete_flag = 0`;
-                connection.query(addonQuery, [trip_id], (error, result) => {
-                    if (error) reject(error);
-                    else resolve(result);
-                });
-            });
-
-
-
-            const data = ViewTrip[0];
-            const groupedAddons = [];
-            let totalAddonPrice1 = 0;
-
-            tripAddons.forEach(addon => {
-                const addonName = addon.addon_name || "Others";
-                const subCat = addon.sub_category_name || "NA";
-                const price = Number(addon.price) || 0;
-                totalAddonPrice1 += price;
-                // Check if addonName already exists
-                const existing = groupedAddons.find(item => item.addonName === addonName);
-                if (existing) {
-                    existing.subCat += `, ${subCat}`;
-                } else {
-                    groupedAddons.push({ addonName: addonName, subCat: subCat, price: price });
-                }
-            });
-            let trip_arr = {
-                user_id: data.user_id,
-                trip_id: data.trip_id,
-                trip_image: data.trip_image,
-                advertisement_type: data.advertisement_type === 0 ? "Private" : data.advertisement_type === 1 ? "Public" : "NA",
-                captain_name_english: [data.captain_name_english, data.captain_name_english],
-                contact_number: data.contact_number,
-                pickup_point: data.pickup_point,
-                max_people: data.max_people,
-                price_per_hour: data.price_per_hour,
-                minimum_hours: data.minimum_hours,
-                discount: data.discount,
-                coupon_discount: data.coupon_discount,
-                coupon_code: getCoupon.length > 0 ? getCoupon[0].coupon_code : "NA",
-                coupon_start_date: getCoupon.length > 0 ? moment(getCoupon[0].start_date).format("DD-MM-YYYY") : "NA",
-                coupon_end_date: getCoupon.length > 0 ? moment(getCoupon[0].end_date).format("DD-MM-YYYY") : "NA",
-
-                trip_time: data.trip_time === 0 ? moment(data.from_time, "HH:mm:ss").format("hh:mm A") + " - " + moment(data.to_time, "HH:mm:ss").format("hh:mm A") : data.trip_time == 1 ? moment(data.from_time, "HH:mm:ss").format("hh:mm A") : "NA",
-                idle_hours: data.idle_hours,
-                trip_date: data.trip_date === 0 ? "All Days" : data.trip_date === 1 ? data.dates : data.trip_date === 2 ? "Weekend(Friday-Saturday)" : "NA",
-                trip_date_type: data.trip_date,
-                destinaton: await getDestinatonData(data.destination_id),
-                activity: await getTripActivity(data.trip_type_id),
-                activity_ids: data.trip_type_id,
-                boat_id: data.boat_id,
-                destination_id: data.destination_id,
-                tripImages: tripImages.length > 0 ? tripImages : "NA",
-                createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A"),
-                description_english: [data.description_english, data.description_arabic],
-                cancle_day: data.free_to_cancel,
-                country_name: data.country_name,
-                city_name: data.city_name,
-                boat_name_english: [data.boat_name_english, data.boat_name_arabic],
-                totalAddonPrice: totalAddonPrice1,
-                addons: groupedAddons.length > 0 ? groupedAddons : "NA"
-            };
-
-            return response.status(200).json({ success: true, msg: languageMessage.msgDataFound, trip_arr: trip_arr ? trip_arr : "NA" });
-        })
     } catch (error) {
         return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: error.message });
     }
 };
+
+
+// const getTripDetails = async (request, response) => {
+//     const { trip_id } = request.query;
+//     try {
+//         if (!trip_id) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'trip_id' });
+//         }
+
+//         let CheckTrip = await new Promise((resolve, reject) => {
+//             let check = "SELECT trip_id, user_id FROM trip_master WHERE trip_id = ? AND delete_flag = 0";
+//             connection.query(check, [trip_id], (error, result) => {
+//                 if (error) reject(error);
+//                 else resolve(result);
+//             });
+//         });
+
+//         if (CheckTrip.length === 0) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msgDataNotFound });
+//         }
+
+//         let getCoupon = await new Promise((resolve, reject) => {
+//             let getSql = "SELECT coupon_code, start_date, end_date, coupon_id FROM coupon_master WHERE trip_id = ? AND delete_flag = 0"
+//             connection.query(getSql, [trip_id], (err, res) => {
+//                 if (err) {
+//                     reject(err)
+//                 } else {
+//                     resolve(res)
+//                 }
+//             })
+//         })
+
+
+//         let newUserId = CheckTrip[0].user_id
+//         const deleteChat = "DELETE FROM chat_status_master WHERE user_id = ?"
+//         connection.query(deleteChat, [newUserId], async (deleteError, deleteResult) => {
+//             if (deleteError) {
+//                 return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: deleteError.message })
+//             }
+
+//             let ViewTrip = await new Promise((resolve, reject) => {
+//                 let tripQuery = `SELECT tm.trip_type_id, tm.trip_id, tm.trip_type, tm.country_id, tm.city_id, tm.user_id, tm.trip_name_english, tm.trip_image, 
+//         tm.advertisement_type, tm.captain_name_english, tm.captain_name_arabic, tm.contact_number, tm.description_arabic, tm.gender, 
+//         tm.boat_id, tm.pickup_point, tm.max_people, tm.description_english, tm.coupon_discount, tm.discount, tm.trip_time, 
+//         tm.from_time, tm.to_time, tm.fixed_time, tm.price_per_hour, tm.minimum_hours, tm.idle_hours, tm.trip_date, tm.dates, 
+//         tm.destination_id, tm.free_to_cancel, tm.createtime, cm.country_name, ci.city_name, ttm.name_english AS trip_type_name,  tm.advertisement_type,
+//         bm.boat_name_english, bm.boat_name_arabic 
+//         FROM trip_master tm 
+//         JOIN country_master cm ON tm.country_id = cm.country_id 
+//         JOIN city_master ci ON tm.city_id = ci.city_id 
+//         JOIN boat_master bm ON tm.boat_id = bm.boat_id 
+//         JOIN trip_type_master ttm ON tm.trip_type_id = ttm.trip_type_id 
+//         WHERE tm.delete_flag = 0 AND tm.trip_id = ?`;
+//                 connection.query(tripQuery, [trip_id], (error, result) => {
+//                     if (error) reject(error);
+//                     else resolve(result);
+//                 });
+//             });
+
+//             if (ViewTrip.length === 0) {
+//                 return response.status(200).json({ success: false, msg: languageMessage.msgDataNotFound, trip_arr: [] });
+//             }
+
+//             let tripImages = await new Promise((resolve, reject) => {
+//                 let imageQuery = "SELECT trip_image_id , image FROM trip_image_master WHERE trip_id = ? AND delete_flag = 0";
+//                 connection.query(imageQuery, [trip_id], (error, result) => {
+//                     if (error) reject(error);
+//                     else resolve(result);
+//                 });
+//             });
+
+//             let tripAddons = await new Promise((resolve, reject) => {
+//                 let addonQuery = `SELECT tam.trip_addon_id, tam.addon_id, tam.addon_subcategory_id, tam.trip_id, tam.price, tam.createtime,
+//         am.addon_name, asm.sub_category_name 
+//         FROM trip_addon_master tam 
+//         LEFT JOIN addon_master am ON tam.addon_id = am.addon_id 
+//         LEFT JOIN addon_subcategory_master asm ON tam.addon_subcategory_id = asm.addon_subcategory_id 
+//         WHERE tam.trip_id = ? AND tam.delete_flag = 0`;
+//                 connection.query(addonQuery, [trip_id], (error, result) => {
+//                     if (error) reject(error);
+//                     else resolve(result);
+//                 });
+//             });
+
+
+
+//             const data = ViewTrip[0];
+//             const groupedAddons = [];
+//             let totalAddonPrice1 = 0;
+
+//             tripAddons.forEach(addon => {
+//                 const addonName = addon.addon_name || "Others";
+//                 const subCat = addon.sub_category_name || "NA";
+//                 const price = Number(addon.price) || 0;
+//                 totalAddonPrice1 += price;
+//                 // Check if addonName already exists
+//                 const existing = groupedAddons.find(item => item.addonName === addonName);
+//                 if (existing) {
+//                     existing.subCat += `, ${subCat}`;
+//                 } else {
+//                     groupedAddons.push({ addonName: addonName, subCat: subCat, price: price });
+//                 }
+//             });
+//             let trip_arr = {
+//                 user_id: data.user_id,
+//                 trip_id: data.trip_id,
+//                 trip_image: data.trip_image,
+//                 // advertisement_type: data.advertisement_type,
+//                 advertisement_type_label: data.advertisement_type === 0 ? "Private" : data.advertisement_type === 1 ? "Public" : "NA",
+//                 captain_name_english: [data.captain_name_english, data.captain_name_english],
+//                 contact_number: data.contact_number,
+//                 pickup_point: data.pickup_point,
+//                 max_people: data.max_people,
+//                 price_per_hour: data.price_per_hour,
+//                 minimum_hours: data.minimum_hours,
+//                 discount: data.discount,
+//                 coupon_discount: data.coupon_discount,
+//                 coupon_code: getCoupon.length > 0 ? getCoupon[0].coupon_code : "NA",
+//                 coupon_start_date: getCoupon.length > 0 ? moment(getCoupon[0].start_date).format("DD-MM-YYYY") : "NA",
+//                 coupon_end_date: getCoupon.length > 0 ? moment(getCoupon[0].end_date).format("DD-MM-YYYY") : "NA",
+
+//                 trip_time: data.trip_time === 0 ? moment(data.from_time, "HH:mm:ss").format("hh:mm A") + " - " + moment(data.to_time, "HH:mm:ss").format("hh:mm A") : data.trip_time == 1 ? moment(data.from_time, "HH:mm:ss").format("hh:mm A") : "NA",
+//                 idle_hours: data.idle_hours,
+//                 trip_date: data.trip_date === 0 ? "All Days" : data.trip_date === 1 ? data.dates : data.trip_date === 2 ? "Weekend(Friday-Saturday)" : "NA",
+//                 trip_date_type: data.trip_date,
+//                 destinaton: await getDestinatonData(data.destination_id),
+//                 activity: await getTripActivity(data.trip_type_id),
+//                 activity_ids: data.trip_type_id,
+//                 boat_id: data.boat_id,
+//                 destination_id: data.destination_id,
+//                 tripImages: tripImages.length > 0 ? tripImages : "NA",
+//                 createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A"),
+//                 description_english: [data.description_english, data.description_arabic],
+//                 cancle_day: data.free_to_cancel,
+//                 country_name: data.country_name,
+//                 city_name: data.city_name,
+//                 boat_name_english: [data.boat_name_english, data.boat_name_arabic],
+//                 totalAddonPrice: totalAddonPrice1,
+//                 trip_type: data.trip_type,
+//                 addons: groupedAddons.length > 0 ? groupedAddons : "NA"
+//             };
+
+//             return response.status(200).json({ success: true, msg: languageMessage.msgDataFound, trip_arr: trip_arr ? trip_arr : "NA" });
+//         })
+//     } catch (error) {
+//         return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: error.message });
+//     }
+// };
 
 
 const getBookedSlots = async (trip_id) => {

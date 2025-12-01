@@ -2959,7 +2959,7 @@ const fetchCountry = async (request, response) => {
   try {
     let fetchCountry = await new Promise((resolve, reject) => {
       let fetch =
-        "SELECT country_id, country_name , createtime FROM country_master WHERE delete_flag = 0 ORDER BY createtime DESC";
+        "SELECT country_id, country_name , country_name_arabic, createtime FROM country_master WHERE delete_flag = 0 ORDER BY createtime DESC";
       connection.query(fetch, async (error, result) => {
         if (error) {
           reject(error);
@@ -2980,6 +2980,7 @@ const fetchCountry = async (request, response) => {
       country_arr.push({
         country_id: data.country_id,
         country_name: data.country_name,
+        country_name_arabic: data.country_name_arabic,
         createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A"),
       });
     }
@@ -2999,9 +3000,9 @@ const fetchCountry = async (request, response) => {
 };
 // add country
 const addCountry = async (request, response) => {
-  const { country_name } = request.body;
+  const { country_name, country_name_arabic } = request.body;
   try {
-    if (!country_name) {
+    if (!country_name || !country_name_arabic) {
       return response.status(200).json({
         success: false,
         msg: languageMessages.msg_empty_param,
@@ -3031,8 +3032,8 @@ const addCountry = async (request, response) => {
 
     let AddCountry = await new Promise((resolve, reject) => {
       let addQuery =
-        "INSERT INTO country_master (country_name , createtime , updatetime) VALUES ( ?, ?, ?)";
-      connection.query(addQuery, [country_name, newTime, newTime], async (error, result) => {
+        "INSERT INTO country_master (country_name , country_name_arabic, createtime , updatetime) VALUES ( ?, ?, ?, ?)";
+      connection.query(addQuery, [country_name, country_name_arabic, newTime, newTime], async (error, result) => {
         if (error) {
           reject(error);
         } else {
@@ -3059,7 +3060,7 @@ const addCountry = async (request, response) => {
 };
 // edit country API
 const editCountry = async (request, response) => {
-  const { country_id, country_name } = request.body;
+  const { country_id, country_name, country_name_arabic } = request.body;
   try {
     let CheckCountry = await new Promise((resolve, reject) => {
       let Query =
@@ -3101,10 +3102,10 @@ const editCountry = async (request, response) => {
     }
     let CountryUpdate = await new Promise((resolve, reject) => {
       let updateQuery =
-        "UPDATE country_master SET country_name = ? , updatetime = NOW() WHERE country_id = ?";
+        "UPDATE country_master SET country_name = ? , country_name_arabic = ?, updatetime = NOW() WHERE country_id = ?";
       connection.query(
         updateQuery,
-        [country_name, country_id],
+        [country_name, country_name_arabic, country_id],
         async (error, result) => {
           if (error) {
             reject(error);
