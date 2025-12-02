@@ -3251,8 +3251,8 @@ const fetchCityListTrip = async (request, response) => {
   try {
     let fetchCity = await new Promise((resolve, reject) => {
       let query =
-        "SELECT ccm.city_id , ccm.country_id, ccm.city_name , ccm.createtime , cm.country_name FROM city_master ccm JOIN country_master cm ON ccm.country_id = cm.country_id WHERE ccm.delete_flag = 0 AND ccm.country_id = ? ORDER BY ccm.createtime DESC";
-      connection.query(query, [country_id], async (error, result) => {
+        "SELECT ccm.city_id , ccm.country_id, ccm.city_name , ccm.createtime , cm.country_name FROM city_master ccm JOIN country_master cm ON ccm.country_id = cm.country_id WHERE ccm.delete_flag = 0 AND ccm.country_id = 89 ORDER BY ccm.createtime DESC";
+      connection.query(query, async (error, result) => {
         if (error) {
           reject(error);
         } else {

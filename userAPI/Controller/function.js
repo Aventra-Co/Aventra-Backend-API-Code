@@ -75,32 +75,6 @@ async function getUserData(userId) {
 
         });
 
-        // let role_data = 'NA'; 
-
-        // if (results[0].role_id) {
-
-        //      role_data = await new Promise((resolve, reject) => {
-
-        //         let fetchRole = "SELECT role_english,role_arabic, role_french,role_italian, role_korean FROM role_master WHERE role_id = ? AND delete_flag = 0";
-
-        //         connection.query(fetchRole, [results[0].role_id], (error, results) => {
-
-        //             if (error) {
-
-        //                 reject(error);
-
-        //             } else {
-
-        //                 resolve(results);
-
-        //             }
-
-        //         });
-
-        //     })
-
-        // }
-
 
 
         if (results.length > 0) {
@@ -134,7 +108,6 @@ async function getUserData(userId) {
                 country: userData.country_id,
 
                 city: userData.city_id,
-
                 city_name: userData.city_id > 0 ? await getCityName(userData.city_id) : 'NA',
                 country: userData.country_id > 0 ? await getCountryName(userData.country_id) : 'NA',
 
@@ -413,12 +386,12 @@ async function getUserDataWithoutCity(userId) {
 
 async function getCountryName(country_id) {
     return new Promise((resolve, reject) => {
-        const sql = `SELECT country_id, country_name FROM country_master WHERE country_id = ? AND delete_flag = 0`;
+        const sql = `SELECT country_id, country_name, country_name_arabic FROM country_master WHERE country_id = ? AND delete_flag = 0`;
 
         connection.query(sql, [country_id], (err, results) => {
             if (err) return reject(err);
             if (results && results.length > 0) {
-                resolve({ country_id: results[0].country_id, country_name: results[0].country_name });
+                resolve({ country_id: results[0].country_id, country_name: [results[0].country_name, results[0].country_name_arabic] });
             } else {
                 resolve("NA");
             }
@@ -429,11 +402,11 @@ async function getCountryName(country_id) {
 
 async function getCityName(city_id) {
     return new Promise((resolve, reject) => {
-        const sql = `SELECT city_id, city_name FROM city_master WHERE city_id = ? AND delete_flag = 0`;
+        const sql = `SELECT city_id, city_name, city_name_arabic FROM city_master WHERE city_id = ? AND delete_flag = 0`;
         connection.query(sql, [city_id], (err, results) => {
             if (err) return reject(err);
             if (results && results.length > 0) {
-                resolve({ city_id: results[0].city_id, city_name: results[0].city_name });
+                resolve({ city_id: results[0].city_id, city_name: [results[0].city_name, results[0].city_name_arabic], city_name_arabic: results[0].city_name_arabic });
             } else {
                 resolve("NA");
             }

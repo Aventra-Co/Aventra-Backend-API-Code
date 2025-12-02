@@ -82,8 +82,8 @@ const fetchCity = async (request, response) => {
     }
     let result = await new Promise((resolve, reject) => {
       let fetchCity =
-        "SELECT city_id, city_name, city_name_arabic FROM city_master WHERE country_id = ? AND delete_flag = 0";
-      connection.query(fetchCity, [country_id], async (error, info) => {
+        "SELECT city_id, city_name, city_name_arabic FROM city_master WHERE delete_flag = 0 AND country_id = 89";
+      connection.query(fetchCity, async (error, info) => {
         if (error) {
           reject(error);
         } else {

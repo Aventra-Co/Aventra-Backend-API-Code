@@ -260,12 +260,12 @@ const fetchCountry = async (request, response) => {
 const fetchCity = async (request, response) => {
     const { country_id } = request.query;
     try {
-        if (!country_id) {
-            return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'country_id' });
-        }
+        // if (!country_id) {
+        //     return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'country_id' });
+        // }
         let result = await new Promise((resolve, reject) => {
-            let fetchCity = "SELECT city_id, city_name, city_name_arabic FROM city_master WHERE country_id = ? AND delete_flag = 0";
-            connection.query(fetchCity, [country_id], async (error, info) => {
+            let fetchCity = "SELECT city_id, city_name, city_name_arabic FROM city_master WHERE delete_flag = 0 AND country_id = 89";
+            connection.query(fetchCity, async (error, info) => {
                 if (error) {
                     reject(error)
                 }
