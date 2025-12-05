@@ -1559,7 +1559,7 @@ const addOwner = async (request, response) => {
       const title = "Account Created Owner";
       const app_name = "Aventra";
       const app_logo =
-        "https://myboatonline.com/app/server/logo/logo.png";
+        "https://aventra-co.com/app/server/logo/logo.png";
       const mailRes = await mailerAccountOwnerCreate(
         app_name,
         l_name,
@@ -7673,7 +7673,7 @@ const addStaffByAdminSide = async (request, response) => {
           const title = "Account Created Safff";
           const app_name = "Aventra";
           const app_logo =
-            "https://myboatonline.com/app/server/logo/logo.png";
+            "https://aventra-co.com/app/server/logo/logo.png";
           const mailRes = await mailerAccountStaffCreate(
             app_name,
             l_name,
@@ -11637,8 +11637,8 @@ const addSubAdmin = async (request, response) => {
       const title = "Account Created SubAdmin";
       const app_name = "Aventra";
       const app_logo =
-        "https://myboatonline.com/app/server/logo/logo.png";
-      const link = "https://myboatonline.com/app/subadmin/";
+        "https://aventra-co.com/app/server/logo/logo.png";
+      const link = "https://aventra-co.com/app/subadmin/";
       const SubAdminame = name;
       const SubAdminemail = email;
       const SubAdminpassword = password;

@@ -1,11 +1,11 @@
 const nodemailer = require('nodemailer')
 
-let mailHost = 'mail.myboatonline.com';
+let mailHost = 'mail.aventra-co.com';
 let mailPort = 465;
-let mailUsername = 'support@myboatonline.com';
-let mailPassword = 'IAXgDLmH-24H@YjR';
+let mailUsername = 'support@aventra-co.com';
+let mailPassword = 'Vw%xOz*+aRV{mg)e';
 let mailSMTPSecure = 'ssl';
-let mailFrom = 'support@myboatonline.com';
+let mailFrom = 'support@aventra-co.com';
 
 let transporter = nodemailer.createTransport({
     host: mailHost,
@@ -21,15 +21,15 @@ let transporter = nodemailer.createTransport({
 });
 
 async function mailer(postData) {
-    const mailHost = 'mail.myboatonline.com';
+    const mailHost = 'mail.aventra-co.com';
     const mailPort = 465;
-    const mailUsername = 'support@myboatonline.com';
-    const mailPassword = 'IAXgDLmH-24H@YjR';
+    const mailUsername = 'support@aventra-co.com';
+    const mailPassword = 'Vw%xOz*+aRV{mg)e';
     const mailSMTPSecure = 'ssl';
-    const mailFrom = 'support@myboatonline.com';
+    const mailFrom = 'support@aventra-co.com';
 
     const year = new Date().getFullYear();
-    const reset_url = `https://myboatonline.com/app/subadmin/reset-password`;
+    const reset_url = `https://aventra-co.com/app/subadmin/reset-password`;
 
     let transporter = nodemailer.createTransport({
         host: mailHost,
@@ -202,7 +202,7 @@ function mailBodyForgetPassword(postData) {
   
                                   <br />
   
-                                  <center><button style="border:none">  <a href="https://myboatonline.com/app/subadmin/resetpassword" style="display: inline-block; padding: 10px 20px; border-radius: 10px; border: none; background: #5E35B1; color: #fff; text-decoration: none; text-align: center;">
+                                  <center><button style="border:none">  <a href="https://aventra-co.com/app/subadmin/resetpassword" style="display: inline-block; padding: 10px 20px; border-radius: 10px; border: none; background: #5E35B1; color: #fff; text-decoration: none; text-align: center;">
   
       Reset Password
   
@@ -294,17 +294,17 @@ function mailBodyForgetPassword(postData) {
 
 async function contactUsMailer(postData) {
 
-    const mailHost = 'mail.myboatonline.com';
+    const mailHost = 'mail.aventra-co.com';
 
     const mailPort = 465;
 
-    const mailUsername = 'support@myboatonline.com';
+    const mailUsername = 'support@aventra-co.com';
 
-    const mailPassword = 'IAXgDLmH-24H@YjR';
+    const mailPassword = 'Vw%xOz*+aRV{mg)e';
 
     const mailSMTPSecure = 'ssl';
 
-    const mailFrom = 'support@myboatonline.com';
+    const mailFrom = 'support@aventra-co.com';
     const year = '2025'
 
     // const reset_url = "https://meribhiapp.com/2024/workforce/admin/reset-password"
@@ -435,7 +435,7 @@ async function contactUsMailer(postData) {
 
 
 
-                                                    <img src="https://myboatonline.com/app/server/logo/Frame%201707480073.png" alt="" width="15%" height="18%" style="background-color: #e4d7d2; padding:5px">
+                                                    <img src="https://aventra-co.com/app/server/logo/Frame%201707480073.png" alt="" width="15%" height="18%" style="background-color: #e4d7d2; padding:5px">
 
 
 
@@ -659,7 +659,7 @@ async function contactUsMailer(postData) {
 
 async function ActivateDeactivateMailUser(email, subject, mailBody) {
     const mailOptions = {
-        from: "support@myboatonline.com",
+        from: "support@aventra-co.com",
 
         to: email,
 
@@ -841,11 +841,11 @@ async function mailerAccountStaffCreate(
     password,
     app_logo
 ) {
-    const mailHost = "mail.myboatonline.com";
+    const mailHost = "mail.aventra-co.com";
     const mailPort = 465;
-    const mailUsername = "support@myboatonline.com";
-    const mailPassword = "IAXgDLmH-24H@YjR";
-    const mailFrom = "support@myboatonline.com";
+    const mailUsername = "support@aventra-co.com";
+    const mailPassword = "Vw%xOz*+aRV{mg)e";
+    const mailFrom = "support@aventra-co.com";
 
     let transporter = nodemailer.createTransport({
         host: mailHost,

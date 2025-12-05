@@ -925,7 +925,7 @@ const addStaff = async (request, response) => {
                 } else {
                     const title = "Account Created Safff";
                     const app_name = "Aventra";
-                    const app_logo = "https://myboatonline.com/app/server/logo/logo.png";
+                    const app_logo = "https://aventra-co.com/app/server/logo/logo.png";
                     const mailRes = await mailerAccountStaffCreate(
                         app_name,
                         fullname,

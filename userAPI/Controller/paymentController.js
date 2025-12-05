@@ -61,8 +61,8 @@ const PaymentAPI = async (req, res) => {
     const rndnum = String(Math.floor(Math.random() * 90000) + 10000);
     const crossCat = "GEN";
 
-    const SUCCESS_URL = `https://meribhiapp.com/2025/my_boat/server/userAPI/PaymentSuccess`;
-    const FAILURE_URL = `https://meribhiapp.com/2025/my_boat/server/userAPI/PaymentFailure`;
+    const SUCCESS_URL = `https://aventra-co.com/app/server/userAPI/PaymentSuccess`;
+    const FAILURE_URL = `https://aventra-co.com/app/server/userAPI/PaymentFailure`;
 
     // 3. Generate the HashMAC
     const { dataString, hashMac } = generateBookeeyHash({
@@ -210,14 +210,14 @@ const PaymentAPI = async (req, res) => {
 //         return response.status(200).json({
 //           status: false,
 //           checkPaymentStatus:
-//             "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=InternalServerError",
+//             "https://aventra-co.com/app/server/userAPI/finalFailure?reason=InternalServerError",
 //         });
 //       }
 //       if (result.length === 0) {
 //         return response.status(200).json({
 //           status: false,
 //           checkPaymentStatus:
-//             "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=unAuthorizedPayment",
+//             "https://aventra-co.com/app/server/userAPI/finalFailure?reason=unAuthorizedPayment",
 //         });
 //       }
 
@@ -258,33 +258,33 @@ const PaymentAPI = async (req, res) => {
 //             return response.status(200).json({
 //               status: false,
 //               checkPaymentStatus:
-//                 "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=internalServerError",
+//                 "https://aventra-co.com/app/server/userAPI/finalFailure?reason=internalServerError",
 //             });
 //           }
 //           if (res1.affectedRows === 0) {
 //             return response.status(200).json({
 //               status: false,
 //               checkPaymentStatus:
-//                 "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=unauthorizedAccess",
+//                 "https://aventra-co.com/app/server/userAPI/finalFailure?reason=unauthorizedAccess",
 //             });
 //           }
 //         });
 //       } else {
 //         return res.status(200).JSON({
 //           message: "Payment Cancelled !",
-//           successResponse: `https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentCancel`,
+//           successResponse: `https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentCancel`,
 //         });
 //       }
 
 //       return res.status(200).JSON({
 //         message: "Payment Successful!",
-//         successResponse: `https://meribhiapp.com/2025/my_boat/server/userAPI/finalSuccess?finalStatus=${finalStatus}&transaction_id=${txnRefNo}`,
+//         successResponse: `https://aventra-co.com/app/server/userAPI/finalSuccess?finalStatus=${finalStatus}&transaction_id=${txnRefNo}`,
 //       });
 //     });
 //   } catch (error) {
 //     return response.status(200).json({
 //       success: false,
-//       finalResponse: `https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=SomethingWentWrong`,
+//       finalResponse: `https://aventra-co.com/app/server/userAPI/finalFailure?reason=SomethingWentWrong`,
 //     });
 //   }
 // };
@@ -305,14 +305,14 @@ const paymentSuccess = (req, res) => {
         return res.status(200).json({
           status: false,
           checkPaymentStatus:
-            "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=InternalServerError",
+            "https://aventra-co.com/app/server/userAPI/finalFailure?reason=InternalServerError",
         });
       }
       if (result.length === 0) {
         return res.status(200).json({
           status: false,
           checkPaymentStatus:
-            "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=unAuthorizedPayment",
+            "https://aventra-co.com/app/server/userAPI/finalFailure?reason=unAuthorizedPayment",
         });
       }
 
@@ -342,18 +342,18 @@ const paymentSuccess = (req, res) => {
               return res.status(200).json({
                 status: false,
                 checkPaymentStatus:
-                  "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=internalServerError",
+                  "https://aventra-co.com/app/server/userAPI/finalFailure?reason=internalServerError",
               });
             }
             return res.status(200).json({
               message: "Payment Successful!",
-              successResponse: `https://meribhiapp.com/2025/my_boat/server/userAPI/finalSuccess?finalStatus=${finalStatus}&transaction_id=${txnRefNo}`,
+              successResponse: `https://aventra-co.com/app/server/userAPI/finalSuccess?finalStatus=${finalStatus}&transaction_id=${txnRefNo}`,
             });
           });
         } else {
           return res.status(200).json({
             message: "Payment Cancelled!",
-            successResponse: `https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentCancel`,
+            successResponse: `https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentCancel`,
           });
         }
       } catch (error) {
@@ -367,7 +367,7 @@ const paymentSuccess = (req, res) => {
   } catch (error) {
     return res.status(200).json({
       success: false,
-      finalResponse: `https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=SomethingWentWrong`,
+      finalResponse: `https://aventra-co.com/app/server/userAPI/finalFailure?reason=SomethingWentWrong`,
     });
   }
 };
@@ -379,7 +379,7 @@ const paymentSuccess = (req, res) => {
 
 //     if (!txnRefNo) {
 //       const redirectUrl =
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=transactionIdNotFound";
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=transactionIdNotFound";
 //       return await handleRedirectResponse(redirectUrl, res);
 //     }
 
@@ -393,7 +393,7 @@ const paymentSuccess = (req, res) => {
 
 //     if (!hashResult || hashResult.length === 0) {
 //       const redirectUrl =
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=unAuthorizedPayment";
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=unAuthorizedPayment";
 //       return await handleRedirectResponse(redirectUrl, res);
 //     }
 
@@ -416,7 +416,7 @@ const paymentSuccess = (req, res) => {
 
 //     if (finalStatus !== "success") {
 //       const redirectUrl =
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentCancel";
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentCancel";
 //       return await handleRedirectResponse(redirectUrl, res);
 //     }
 
@@ -428,11 +428,11 @@ const paymentSuccess = (req, res) => {
 
 //     if (updateResult.affectedRows === 0) {
 //       const redirectUrl =
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=internalServerError";
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=internalServerError";
 //       return await handleRedirectResponse(redirectUrl, res);
 //     }
 
-//     const successRedirectUrl = `https://meribhiapp.com/2025/my_boat/server/userAPI/finalSuccess?finalStatus=${finalStatus}&transaction_id=${txnRefNo}`;
+//     const successRedirectUrl = `https://aventra-co.com/app/server/userAPI/finalSuccess?finalStatus=${finalStatus}&transaction_id=${txnRefNo}`;
 //     return await handleRedirectResponse(successRedirectUrl, res);
 //   } catch (error) {
 //     console.error("Payment processing error:", error);
@@ -440,13 +440,13 @@ const paymentSuccess = (req, res) => {
 //     let redirectUrl;
 //     if (error.code && error.code.startsWith("ER_")) {
 //       redirectUrl =
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=DBInternalServerError";
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=DBInternalServerError";
 //     } else if (error.response) {
 //       redirectUrl =
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentGatewayError";
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentGatewayError";
 //     } else {
 //       redirectUrl =
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=SomethingWentWrong";
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=SomethingWentWrong";
 //     }
 
 //     return await handleRedirectResponse(redirectUrl, res);
@@ -459,7 +459,7 @@ const paymentSuccess = (req, res) => {
 //     if (!transactionId) {
 //         return res.status(200).json({
 //             status: false,
-//             checkPaymentStatus: "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=transactionIdNotFound",
+//             checkPaymentStatus: "https://aventra-co.com/app/server/userAPI/finalFailure?reason=transactionIdNotFound",
 //         });
 //     }
 
@@ -474,18 +474,18 @@ const paymentSuccess = (req, res) => {
 //             // console.error("Error updating payment status on failure:", err);
 //             return res.status(200).json({
 //                 status: false,
-//                 checkPaymentStatus: "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=DBInternalServerError",
+//                 checkPaymentStatus: "https://aventra-co.com/app/server/userAPI/finalFailure?reason=DBInternalServerError",
 //             });
 //         }
 //         if (result.affectedRows === 0) {
 //             return res.status(200).json({
 //                 status: false,
-//                 checkPaymentStatus: "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentNotDone",
+//                 checkPaymentStatus: "https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentNotDone",
 //             });
 //         }
 //         return res.status(200).send({
 //             status: false,
-//             checkPaymentStatus: "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentNotDone",
+//             checkPaymentStatus: "https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentNotDone",
 //         });
 //     });
 // };
@@ -501,7 +501,7 @@ const paymentSuccess = (req, res) => {
 //         error: "transaction_id_required",
 //         message: "Transaction ID is required",
 //         redirectUrl:
-//           "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=transactionIdNotFound",
+//           "https://aventra-co.com/app/server/userAPI/finalFailure?reason=transactionIdNotFound",
 //       });
 //     }
 
@@ -522,7 +522,7 @@ const paymentSuccess = (req, res) => {
 //         error: "payment_not_found_or_already_processed",
 //         message: "Payment record not found or already processed",
 //         redirectUrl:
-//           "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentNotDone",
+//           "https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentNotDone",
 //       });
 //     }
 
@@ -534,7 +534,7 @@ const paymentSuccess = (req, res) => {
 //       message: "Payment failure recorded successfully",
 //       transactionId,
 //       redirectUrl:
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentFailed",
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentFailed",
 //     });
 //   } catch (error) {
 //     console.error("Payment Failure - Unexpected error:", error);
@@ -545,7 +545,7 @@ const paymentSuccess = (req, res) => {
 //         error: "database_error",
 //         message: "A database error occurred",
 //         redirectUrl:
-//           "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=DBInternalServerError",
+//           "https://aventra-co.com/app/server/userAPI/finalFailure?reason=DBInternalServerError",
 //       });
 //     }
 
@@ -554,7 +554,7 @@ const paymentSuccess = (req, res) => {
 //       error: "server_error",
 //       message: "An unexpected error occurred",
 //       redirectUrl:
-//         "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=InternalServerError",
+//         "https://aventra-co.com/app/server/userAPI/finalFailure?reason=InternalServerError",
 //     });
 //   }
 // };
@@ -576,7 +576,7 @@ const paymentFailure = async (req, res) => {
       return res.status(200).json({
         success: false,
         redirectUrl:
-          "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=transactionIdNotFound"
+          "https://aventra-co.com/app/server/userAPI/finalFailure?reason=transactionIdNotFound"
       })
       // return await handleRedirectResponse(redirectUrl, res);
     }
@@ -593,7 +593,7 @@ const paymentFailure = async (req, res) => {
       return res.status(200).json({
         success: false,
         redirectUrl:
-          "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentNotDone"
+          "https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentNotDone"
       })
       // return await handleRedirectResponse(redirectUrl, res);
     }
@@ -601,7 +601,7 @@ const paymentFailure = async (req, res) => {
     return res.status(200).json({
       success: false,
       redirectUrl:
-        "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=PaymentFailed"
+        "https://aventra-co.com/app/server/userAPI/finalFailure?reason=PaymentFailed"
     })
     // return await handleRedirectResponse(successRedirectUrl, res);
   } catch (error) {
@@ -612,13 +612,13 @@ const paymentFailure = async (req, res) => {
       return res.status(200).json({
         success: false,
         redirectUrl:
-          "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=DBInternalServerError"
+          "https://aventra-co.com/app/server/userAPI/finalFailure?reason=DBInternalServerError"
       })
     } else {
       return res.status(200).json({
         success: false,
         redirectUrl:
-          "https://meribhiapp.com/2025/my_boat/server/userAPI/finalFailure?reason=InternalServerError"
+          "https://aventra-co.com/app/server/userAPI/finalFailure?reason=InternalServerError"
       })
     }
 

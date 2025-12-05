@@ -4622,7 +4622,7 @@ const getContent = async (request, response) => {
         if (!language_id) {
             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'language_id' });
         }
-        const webPath = 'https://myboatonline.com/app/server/ownerAPI/'
+        const webPath = 'https://aventra-co.com/app/server/ownerAPI/'
         language_id = language_id || 0;
         const fetchPrivacyPolicy =
             "SELECT content_id, content_type, content, content_2, content_3, content_4,content_5, createtime FROM content_master WHERE delete_flag = 0";
@@ -6321,7 +6321,7 @@ const fileUpload = async (request, response) => {
 
     try {
         // Get the path of the uploaded image
-        const imagePath = `https://myboatonline.com/app/server/uploads/${image.filename}`;
+        const imagePath = `https://aventra-co.com/app/server/uploads/${image.filename}`;
 
         return response.status(200).json({
             success: true,

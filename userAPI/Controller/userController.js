@@ -307,25 +307,7 @@ const signUp = async (request, response) => {
         key: "f_name",
       });
     }
-    // if (!l_name) {
-    //   return response.status(200).json({
-    //     success: false,
-    //     msg: languageMessage.msg_empty_param,
-    //     key: "l_name",
-    //   });
-    // }
-    // if (!mobile) {
-    //     return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'mobile' });
-    // }
-    // if (!country_id) {
-    //     return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'country_id' });
-    // }
-    // if (!city_id) {
-    //     return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'city_id' });
-    // }
-    // if (!dob) {
-    //     return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'dob' });
-    // }
+
     if (!user_type) {
       return response.status(200).json({
         success: false,

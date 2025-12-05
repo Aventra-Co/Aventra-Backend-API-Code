@@ -15,12 +15,12 @@ async function mailer(
 
 
     // Assuming you have defined these variables somewhere
-    const mailHost = "mail.myboatonline.com";
+    const mailHost = "mail.aventra-co.com";
     const mailPort = "465";
-    const mailUsername = "support@myboatonline.com";
-    const mailPassword = "IAXgDLmH-24H@YjR";
+    const mailUsername = "support@aventra-co.com";
+    const mailPassword = "Vw%xOz*+aRV{mg)e";
     const mailSMTPSecure = "ssl";
-    const mailFrom = "support@myboatonline.com";
+    const mailFrom = "support@aventra-co.com";
 
     // Create a SMTP transporter
     let transporter = nodemailer.createTransport({
@@ -45,7 +45,7 @@ async function mailer(
         <head>
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-            <title>Welcome to 'MUSA APP '</title>
+            <title>Welcome to 'Aventra'</title>
         </head>
     
         <body style="margin: 0; padding: 0; background-color:#ECEFF1; font-size:13px; color:#444; font-family:Arial, Helvetica, sans-serif; padding-top:70px; padding-bottom:70px;">
@@ -143,12 +143,12 @@ async function purchaseSubscription(
 
 
     // Assuming you have defined these variables somewhere
-    const mailHost = "mail.myboatonline.com";
+    const mailHost = "mail.aventra-co.com";
     const mailPort = "465";
-    const mailUsername = "support@myboatonline.com";
-    const mailPassword = "IAXgDLmH-24H@YjR";
+    const mailUsername = "support@aventra-co.com";
+    const mailPassword = "Vw%xOz*+aRV{mg)e";
     const mailSMTPSecure = "ssl";
-    const mailFrom = "support@myboatonline.com";
+    const mailFrom = "support@aventra-co.com";
 
     // Create a SMTP transporter
     let transporter = nodemailer.createTransport({
@@ -173,7 +173,7 @@ async function purchaseSubscription(
         <head>
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-            <title>Welcome to 'MUSA APP '</title>
+            <title>Welcome to 'Aventra '</title>
         </head>
     
         <body style="margin: 0;	padding: 0; background-color:#ECEFF1; font-size:13px; color:#444; font-family:Arial, Helvetica, sans-serif;	padding-top:70px; padding-bottom:70px;">
@@ -273,12 +273,12 @@ async function contectusMailer(
     useremail,
     app_logo
 ) {
-    const mailHost = "mail.myboatonline.com";
+    const mailHost = "mail.aventra-co.com";
     const mailPort = "465";
-    const mailUsername = "support@myboatonline.com";
-    const mailPassword = "IAXgDLmH-24H@YjR";
+    const mailUsername = "support@aventra-co.com";
+    const mailPassword = "Vw%xOz*+aRV{mg)e";
     const mailSMTPSecure = "ssl";
-    const mailFrom = "support@myboatonline.com";
+    const mailFrom = "support@aventra-co.com";
 
     let transporter = nodemailer.createTransport({
         host: mailHost,
@@ -532,12 +532,12 @@ async function contectusMailer(
 var mailSMTPSecure = "ssl";
 
 var transporter = nodemailer.createTransport({
-    host: "mail.myboatonline.com",
+    host: "mail.aventra-co.com",
     port: 465, // Port number should be an integer
     secure: mailSMTPSecure === "ssl", // true for 465, false for other ports
     auth: {
-        user: "support@myboatonline.com",
-        pass: "IAXgDLmH-24H@YjR",
+        user: "support@aventra-co.com",
+        pass: "Vw%xOz*+aRV{mg)e",
     },
     tls: {
         rejectUnauthorized: false, // for testing purposes only, to avoid certificate validation errors
@@ -571,12 +571,12 @@ async function sendMail(email, subject, mailBody) {
 var mailSMTPSecure = "ssl";
 
 var transporter = nodemailer.createTransport({
-    host: "mail.myboatonline.com",
+    host: "mail.aventra-co.com",
     port: 465, // Port number should be an integer
     secure: mailSMTPSecure === "ssl", // true for 465, false for other ports
     auth: {
-        user: "support@myboatonline.com",
-        pass: "IAXgDLmH-24H@YjR",
+        user: "support@aventra-co.com",
+        pass: "Vw%xOz*+aRV{mg)e",
     },
     tls: {
         rejectUnauthorized: false, // for testing purposes only, to avoid certificate validation errors
@@ -586,7 +586,7 @@ var transporter = nodemailer.createTransport({
 // Function to send email
 async function ForgetPasswordMail(email, subject, mailBody) {
     const mailOptions = {
-        from: "support@myboatonline.com",
+        from: "support@aventra-co.com",
         to: email,
         subject: subject,
         html: mailBody,
@@ -771,11 +771,11 @@ async function mailerAccountStaffCreate(
     password,
     app_logo
 ) {
-    const mailHost = "mail.myboatonline.com";
+    const mailHost = "mail.aventra-co.com";
     const mailPort = 465;
-    const mailUsername = "support@myboatonline.com";
-    const mailPassword = "IAXgDLmH-24H@YjR";
-    const mailFrom = "support@myboatonline.com";
+    const mailUsername = "support@aventra-co.com";
+    const mailPassword = "Vw%xOz*+aRV{mg)e";
+    const mailFrom = "support@aventra-co.com";
 
     let transporter = nodemailer.createTransport({
         host: mailHost,

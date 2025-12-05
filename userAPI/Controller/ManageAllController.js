@@ -1237,7 +1237,7 @@ const getContent = async (request, response) => {
   let { language_id } = request.query;
   try {
     // const webPath = 'http://localhost:3001/'
-    const webPath = "https://myboatonline.com/app/server/userAPI/";
+    const webPath = "https://aventra-co.com/app/server/userAPI/";
     language_id = language_id || 0;
     const fetchPrivacyPolicy =
       "SELECT content_id, content_type, content, content_2, content_3, content_4,content_5, createtime FROM content_master WHERE delete_flag = 0";
@@ -6470,10 +6470,10 @@ const downloadApp = async (request, response) => {
         <section>
             <div class="btn-holder">
                 <a class="btn" href="https://apps.apple.com" style="padding-left: 0;">
-                    <img alt="" src="https://myboatonline.com/app/server/downloadImg/appstore.png">
+                    <img alt="" src="https://aventra-co.com/app/server/downloadImg/appstore.png">
                 </a>
                 <a class="btn" href="https://play.google.com"> 
-                    <img alt="" src="https://myboatonline.com/app/server/downloadImg/googleplay.png">
+                    <img alt="" src="https://aventra-co.com/app/server/downloadImg/googleplay.png">
                 </a>
             </div>
         </section>
@@ -6523,7 +6523,7 @@ const shareTrip = async (request, response) => {
 
       // Optional Open Graph image (using your app logo or any placeholder)
       const image =
-        "https://myboatonline.com/app/server/logo/logo.png";
+        "https://aventra-co.com/app/server/logo/logo.png";
 
       return response.send(`
                 <!DOCTYPE html>
@@ -6541,7 +6541,7 @@ const shareTrip = async (request, response) => {
                                     this.timer = setTimeout(this.openWebApp, 3000);
                                 },
                                 openWebApp: function() {
-                                    window.location.replace("https://myboatonline.com/app/server/userAPI/downloadApp");
+                                    window.location.replace("https://aventra-co.com/app/server/userAPI/downloadApp");
                                 }
                             };
                             app.launchApp();
@@ -7881,7 +7881,7 @@ const fileUpload = async (request, response) => {
 
   try {
     // Get the path of the uploaded image
-    const imagePath = `https://myboatonline.com/app/server/uploads/${image.filename}`;
+    const imagePath = `https://aventra-co.com/app/server/uploads/${image.filename}`;
 
     return response.status(200).json({
       success: true,

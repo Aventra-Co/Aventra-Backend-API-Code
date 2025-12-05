@@ -306,7 +306,7 @@ const forgotPasswordResetLink = async (request, response) => {
 
         app_name: "Aventra App",
 
-        app_logo: "https://myboatonline.com/app/server/logo/logo.png"
+        app_logo: "https://aventra-co.com/app/server/logo/logo.png"
 
       }
 
