@@ -41,19 +41,29 @@ const PaymentAPI = async (req, res) => {
       });
     }
 
+    const getClientIP = (req) => {
+      return (
+        req.headers["x-forwarded-for"]?.split(",")[0] ||
+        req.socket.remoteAddress ||
+        req.connection?.remoteAddress ||
+        ""
+      );
+    };
+
+
     let payType = "";
     if (paymethod == 1) {
       payType = "credit";
     } else if (paymethod == 2) {
       payType = "KNET";
     } else if (paymethod == 3) {
-      payType = "amex";
+      payType = "AMEX";
     } else if (paymethod == 4) {
       payType = "Bookeey";
     }
     // const amt = Number(amount).toFixed(2).replace(/\.00$/, "");
     // const amt = Number(amount).toFixed(2);
-    const amt = Number(amount);
+    const amt = Number(amount).toFixed(2);
 
 
     // 2. Generate TXN IDs and randoms
@@ -80,7 +90,8 @@ const PaymentAPI = async (req, res) => {
       DBRqst: "PY_ECom",
       Do_Appinfo: {
         AppTyp: "MOB",
-        IPAddrs: req.ip || "127.0.0.1",
+        // IPAddrs: req.ip || "127.0.0.1",
+        IPAddrs: getClientIP(req),
         Country: "KW",
         AppVer: "1.0",
         ApiVer: "2.1",
@@ -150,7 +161,7 @@ const PaymentAPI = async (req, res) => {
 
       try {
         const paymentGatewayResponse = await axios.post(
-          "https://demo.bookeey.com/pgapi/api/payment/requestLink",
+          "https://pg.bookeey.com/pgapi/api/payment/requestLink",
           paymentRequest,
           { headers: { "Content-Type": "application/json" } }
         );
@@ -325,7 +336,7 @@ const paymentSuccess = (req, res) => {
 
       try {
         const paymentFinalResponse = await axios.post(
-          "https://demo.bookeey.com/pgapi/api/payment/paymentstatus",
+          "https://pg.bookeey.com/pgapi/api/payment/paymentstatus",
           finalRequest,
           { headers: { "Content-Type": "application/json" } }
         );
