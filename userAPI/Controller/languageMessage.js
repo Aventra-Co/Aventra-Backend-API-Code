@@ -194,6 +194,7 @@ const messages = {
   notificationDelete: ["Notification Deleted Successfully", "تم حذف الإشعار بنجاح"],
   couponNotFound: ["Coupon Not Found", "لم يتم العثور على القسيمة"],
   couponNotApplicable: ["Coupon Not Applicable for this trip", "القسيمة غير قابلة للتطبيق"],
+  couponNotApplicableProperty: ["Coupon Not Applicable for this property", "القسيمة غير قابلة للتطبيق"],
   couponValid: ["Coupon Valid", "القسيمة صالحة"]
 };
 

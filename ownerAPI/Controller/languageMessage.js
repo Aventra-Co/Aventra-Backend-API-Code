@@ -127,7 +127,13 @@ const messages = {
   bookingNotFound: ["Booking Not found", "لم يتم العثور على الحجز"],
   deleteUnavailability: ["unavailability Deleted Successfully", "تم حذف وقت عدم التوفر بنجاح"],
   tripDateRequired: ["Trip date is required when trip_date_type is 1", "تاريخ الرحلة مطلوب عندما يكون trip_date_type هو 1"],
-  tripAddedToCalenderSuccessfully: ["Trip Added To Calender", "تمت إضافة الرحلة إلى التقويم"]
+  tripAddedToCalenderSuccessfully: ["Trip Added To Calender", "تمت إضافة الرحلة إلى التقويم"],
+  propertAddedSuccess: ["Property Added Successfully", ""],
+  propertyNotFound: ["Property not found", ""],
+  propertyDeleteSuccess: ["Property Deleted Successfully", ""],
+  propertyUpdateSuccess: ["Property Updated Successfully", ""],
+  propertyAdUpdateSuccess: ["Property advertisement updated successfully", ""],
+  propertyAdAddedSuccess: ["Property advertisement added successfully", ""]
 };
 
 module.exports = messages; 

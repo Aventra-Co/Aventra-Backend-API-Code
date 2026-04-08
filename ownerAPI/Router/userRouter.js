@@ -55,7 +55,8 @@ router.get('/get_all_trips', ManageAllController.getAllTrips);
 router.post('/add_unavailabilty', upload.none(), ManageAllController.addUnavailability);
 router.get("/get_unavailabilty_date", ManageAllController.getUnavailabiltyDate);
 router.get("/get_unavailabilty_by_date", ManageAllController.getUnavailabilty);
-router.get('/get_all_ratings', ManageAllController.getAllRatings);
+router.get('/get_all_ratings', ManageAllController.getAllRatings)
+router.get('/get_all_property_ratings', ManageAllController.getAllPropertyRatings)
 router.get('/view_rating', ManageAllController.viewRating);
 router.get('/get_wallet_details', ManageAllController.getWalletDetails);
 router.get('/view_booking_details', ManageAllController.viewBookingDetails);
@@ -63,8 +64,9 @@ router.get('/get_all_notifications', upload.none(), getNotification);
 router.post('/delete_single_notifications', upload.none(), deleteSingleNotification);
 router.post('/delete_all_notifications', upload.none(), deleteAllNotification);
 router.post('/cancel_trip_owner', upload.none(), ManageAllController.cancelTripStatusOwner)
-router.get('/get_notifications_count', getNotificationCount);
-router.post("/delete_unavailabilty", upload.none(), ManageAllController.deleteUnavailabilty);
+router.get('/get_notifications_count', getNotificationCount)
+router.post("/delete_unavailabilty", upload.none(), ManageAllController.deleteUnavailabilty)
+router.post("/delete_property_unavailabilty", upload.none(), ManageAllController.deletePropertyUnavailability)
 router.post("/add_to_calender", upload.none(), ManageAllController.addToCalander)
 router.get("/get_calender_date", ManageAllController.getCalendarDates)
 router.get("/get_selected_trips", ManageAllController.getSelectedTrips)
@@ -75,6 +77,33 @@ router.post("/user_chat_status", upload.none(), ManageAllController.userChatStat
 router.get("/check_coupon_exist", ManageAllController.checkCouponCode)
 router.get("/get_active_status", ManageAllController.getActiveStatus)
 router.get("/get_boats_by_availability", ManageAllController.getBoatsByAvailability)
+
+//============================= phase 2 =======================================
+router.post("/add_property", upload.none(), ManageAllController.addProperty)
+router.post("/edit_property", upload.none(), ManageAllController.editProperty)
+router.post("/delete_property", upload.none(), ManageAllController.deleteProperty)
+router.get("/get_all_owner_properties", ManageAllController.getAllOwnerProperties)
+
+router.post(
+  '/add_advertisement_property',
+  upload.fields([{ name: 'image' }, { name: 'coverImage' }]),
+  ManageAllController.addAdvertisementProperty
+)
+router.post(
+  '/edit_advertisement_property',
+  upload.fields([{ name: 'image' }, { name: 'coverImage' }]),
+  ManageAllController.editAdvertisementProperty
+)
+
+
+router.get("/get_property_type", ManageAllController.getPropertyType)
+router.post("/delete_advertisement_property", upload.none(), ManageAllController.deleteAdvertisementProperty)
+router.get("/get_all_owner_advertisements", ManageAllController.getAllOwnerAdvertisements)
+router.get("/view_owner_advertisements", ManageAllController.ViewPropertyAdvertisement)
+router.get("/get_all_amenities", ManageAllController.getAllAmenities)
+router.get("/get_owner_property_booking", ManageAllController.getOwnerPropertyBookings)
+router.get("/get_property_history_booking", ManageAllController.getOwnerPropertyHistoryBookings)
+router.get("/view_property_booking_by_bookingid", ManageAllController.viewOwnerPropertyBooking)
 
 module.exports = router;
 

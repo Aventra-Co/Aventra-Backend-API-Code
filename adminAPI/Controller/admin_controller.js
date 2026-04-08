@@ -923,183 +923,6 @@ const editAdminProfile = async (request, response) => {
 
 
 
-//For Owner Name 
-
-// const fetchAllRatingReview = async (request, response) => {
-//   try {
-//     // Fetch all ratings with user and trip information
-//     const fetchRating = await new Promise((resolve, reject) => {
-//       let query = `
-//         SELECT 
-//           rr.rating_review_id, 
-//           rr.user_id, 
-//           um.name AS user_name, 
-//           rr.trip_id, 
-//           tm.trip_name_english, 
-//           tm.user_id AS owner_id,  
-//           rr.time, 
-//           rr.clean, 
-//           rr.captain, 
-//           rr.hospitality, 
-//           rr.food, 
-//           rr.equipment, 
-//           rr.entertainment, 
-//           rr.review, 
-//           rr.createtime
-//         FROM rating_review_master rr
-//         LEFT JOIN user_master um ON rr.user_id = um.user_id
-//         LEFT JOIN trip_master tm ON rr.trip_id = tm.trip_id
-//         WHERE rr.delete_flag = 0
-//         ORDER BY rr.createtime DESC
-//       `;
-
-//       connection.query(query, (error, result) => {
-//         if (error) reject(error);
-//         else resolve(result);
-//       });
-//     });
-
-//     if (fetchRating.length === 0) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: languageMessages.msgDataNotFound,
-//         rating_arr: []
-//       });
-//     }
-
-//     // Get all unique owner IDs from the trips
-//     const ownerIds = [...new Set(fetchRating.map(rating => rating.owner_id))];
-
-//     // Fetch owner names (users with user_type = 3) in a single query
-//     const ownerNames = await new Promise((resolve, reject) => {
-//       let query = `
-//         SELECT user_id, name 
-//         FROM user_master 
-//         WHERE user_id IN (?) AND user_type = 3
-//       `;
-
-//       connection.query(query, [ownerIds], (error, result) => {
-//         if (error) reject(error);
-//         else resolve(result);
-//       });
-//     });
-
-//     // Create a map of owner_id to owner_name for quick lookup
-//     const ownerNameMap = {};
-//     ownerNames.forEach(owner => {
-//       ownerNameMap[owner.user_id] = owner.name;
-//     });
-
-//     // Prepare the response array
-//     let rating_arr = fetchRating.map(data => {
-//       return {
-//         rating_review_id: data.rating_review_id,
-//         user_name: data.user_name,
-//         trip_name_english: data.trip_name_english,
-//         owner_name: ownerNameMap[data.owner_id] || 'Owner not found', // Added owner name
-//         time: data.time,
-//         clean: data.clean,
-//         captain: data.captain,
-//         hospitality: data.hospitality,
-//         food: data.food,
-//         equipment: data.equipment,
-//         entertainment: data.entertainment,
-//         review: data.review,
-//         createtime: moment(data.createtime).format("DD-MM-YYYY HH:mm A")
-//       };
-//     });
-
-//     return response.status(200).json({
-//       success: true,
-//       msg: languageMessages.msgDataFound,
-//       rating_arr: rating_arr
-//     });
-//   }
-//   catch (error) {
-//     console.error("Error in fetchAllRatingReview:", error);
-//     return response.status(500).json({
-//       success: false,
-//       msg: languageMessages.internalServerError,
-//       error: error.message
-//     });
-//   }
-// }
-// fetch all fetch All Rating Review
-
-
-//OLD Rating Review API
-
-// const fetchAllRatingReview = async (request, response) => {
-
-//   try {
-//     const fetchRating = await new Promise((resolve, reject) => {
-
-//       let query = `
-
-//       SELECT 
-//     rr.rating_review_id, 
-//     rr.user_id, 
-//     um.name AS user_name, 
-//     rr.trip_id, 
-//     tm.trip_name_english, 
-//     rr.time, 
-//     rr.clean, 
-//     rr.captain, 
-//     rr.hospitality, 
-//     rr.food, 
-//     rr.equipment, 
-//     rr.entertainment, 
-//     rr.review, 
-//     rr.createtime
-// FROM rating_review_master rr
-// LEFT JOIN user_master um ON rr.user_id = um.user_id
-// LEFT JOIN trip_master tm ON rr.trip_id = tm.trip_id
-// WHERE rr.delete_flag = 0
-// ORDER BY rr.createtime DESC
-
-//       `
-
-//       connection.query(query, async (error, result) => {
-//         if (error) {
-//           reject(error)
-//         }
-//         else {
-//           resolve(result);
-//         }
-//       })
-//     });
-
-//     if (fetchRating.length == 0) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msgDataNotFound, rating_arr: [] })
-//     }
-
-
-//     let rating_arr = []
-
-//     for (let data of fetchRating) {
-
-//       rating_arr.push({
-//         rating_review_id: data.rating_review_id,
-//         user_name: data.user_name,
-//         trip_name_english: data.trip_name_english,
-//         time: data.time,
-//         clean: data.clean,
-//         captain: data.captain,
-//         hospitality: data.hospitality,
-//         food: data.food,
-//         equipment: data.equipment,
-//         entertainment: data.entertainment,
-//         review: data.review,
-//         createtime: moment(data.createtime).format("DD-MM-YYYY HH:mm A")
-//       })
-//     }
-
-//     return response.status(200).json({ success: true, msg: languageMessages.msgDataFound, role_arr: rating_arr })
-//   }
-//   catch (error) {
-//     return response.status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message, key: '2' })
-//   }
-// }
 
 const fetchAllRatingReview = async (request, response) => {
   try {
@@ -1127,7 +950,7 @@ const fetchAllRatingReview = async (request, response) => {
       LEFT JOIN user_master um ON rr.user_id = um.user_id
       LEFT JOIN trip_master tm ON rr.trip_id = tm.trip_id
       LEFT JOIN boat_master bm ON tm.boat_id = bm.boat_id
-      WHERE rr.delete_flag = 0
+      WHERE rr.delete_flag = 0 AND rr.entity_type = 0
       ORDER BY rr.createtime DESC
       `;
 
@@ -1170,6 +993,227 @@ const fetchAllRatingReview = async (request, response) => {
   }
   catch (error) {
     return response.status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message, key: '2' })
+  }
+}
+
+const fetchAllPropertyRatingReview = async (request, response) => {
+  try {
+
+    const fetchRating = await new Promise((resolve, reject) => {
+
+      let query = `
+        SELECT 
+          rr.rating_review_id,
+          rr.user_id,
+          um.name AS user_name,
+
+          rr.trip_id AS property_ad_id,
+
+          pam.property_id,
+          pm.property_name_english,
+
+          pam.user_id AS owner_id,
+          oum.name AS owner_name,
+
+          rr.total_rating,
+          rr.clean,
+          rr.arrangements,
+          rr.review,
+          rr.createtime
+
+        FROM rating_review_master rr
+
+        LEFT JOIN user_master um 
+          ON rr.user_id = um.user_id
+
+        /* ✅ JOIN WITH ADVERTISEMENT */
+        LEFT JOIN property_advertisement_master pam 
+          ON rr.trip_id = pam.property_ad_id
+
+        /* ✅ JOIN WITH PROPERTY */
+        LEFT JOIN property_master pm 
+          ON pam.property_id = pm.property_id
+
+        /* ✅ OWNER */
+        LEFT JOIN user_master oum 
+          ON pam.user_id = oum.user_id
+
+        WHERE rr.delete_flag = 0
+          AND rr.entity_type = 1   
+
+        ORDER BY rr.createtime DESC
+      `;
+
+      connection.query(query, (error, result) => {
+        if (error) {
+          reject(error);
+        } else {
+          resolve(result);
+        }
+      });
+
+    });
+
+    if (fetchRating.length === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msgDataNotFound,
+        rating_arr: []
+      });
+    }
+
+    let rating_arr = [];
+
+    for (let data of fetchRating) {
+      rating_arr.push({
+        rating_review_id: data.rating_review_id,
+
+        user_name: data.user_name,
+
+        property_ad_id: data.property_ad_id,
+
+        property_id: data.property_id,
+        property_name_english: data.property_name_english,
+
+        owner_name: data.owner_name,
+
+        total_rating: data.total_rating,
+        clean: data.clean,
+        arrangements: data.arrangements,
+
+        review: data.review,
+        createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A")
+      });
+    }
+
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.msgDataFound,
+      rating_arr: rating_arr
+    });
+
+  } catch (error) {
+
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message,
+      key: '2'
+    });
+
+  }
+}
+
+const fetchUserPropertyRatingReview = async (request, response) => {
+  try {
+
+    const { user_id } = request.query;
+
+    if (!user_id) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "user_id"
+      });
+    }
+
+    const fetchRating = await new Promise((resolve, reject) => {
+
+      let query = `
+        SELECT 
+          rr.rating_review_id,
+          rr.user_id,
+          um.name AS user_name,
+
+          rr.trip_id AS property_ad_id,
+
+          pam.property_id,
+          pm.property_name_english,
+
+          pam.user_id AS owner_id,
+          oum.name AS owner_name,
+
+          rr.total_rating,
+          rr.clean,
+          rr.arrangements,
+          rr.review,
+          rr.createtime
+
+        FROM rating_review_master rr
+
+        LEFT JOIN user_master um 
+          ON rr.user_id = um.user_id
+
+        LEFT JOIN property_advertisement_master pam 
+          ON rr.trip_id = pam.property_ad_id
+
+        LEFT JOIN property_master pm 
+          ON pam.property_id = pm.property_id
+
+        LEFT JOIN user_master oum 
+          ON pam.user_id = oum.user_id
+
+        WHERE rr.delete_flag = 0
+          AND rr.entity_type = 1
+          AND rr.user_id = ?
+
+        ORDER BY rr.createtime DESC
+      `;
+
+      connection.query(query, [user_id], (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      });
+
+    });
+
+    if (fetchRating.length === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msgDataNotFound,
+        rating_arr: []
+      });
+    }
+
+    let rating_arr = [];
+
+    for (let data of fetchRating) {
+      rating_arr.push({
+        rating_review_id: data.rating_review_id,
+
+        user_name: data.user_name,
+
+        property_ad_id: data.property_ad_id,
+
+        property_id: data.property_id,
+        property_name_english: data.property_name_english,
+
+        owner_name: data.owner_name,
+
+        total_rating: data.total_rating,
+        clean: data.clean,
+        arrangements: data.arrangements,
+
+        review: data.review,
+        createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A")
+      });
+    }
+
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.msgDataFound,
+      rating_arr: rating_arr
+    });
+
+  } catch (error) {
+
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message,
+      key: '2'
+    });
+
   }
 }
 
@@ -1348,6 +1392,10 @@ module.exports = {
   editAdminProfile,
 
   fetchAllRatingReview,
+
+  fetchAllPropertyRatingReview,
+
+  fetchUserPropertyRatingReview,
 
   deleteRating,
 

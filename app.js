@@ -30,13 +30,13 @@ app.use(express.urlencoded({ extended: true }));
 
 
 
-app.use('/app/server/userAPI', UserRouter);
+app.use('/temp/server/userAPI', UserRouter);
 
-app.use('/app/server/ownerAPI', OwnerRouter);
+app.use('/temp/server/ownerAPI', OwnerRouter);
 
-app.use('/app/server/adminAPI', AdminRouter);
+app.use('/temp/server/adminAPI', AdminRouter);
 
-app.use('/app/server/subadminAPI', SubAdminRouter);
+app.use('/temp/server/subadminAPI', SubAdminRouter);
 
 
 app.listen(3001, () => {

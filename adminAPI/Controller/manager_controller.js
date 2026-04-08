@@ -37,13 +37,15 @@ const dashboardCount = async (request, response) => {
     let boatcount = 0;
     let contactusCount = 0;
     let earningcount = 0;
+    let propertycount = 0
     usercount = await userCount();
     tripcount = await tripCount();
     ownercount = await OwnerCount();
     staffcount = await StaffCount();
     boatcount = await BoatCount();
     contactusCount = await ContactCount();
-    earningcount = await EarningCount();
+    earningcount = await EarningCount()
+    propertycount = await propertyCount()
     return response.status(200).json({
       success: true,
       msg: languageMessages.msgDataFound,
@@ -54,6 +56,7 @@ const dashboardCount = async (request, response) => {
       boatcount: boatcount,
       contactusCount: contactusCount,
       earningcount: earningcount,
+      propertyCount: propertycount
     });
   } catch (error) {
     return response.status(200).json({
@@ -165,7 +168,7 @@ const ActivateDeactivateUser = async (request, response) => {
               const mailResponse = await ActivateDeactivateMailUser(
                 userEmail,
                 subject,
-                mailBody
+                mailBody,
               );
               if (mailResponse.success) {
                 return response
@@ -192,7 +195,7 @@ const ActivateDeactivateUser = async (request, response) => {
               key: "2",
             });
           }
-        }
+        },
       );
     });
   } catch (error) {
@@ -335,7 +338,8 @@ const fetchUserTripDetails = async (request, response) => {
       key: "2",
     });
   }
-};
+}
+
 // Fetch all deleted Users in Manage deleted user section
 const fetchAllDeletedUsers = async (request, response) => {
   try {
@@ -496,7 +500,7 @@ const sendReply = async (request, response) => {
         Dear ${userName},<br />
         Thank you for reaching out to us. We have received your message<br/> and our team has reviewed your inquiry.<br/>
         <b>${reply}</b><br/>
-        If you have any further questions or need additional assistance<br/>please don’t hesitate to reply to this email or contact us.<br />
+        If you have any further questions or need additional assistance<br/>please donâ€™t hesitate to reply to this email or contact us.<br />
         We appreciate your patience and look forward to helping you resolve this matter.
         </div>`,
       };
@@ -525,7 +529,7 @@ const sendReply = async (request, response) => {
                     info: info,
                   });
                 }
-              }
+              },
             );
           } else {
             return response.status(200).json({
@@ -1071,7 +1075,7 @@ const getUserAnalyticalReports = async (req, res) => {
           "monthly",
           current_year,
           current_month,
-          "All"
+          "All",
         );
         month_report_arr.push({
           month: month_text,
@@ -1083,7 +1087,7 @@ const getUserAnalyticalReports = async (req, res) => {
           "yearly",
           i,
           "",
-          "All"
+          "All",
         );
         year_report_arr.push({ year: i, year_user_arr: year_user_arr });
       }
@@ -1154,7 +1158,7 @@ const getStaffAnalyticalReports = async (req, res) => {
           "monthly",
           current_year,
           current_month,
-          "All"
+          "All",
         );
         month_report_arr.push({
           month: month_text,
@@ -1166,7 +1170,7 @@ const getStaffAnalyticalReports = async (req, res) => {
           "yearly",
           i,
           "",
-          "All"
+          "All",
         );
         year_report_arr.push({ year: i, year_user_arr: year_user_arr });
       }
@@ -1237,7 +1241,7 @@ const getOwnerAnalyticalReports = async (req, res) => {
           "monthly",
           current_year,
           current_month,
-          "All"
+          "All",
         );
         month_report_arr.push({
           month: month_text,
@@ -1249,7 +1253,7 @@ const getOwnerAnalyticalReports = async (req, res) => {
           "yearly",
           i,
           "",
-          "All"
+          "All",
         );
         year_report_arr.push({ year: i, year_user_arr: year_user_arr });
       }
@@ -1320,7 +1324,7 @@ const getTripAnalyticalReports = async (req, res) => {
           "monthly",
           current_year,
           current_month,
-          "All"
+          "All",
         );
         month_report_arr.push({
           month: month_text,
@@ -1332,7 +1336,7 @@ const getTripAnalyticalReports = async (req, res) => {
           "yearly",
           i,
           "",
-          "All"
+          "All",
         );
         year_report_arr.push({ year: i, year_trip_arr: year_user_arr });
       }
@@ -1517,7 +1521,7 @@ const addOwner = async (request, response) => {
       });
     }
 
-    let newTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
+    let newTime = moment().add(3, "hours").format("YYYY-MM-DD HH:mm:ss");
 
     let HashPassword = await hashPassword(password);
     let AddOwner = await new Promise((resolve, reject) => {
@@ -1539,7 +1543,7 @@ const addOwner = async (request, response) => {
         1,
         3,
         newTime,
-        newTime
+        newTime,
       ];
       connection.query(addOwner, value, async (err, res) => {
         if (err) {
@@ -1558,8 +1562,7 @@ const addOwner = async (request, response) => {
     } else {
       const title = "Account Created Owner";
       const app_name = "Aventra";
-      const app_logo =
-        "https://aventra-co.com/app/server/logo/logo.png";
+      const app_logo = "https://aventra-co.com/app/server/logo/logo.png";
       const mailRes = await mailerAccountOwnerCreate(
         app_name,
         l_name,
@@ -1569,7 +1572,7 @@ const addOwner = async (request, response) => {
         password,
         merchant_id,
         owner_company_name,
-        app_logo
+        app_logo,
       );
       if (mailRes.status === "yes") {
         return response
@@ -1708,7 +1711,7 @@ const activateDeactivateOwner = async (request, response) => {
     const mailResponse = await ActivateDeactivateMailUser(
       userEmail,
       subject,
-      mailBody
+      mailBody,
     );
     if (mailResponse.success) {
       return response
@@ -2228,7 +2231,7 @@ const fetchStaffData = async (request, response) => {
         key: "user_id",
       });
     }
-    user_id = decode(user_id);
+    // user_id = decode(user_id);
     let staffTrips = await fetchStaffTrips(user_id);
     let unavailability = await fetchStaffUnavailability(user_id);
     return response.status(200).json({
@@ -2389,7 +2392,7 @@ const addRole = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (Insert.affectedRows == 0) {
@@ -2494,7 +2497,7 @@ const editRole = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkRole.length > 0) {
@@ -2516,7 +2519,7 @@ const editRole = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (Update.affectedRows == 0) {
@@ -2535,13 +2538,14 @@ const editRole = async (request, response) => {
       key: "2",
     });
   }
-};
+}
+
 // fetch all banner
 const fetchBanner = async (request, response) => {
   try {
     let fetchBanner = await new Promise((resolve, reject) => {
       let fetch =
-        "SELECT bm.banner_id , um.user_id, bm.link , bm.image, bm.type, bm.start_date, bm.end_date, bm.start_time , bm.end_time, bm.createtime, tm.random_id, tm.trip_id, um.f_name, um.l_name, um.name  FROM banner_master bm LEFT JOIN user_master um ON bm.user_id = um.user_id LEFT JOIN trip_master tm ON tm.trip_id = bm.trip_id WHERE bm.delete_flag = 0 ORDER BY bm.createtime DESC";
+        "SELECT bm.banner_id , um.user_id, bm.link , bm.image, bm.entity_type, bm.type, bm.start_date, bm.end_date, bm.start_time , bm.end_time, bm.createtime, tm.random_id, tm.trip_id, um.f_name, um.l_name, um.name  FROM banner_master bm LEFT JOIN user_master um ON bm.user_id = um.user_id LEFT JOIN trip_master tm ON tm.trip_id = bm.trip_id WHERE bm.delete_flag = 0 ORDER BY bm.createtime DESC";
       connection.query(fetch, async (error, result) => {
         if (error) {
           reject(error);
@@ -2564,6 +2568,7 @@ const fetchBanner = async (request, response) => {
         user_id: data.user_id,
         type: data.type,
         link: data.link,
+        entity_type: data.entity_type,
         trip_id: data.trip_id,
         random_id: data.random_id,
         image: data.image,
@@ -2593,47 +2598,11 @@ const fetchBanner = async (request, response) => {
   }
 };
 
-// add banner
-// const addBanner = async (request, response) => {
-//   const { user_id, start_time, end_time } = request.body;
-//   try {
-//     // if (!link) {
-//     //   return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: 'link' })
-//     // }
-//     if (!user_id) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: 'user_id' })
-//     }
-//     if (!start_time || !end_time) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: '2' })
-//     }
-//     let image = request.file ? request.file.filename : null;
-//     let addBanner = await new Promise((resolve, reject) => {
-//       let addQuery = "INSERT INTO banner_master ( image , user_id, start_time, end_time, createtime , updatetime) VALUES (?,?,?,?,NOW(), NOW())";
-//       connection.query(addQuery, [image, user_id, start_time, end_time], async (error, result) => {
-//         if (error) {
-//           reject(error);
-//         }
-//         else {
-//           resolve(result)
-//         }
-//       })
-//     });
-//     if (addBanner.affectedRows == 0) {
-//       return response.status(200).json({ success: false, msg: languageMessages.internalServerError })
-//     }
-//     return response.status(200).json({ success: true, msg: languageMessages.bannerAdded })
-//   }
-//   catch (error) {
-//     return response.status(200).status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message })
-//   }
-// }
-
-// add banner
 const addBanner = async (request, response) => {
-  const { type, user_id, trip_id, link, start_date, end_date } = request.body;
+  const { type, entity_type, user_id, trip_id, link, start_date, end_date } = request.body;
 
   try {
-    // Validate required fields based on type
+
     if (typeof type === "undefined") {
       return response.status(200).json({
         success: false,
@@ -2642,8 +2611,17 @@ const addBanner = async (request, response) => {
       });
     }
 
+    if (typeof entity_type === "undefined") {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "entity_type",
+      });
+    }
+
+    /* ---------- TYPE VALIDATION ---------- */
+
     if (type == 0) {
-      // Type 0 requires link, start_date, end_date, image
       if (!link) {
         return response.status(200).json({
           success: false,
@@ -2652,7 +2630,6 @@ const addBanner = async (request, response) => {
         });
       }
     } else if (type == 1) {
-      // Type 1 requires user_id, trip_id, start_date, end_date, image
       if (!user_id) {
         return response.status(200).json({
           success: false,
@@ -2668,116 +2645,102 @@ const addBanner = async (request, response) => {
         });
       }
     } else {
-      return response
-        .status(200)
-        .json({ success: false, msg: "Invalid banner type" });
+      return response.status(200).json({
+        success: false,
+        msg: "Invalid banner type"
+      });
+    }
+
+    /* ---------- ENTITY VALIDATION ---------- */
+
+    if (entity_type == 0) {
+      // boat â†’ trip_id
+      if (type == 1 && !trip_id) {
+        return response.status(200).json({
+          success: false,
+          msg: "trip_id required for boat"
+        });
+      }
+    } else if (entity_type == 1) {
+      // property â†’ property_ad_id stored in trip_id
+      if (type == 1 && !trip_id) {
+        return response.status(200).json({
+          success: false,
+          msg: "property_ad_id required"
+        });
+      }
+    } else {
+      return response.status(200).json({
+        success: false,
+        msg: "Invalid entity_type"
+      });
     }
 
     if (!start_date || !end_date) {
       return response.status(200).json({
         success: false,
         msg: languageMessages.msg_empty_param,
-        key: "2",
+        key: "date",
       });
     }
 
-    let newTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
-
+    let newTime = moment().add(3, "hours").format("YYYY-MM-DD HH:mm:ss");
     let image = request.file ? request.file.filename : null;
 
-    let addBanner = await new Promise((resolve, reject) => {
-      let addQuery =
-        "INSERT INTO banner_master (type, image, user_id, trip_id, link, start_date, end_date, createtime, updatetime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    const result = await new Promise((resolve, reject) => {
+
+      const sql = `
+        INSERT INTO banner_master
+        (entity_type, type, image, user_id, trip_id, link, start_date, end_date, createtime, updatetime)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `;
 
       connection.query(
-        addQuery,
-        [type, image, user_id, trip_id, link, start_date, end_date, newTime, newTime],
-        async (error, result) => {
-          if (error) {
-            reject(error);
-          } else {
-            resolve(result);
-          }
-        }
+        sql,
+        [
+          entity_type,
+          type,
+          image,
+          user_id,
+          trip_id, // ðŸ”¥ same column used for both
+          link,
+          start_date,
+          end_date,
+          newTime,
+          newTime
+        ],
+        (err, res) => err ? reject(err) : resolve(res)
       );
+
     });
 
-    if (addBanner.affectedRows == 0) {
-      return response
-        .status(200)
-        .json({ success: false, msg: languageMessages.internalServerError });
+    if (result.affectedRows == 0) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.internalServerError
+      });
     }
 
-    return response
-      .status(200)
-      .json({ success: true, msg: languageMessages.bannerAdded });
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.bannerAdded
+    });
+
   } catch (error) {
     return response.status(200).json({
       success: false,
       msg: languageMessages.internalServerError,
-      error: error.message,
+      error: error.message
     });
   }
 };
 
-// edit banner
-// const editBanner = async (request, response) => {
-//   const { banner_id, user_id, start_time, end_time } = request.body;
-//   try {
-//     if (!banner_id) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: 'banner_id' })
-//     }
-//     // if (!link) {
-//     //   return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: 'link' })
-//     // }
-//     if (!user_id) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: 'user_id' })
-//     }
-//     if (!start_time || !end_time) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: '2' })
-//     }
-//     let image = request.file ? request.file.filename : null;
-//     let checkBanner = await new Promise((resolve, reject) => {
-//       let addQuery = "SELECT banner_id , image FROM banner_master WHERE delete_flag = 0 AND banner_id = ?";
-//       connection.query(addQuery, [banner_id], async (error, result) => {
-//         if (error) {
-//           reject(error);
-//         }
-//         else {
-//           resolve(result[0])
-//         }
-//       })
-//     });
-//     if (image == null) {
-//       image = checkBanner.image;
-//     }
-//     let addBanner = await new Promise((resolve, reject) => {
-//       let addQuery = "UPDATE banner_master SET  image = ? , user_id = ?, start_time = ?, end_time = ?, updatetime = NOW() WHERE banner_id = ?";
-//       connection.query(addQuery, [image, user_id, start_time, end_time, banner_id], async (error, result) => {
-//         if (error) {
-//           reject(error);
-//         }
-//         else {
-//           resolve(result)
-//         }
-//       })
-//     });
-//     if (addBanner.affectedRows == 0) {
-//       return response.status(200).json({ success: false, msg: languageMessages.internalServerError })
-//     }
-//     return response.status(200).json({ success: true, msg: languageMessages.bannerEdited })
-//   }
-//   catch (error) {
-//     return response.status(200).status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message })
-//   }
-// }
-
 const editBanner = async (request, response) => {
-  const { banner_id, type, user_id, trip_id, link, start_date, end_date } =
-    request.body;
+
+  const { banner_id, type, entity_type, user_id, trip_id, link, start_date, end_date } = request.body;
 
   try {
-    // Validate required fields
+
     if (!banner_id) {
       return response.status(200).json({
         success: false,
@@ -2794,8 +2757,17 @@ const editBanner = async (request, response) => {
       });
     }
 
+    if (typeof entity_type === "undefined") {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "entity_type",
+      });
+    }
+
+    /* ---------- TYPE VALIDATION ---------- */
+
     if (type == 0) {
-      // Type 0 requires link
       if (!link) {
         return response.status(200).json({
           success: false,
@@ -2804,7 +2776,6 @@ const editBanner = async (request, response) => {
         });
       }
     } else if (type == 1) {
-      // Type 1 requires user_id and trip_id
       if (!user_id) {
         return response.status(200).json({
           success: false,
@@ -2820,86 +2791,93 @@ const editBanner = async (request, response) => {
         });
       }
     } else {
-      return response
-        .status(200)
-        .json({ success: false, msg: "Invalid banner type" });
+      return response.status(200).json({
+        success: false,
+        msg: "Invalid banner type"
+      });
     }
 
     if (!start_date || !end_date) {
       return response.status(200).json({
         success: false,
         msg: languageMessages.msg_empty_param,
-        key: "2",
+        key: "date",
       });
     }
 
-    // Get current banner data
-    let checkBanner = await new Promise((resolve, reject) => {
-      let query =
-        "SELECT banner_id, image FROM banner_master WHERE delete_flag = 0 AND banner_id = ?";
-      connection.query(query, [banner_id], (error, result) => {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(result[0]);
-        }
-      });
-    });
+    /* ---------- CHECK EXIST ---------- */
 
-    if (!checkBanner) {
-      return response
-        .status(200)
-        .json({ success: false, msg: "Banner not found" });
-    }
-
-    // Handle image update
-    let image = request.file ? request.file.filename : checkBanner.image;
-
-    // Update banner
-    let updateBanner = await new Promise((resolve, reject) => {
-      let updateQuery = `
-        UPDATE banner_master 
-        SET type = ?, 
-            image = ?, 
-            user_id = ?, 
-            trip_id = ?, 
-            link = ?, 
-            start_date = ?, 
-            end_date = ?, 
-            updatetime = NOW() 
-        WHERE banner_id = ?`;
-
+    const banner = await new Promise((resolve, reject) => {
       connection.query(
-        updateQuery,
-        [type, image, user_id, trip_id, link, start_date, end_date, banner_id],
-        (error, result) => {
-          if (error) {
-            reject(error);
-          } else {
-            resolve(result);
-          }
-        }
+        "SELECT image FROM banner_master WHERE banner_id = ? AND delete_flag = 0",
+        [banner_id],
+        (err, res) => err ? reject(err) : resolve(res[0])
       );
     });
 
-    if (updateBanner.affectedRows == 0) {
-      return response
-        .status(200)
-        .json({ success: false, msg: languageMessages.internalServerError });
+    if (!banner) {
+      return response.status(200).json({
+        success: false,
+        msg: "Banner not found"
+      });
     }
 
-    return response
-      .status(200)
-      .json({ success: true, msg: languageMessages.bannerEdited });
+    let image = request.file ? request.file.filename : banner.image;
+
+    const result = await new Promise((resolve, reject) => {
+
+      const sql = `
+        UPDATE banner_master SET
+          entity_type = ?,
+          type = ?,
+          image = ?,
+          user_id = ?,
+          trip_id = ?,
+          link = ?,
+          start_date = ?,
+          end_date = ?,
+          updatetime = NOW()
+        WHERE banner_id = ?
+      `;
+
+      connection.query(
+        sql,
+        [
+          entity_type,
+          type,
+          image,
+          user_id,
+          trip_id,
+          link,
+          start_date,
+          end_date,
+          banner_id
+        ],
+        (err, res) => err ? reject(err) : resolve(res)
+      );
+
+    });
+
+    if (result.affectedRows == 0) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.internalServerError
+      });
+    }
+
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.bannerEdited
+    });
+
   } catch (error) {
     return response.status(200).json({
       success: false,
       msg: languageMessages.internalServerError,
-      error: error.message,
+      error: error.message
     });
   }
 };
-
 // delete banner API
 const deleteBanner = async (request, response) => {
   const { banner_id } = request.body;
@@ -3028,18 +3006,22 @@ const addCountry = async (request, response) => {
       });
     }
 
-    let newTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
+    let newTime = moment().add(3, "hours").format("YYYY-MM-DD HH:mm:ss");
 
     let AddCountry = await new Promise((resolve, reject) => {
       let addQuery =
         "INSERT INTO country_master (country_name , country_name_arabic, createtime , updatetime) VALUES ( ?, ?, ?, ?)";
-      connection.query(addQuery, [country_name, country_name_arabic, newTime, newTime], async (error, result) => {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(result);
-        }
-      });
+      connection.query(
+        addQuery,
+        [country_name, country_name_arabic, newTime, newTime],
+        async (error, result) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve(result);
+          }
+        },
+      );
     });
     if (AddCountry.affectedRows == 0) {
       return response
@@ -3090,7 +3072,7 @@ const editCountry = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (CheckCountryExist.length > 0) {
@@ -3112,7 +3094,7 @@ const editCountry = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (CountryUpdate.affectedRows == 0) {
@@ -3205,7 +3187,7 @@ const fetchCityList = async (request, response) => {
   try {
     let fetchCity = await new Promise((resolve, reject) => {
       let query =
-        "SELECT ccm.city_id , ccm.country_id, ccm.city_name , ccm.city_name_arabic, ccm.createtime , cm.country_name FROM city_master ccm JOIN country_master cm ON ccm.country_id = cm.country_id WHERE ccm.delete_flag = 0 ORDER BY ccm.createtime DESC";
+        "SELECT ccm.city_id , ccm.country_id, ccm.city_name , ccm.city_image, ccm.city_name_arabic, ccm.createtime , cm.country_name FROM city_master ccm JOIN country_master cm ON ccm.country_id = cm.country_id WHERE ccm.delete_flag = 0 ORDER BY ccm.createtime DESC";
       connection.query(query, async (error, result) => {
         if (error) {
           reject(error);
@@ -3229,6 +3211,7 @@ const fetchCityList = async (request, response) => {
         country_name: data.country_name,
         city_name_arabic: data.city_name_arabic,
         city_name: data.city_name,
+        city_image: data.city_image,
         createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A"),
       });
     }
@@ -3251,7 +3234,7 @@ const fetchCityListTrip = async (request, response) => {
   try {
     let fetchCity = await new Promise((resolve, reject) => {
       let query =
-        "SELECT ccm.city_id , ccm.country_id, ccm.city_name , ccm.createtime , cm.country_name FROM city_master ccm JOIN country_master cm ON ccm.country_id = cm.country_id WHERE ccm.delete_flag = 0 AND ccm.country_id = 89 ORDER BY ccm.createtime DESC";
+        "SELECT ccm.city_id , ccm.country_id, ccm.city_name , ccm.city_image, ccm.createtime , cm.country_name FROM city_master ccm JOIN country_master cm ON ccm.country_id = cm.country_id WHERE ccm.delete_flag = 0 AND ccm.country_id = 89 ORDER BY ccm.createtime DESC";
       connection.query(query, async (error, result) => {
         if (error) {
           reject(error);
@@ -3274,6 +3257,7 @@ const fetchCityListTrip = async (request, response) => {
         country_id: data.country_id,
         country_name: data.country_name,
         city_name: data.city_name,
+        city_image: data.city_image,
         createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A"),
       });
     }
@@ -3293,6 +3277,7 @@ const fetchCityListTrip = async (request, response) => {
 // API for add city
 const addCity = async (request, response) => {
   const { country_id, city_name, city_name_arabic } = request.body;
+
   try {
     if (!country_id) {
       return response.status(200).json({
@@ -3315,21 +3300,19 @@ const addCity = async (request, response) => {
         key: "city_name_arabic",
       });
     }
+
+    // ✅ Get uploaded file name
+    let city_image = request.file ? request.file.filename : null;
+
     let CheckCountryCity = await new Promise((resolve, reject) => {
       let fetch =
-        "SELECT city_id FROM city_master WHERE country_id = ? AND city_name = ? AND  delete_flag = 0";
-      connection.query(
-        fetch,
-        [country_id, city_name],
-        async (error, result) => {
-          if (error) {
-            reject(error);
-          } else {
-            resolve(result);
-          }
-        }
-      );
+        "SELECT city_id FROM city_master WHERE country_id = ? AND city_name = ? AND delete_flag = 0";
+      connection.query(fetch, [country_id, city_name], (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      });
     });
+
     if (CheckCountryCity.length > 0) {
       return response.status(200).json({
         success: false,
@@ -3338,75 +3321,82 @@ const addCity = async (request, response) => {
       });
     }
 
-    let newTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
+    let newTime = moment().add(3, "hours").format("YYYY-MM-DD HH:mm:ss");
 
     let AddCountryCity = await new Promise((resolve, reject) => {
       let addQuery =
-        "INSERT INTO city_master (country_id, city_name , city_name_arabic, createtime , updatetime) VALUES (?,?,?,?,?)";
+        "INSERT INTO city_master (country_id, city_name, city_name_arabic, city_image, createtime, updatetime) VALUES (?,?,?,?,?,?)";
+
       connection.query(
         addQuery,
-        [country_id, city_name, city_name_arabic, newTime, newTime],
-        async (error, result) => {
-          if (error) {
-            reject(error);
-          } else {
-            resolve(result);
-          }
-        }
+        [
+          country_id,
+          city_name,
+          city_name_arabic,
+          city_image,
+          newTime,
+          newTime,
+        ],
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        },
       );
     });
+
     if (AddCountryCity.affectedRows == 0) {
-      return response
-        .status(200)
-        .json({ success: false, msg: languageMessages.internalServerError });
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.internalServerError,
+      });
     }
-    return response
-      .status(200)
-      .json({ success: true, msg: languageMessages.CityAdded });
+
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.CityAdded,
+    });
   } catch (error) {
     return response.status(200).json({
       success: false,
       msg: languageMessages.internalServerError,
       error: error.message,
-      key: "2",
     });
   }
 };
 // edit city
 const editCity = async (request, response) => {
   const { city_id, country_id, city_name, city_name_arabic } = request.body;
+
   try {
     let CheckCity = await new Promise((resolve, reject) => {
       let Query =
         "SELECT city_id FROM city_master WHERE city_id = ? AND delete_flag = 0";
-      connection.query(Query, [city_id], async (error, result) => {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(result);
-        }
+      connection.query(Query, [city_id], (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
       });
     });
+
     if (CheckCity.length == 0) {
-      return response
-        .status(200)
-        .json({ success: false, msg: languageMessages.msgDataNotFound });
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msgDataNotFound,
+      });
     }
+
     let CheckCityExist = await new Promise((resolve, reject) => {
       let Query =
         "SELECT city_id FROM city_master WHERE country_id = ? AND city_name = ? AND city_id != ?";
       connection.query(
         Query,
         [country_id, city_name, city_id],
-        async (error, result) => {
-          if (error) {
-            reject(error);
-          } else {
-            resolve(result);
-          }
-        }
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        },
       );
     });
+
     if (CheckCityExist.length > 0) {
       return response.status(200).json({
         success: false,
@@ -3414,33 +3404,54 @@ const editCity = async (request, response) => {
         key: "exist",
       });
     }
+
+    // ✅ Handle optional image update
+    let city_image = request.file ? request.file.filename : null;
+
+    let updateQuery = "";
+    let queryParams = [];
+
+    if (city_image) {
+      updateQuery =
+        "UPDATE city_master SET country_id = ?, city_name = ?, city_name_arabic = ?, city_image = ?, updatetime = NOW() WHERE city_id = ?";
+      queryParams = [
+        country_id,
+        city_name,
+        city_name_arabic,
+        city_image,
+        city_id,
+      ];
+    } else {
+      updateQuery =
+        "UPDATE city_master SET country_id = ?, city_name = ?, city_name_arabic = ?, updatetime = NOW() WHERE city_id = ?";
+      queryParams = [
+        country_id,
+        city_name,
+        city_name_arabic,
+        city_id,
+      ];
+    }
+
     let CityUpdate = await new Promise((resolve, reject) => {
-      let updateQuery =
-        "UPDATE city_master SET country_id = ? , city_name = ?, city_name_arabic = ?, updatetime = NOW() WHERE city_id = ?";
-      connection.query(
-        updateQuery,
-        [country_id, city_name, city_name_arabic, city_id],
-        async (error, result) => {
-          if (error) {
-            reject(error);
-          } else {
-            resolve(result);
-          }
-        }
-      );
+      connection.query(updateQuery, queryParams, (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      });
     });
+
     if (CityUpdate.affectedRows == 0) {
       return response.status(200).json({
         success: false,
         msg: languageMessages.internalServerError,
-        key: "2",
       });
     }
-    return response
-      .status(200)
-      .json({ success: true, msg: languageMessages.cityUpdated });
+
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.cityUpdated,
+    });
   } catch (error) {
-    return response.status(200).status(200).json({
+    return response.status(200).json({
       success: false,
       msg: languageMessages.internalServerError,
       error: error.message,
@@ -3624,7 +3635,7 @@ const addTripType = async (request, response) => {
       });
     }
 
-    let newTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
+    let newTime = moment().add(3, "hours").format("YYYY-MM-DD HH:mm:ss");
 
     const image = request.files["image"]
       ? request.files["image"][0].filename
@@ -3663,7 +3674,7 @@ const addTripType = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (addTripType.affectedRows == 0) {
@@ -3801,7 +3812,7 @@ const editTripType = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkName.length > 0) {
@@ -3824,7 +3835,7 @@ const editTripType = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
 
@@ -3954,7 +3965,7 @@ const addCouponCode = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (addCoupon.affectedRows == 0) {
@@ -4016,7 +4027,7 @@ const editCouponCode = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (editCoupon.affectedRows == 0) {
@@ -4245,7 +4256,7 @@ const fetchTripById = async (request, response) => {
               }
             });
           });
-        })
+        }),
       );
     }
 
@@ -4555,7 +4566,7 @@ const addDestination = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (AddDestination.affectedRows == 0) {
@@ -4825,7 +4836,7 @@ async function fetchOwnerTripRatings(trips) {
               trip_arr.push({
                 ...item,
                 createtime: moment(item.createtime).format(
-                  "DD-MM-YYYY hh:mm A"
+                  "DD-MM-YYYY hh:mm A",
                 ),
               });
             });
@@ -4869,6 +4880,19 @@ async function tripCount() {
         reject(err);
       } else {
         resolve(res.length > 0 ? res[0].trip_count : 0);
+      }
+    });
+  });
+}
+async function propertyCount() {
+  return new Promise((resolve, reject) => {
+    let count =
+      "SELECT COUNT(*) AS property_count FROM property_advertisement_master WHERE delete_flag = 0 ";
+    connection.query(count, async (err, res) => {
+      if (err) {
+        reject(err);
+      } else {
+        resolve(res.length > 0 ? res[0].property_count : 0);
       }
     });
   });
@@ -5015,7 +5039,7 @@ const editDestination = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkDuplicateDestination.length > 0) {
@@ -5048,7 +5072,7 @@ const editDestination = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (updateDestination.affectedRows === 0) {
@@ -5273,7 +5297,7 @@ const addFoodCategory = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkFoodCategory.length > 0) {
@@ -5301,7 +5325,7 @@ const addFoodCategory = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (AddCategory.affectedRows == 0) {
@@ -5405,7 +5429,7 @@ const editFoodCategory = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkDuplicateCategory.length > 0) {
@@ -5443,7 +5467,7 @@ const editFoodCategory = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (updateCategory.affectedRows === 0) {
@@ -5647,7 +5671,7 @@ const addFoodSubCategory = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkFoodCategory.length > 0) {
@@ -5680,7 +5704,7 @@ const addFoodSubCategory = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (AddCategory.affectedRows === 0) {
@@ -5927,7 +5951,7 @@ const editFoodSubCategory = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkDuplicateCategory.length > 0) {
@@ -5969,7 +5993,7 @@ const editFoodSubCategory = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (updateCategory.affectedRows === 0) {
@@ -6123,7 +6147,7 @@ const addEquipment = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (addEquipmentNew.affectedRows === 0) {
@@ -6290,7 +6314,7 @@ const editEquipment = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkDuplicateEquipment.length > 0) {
@@ -6330,7 +6354,7 @@ const editEquipment = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (updateEquipment.affectedRows === 0) {
@@ -6646,7 +6670,7 @@ const addActivity = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (addActivityNew.affectedRows === 0) {
@@ -6759,7 +6783,7 @@ const editActivity = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (checkDuplicateActivity.length > 0) {
@@ -6799,7 +6823,7 @@ const editActivity = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (updateActivity.affectedRows === 0) {
@@ -6891,7 +6915,7 @@ const updateCommission = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (update.affectedRows == 0) {
@@ -6994,7 +7018,6 @@ const fetchEarning = async (request, response) => {
   }
 };
 
-
 const getBookedSlots = async (trip_booking_id) => {
   return new Promise((resolve, reject) => {
     const slotSql = `
@@ -7024,16 +7047,13 @@ const getBookedSlots = async (trip_booking_id) => {
         trip_id: slot.trip_id,
         start_time: moment(slot.start_time, "HH:mm:ss").format("hh:mm A"),
         end_time: moment(slot.end_time, "HH:mm:ss").format("hh:mm A"),
-        date: slot.date
-          ? moment(slot.date).format("DD-MM-YYYY")
-          : "NA",
+        date: slot.date ? moment(slot.date).format("DD-MM-YYYY") : "NA",
       }));
 
       resolve(formattedSlots);
     });
   });
 };
-
 
 // API for fetchBooking details
 const fetchBooking = async (request, response) => {
@@ -7077,7 +7097,7 @@ const fetchBooking = async (request, response) => {
     }
     let booking_arr = [];
     for (let data of tripDetails) {
-      const slotArray = await getBookedSlots(data.trip_booking_id)
+      const slotArray = await getBookedSlots(data.trip_booking_id);
       let current_date = moment().format("YYYY-MM-DD");
       let booking_date = data.booking_date;
       let status = 0;
@@ -7330,7 +7350,7 @@ const getEarningAnalyticalReports = async (req, res) => {
             "monthly",
             current_year,
             current_month,
-            "All"
+            "All",
           );
         month_report_arr.push({
           month: month_text,
@@ -7343,7 +7363,7 @@ const getEarningAnalyticalReports = async (req, res) => {
             "yearly",
             i,
             "",
-            "All"
+            "All",
           );
         year_report_arr.push({ year: i, year_trip_arr: year_user_arr });
       }
@@ -7402,7 +7422,7 @@ const UpdateCouponStatus = async (request, response) => {
                   resolve(res1.affectedRows);
                 }
               });
-            })
+            }),
           );
         }
       }
@@ -7672,8 +7692,7 @@ const addStaffByAdminSide = async (request, response) => {
         } else {
           const title = "Account Created Safff";
           const app_name = "Aventra";
-          const app_logo =
-            "https://aventra-co.com/app/server/logo/logo.png";
+          const app_logo = "https://aventra-co.com/app/server/logo/logo.png";
           const mailRes = await mailerAccountStaffCreate(
             app_name,
             l_name,
@@ -7681,7 +7700,7 @@ const addStaffByAdminSide = async (request, response) => {
             f_name,
             email,
             password,
-            app_logo
+            app_logo,
           );
           if (mailRes.status === "yes") {
             return response
@@ -7934,9 +7953,9 @@ const editStaffByAdminSide = async (request, response) => {
                 .status(200)
                 .json({ success: true, msg: languageMessages.staffEdit });
             }
-          }
+          },
         );
-      }
+      },
     );
   } catch (error) {
     return response.status(200).json({
@@ -8541,7 +8560,6 @@ const fetchBoatsWithTripsByUserId = async (request, response) => {
       msg: languageMessages.msgDataFound,
       boat_arr: availableBoats,
     });
-
   } catch (error) {
     return response.status(200).json({
       success: false,
@@ -8550,7 +8568,6 @@ const fetchBoatsWithTripsByUserId = async (request, response) => {
     });
   }
 };
-
 
 async function getEquipmentData(item_id, quantity, price, checked) {
   return new Promise((resolve, reject) => {
@@ -8664,393 +8681,6 @@ async function generateOTP(limit) {
   return OTP;
 }
 
-
-
-// const addTrip = async (request, response) => {
-//   try {
-//     const {
-//       captain_name_english,
-//       trip_time,
-//       user_id,
-//       captain_name_arabic,
-//       trip_close_time,
-//       trip_open_time,
-//       fixed_time,
-//       max_people,
-//       contact_number,
-//       discount,
-//       coupon_discount,
-//       description_english,
-//       gender,
-//       description_arabic,
-//       country_id,
-//       city_id,
-//       trip_type_id,
-//       trip_date_type,
-//       advertisement_type,
-//       boat_id,
-//       pickup_point,
-//       latitude,
-//       longitude,
-//       price_per_hour,
-//       minimum_hours,
-//       idle_hours,
-//       free_to_cancel,
-//       trip_date,
-//       destination_id,
-//       coupon_code,
-//       start_date,
-//       end_date,
-//     } = request.body;
-
-//     const addonFields = {};
-//     const addonSubCategories = {};
-
-//     const addonNames = Object.keys(request.body).filter(
-//       (key) => key.endsWith("_arr") && key !== "image"
-//     );
-
-//     for (const addonName of addonNames) {
-//       try {
-//         addonFields[addonName] = Array.isArray(request.body[addonName])
-//           ? request.body[addonName]
-//           : JSON.parse(request.body[addonName]);
-
-//         const baseName = addonName.replace("_arr", "");
-//         addonSubCategories[baseName] = addonFields[addonName];
-//       } catch (error) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: `Invalid format for ${addonName}`,
-//           error: error.message,
-//         });
-//       }
-//     }
-
-//     const requiredFields = [
-//       "captain_name_english",
-//       "trip_time",
-//       "user_id",
-//       "max_people",
-//       "contact_number",
-//       "description_english",
-//       "gender",
-//       "country_id",
-//       "city_id",
-//       "trip_type_id",
-//       "trip_date_type",
-//       "advertisement_type",
-//       "boat_id",
-//       "pickup_point",
-//       "latitude",
-//       "longitude",
-//       "price_per_hour",
-//       "minimum_hours",
-//       "idle_hours",
-//       "free_to_cancel",
-//       "destination_id",
-//     ];
-
-//     for (let field of requiredFields) {
-//       if (!request.body[field]) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: `${field} is required`,
-//           key: field,
-//         });
-//       }
-//     }
-
-//     if (coupon_code) {
-//       if (!start_date) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: "start_date is required",
-//           key: "start_date",
-//         });
-//       }
-//       if (!end_date) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: "end_date is required",
-//           key: "end_date",
-//         });
-//       }
-//     }
-
-//     if (trip_time === 0) {
-//       if (!trip_close_time || !trip_open_time) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: "trip_close_time and trip_open_time are required when trip_time = 0",
-//         });
-//       }
-//     } else if (trip_time === 1) {
-//       if (!fixed_time) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: "fixed_time is required when trip_time = 1",
-//         });
-//       }
-//     }
-
-//     if (trip_date_type === 1 && !trip_date) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: "trip_date is required when trip_date_type = 1",
-//       });
-//     }
-
-//     let getCapacity = await new Promise((resolve, reject) => {
-//       let sqlQuery = `SELECT boat_capacity FROM boat_master WHERE boat_id =? AND delete_flag = 0`;
-//       connection.query(sqlQuery, [boat_id], (err, results) => {
-//         if (err) reject(err);
-//         else resolve(results);
-//       });
-//     });
-
-//     const boatCapacity = Number(getCapacity[0]?.boat_capacity || 0);
-//     const peopleCount = Number(max_people || 0);
-
-//     if (peopleCount > boatCapacity) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: "The number of people you entered is greater than the boat's capacity",
-//         key: "capacity",
-//       });
-//     }
-
-//     const images = request.files?.image;
-//     if (!images || images.length === 0) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: "At least one image is required",
-//       });
-//     }
-//     const coverImage = request.files["coverImage"]
-//       ? request.files["coverImage"][0].filename
-//       : null;
-
-//     const random_id = await generateOTP(10);
-//     const currentTime = new Date();
-
-//     const InsertQuery = `INSERT INTO trip_master 
-//       (user_id, random_id, trip_image, advertisement_type, captain_name_english, 
-//       captain_name_arabic, contact_number, gender, country_id, trip_type_id, boat_id, 
-//       city_id, pickup_point, latitude, longitude, max_people, description_english, 
-//       description_arabic, idle_hours, coupon_discount, discount, trip_time, from_time, 
-//       to_time, minimum_hours, price_per_hour, trip_date, dates, free_to_cancel, createtime, 
-//       updatetime, destination_id) 
-//       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
-
-//     const values = [
-//       user_id,
-//       random_id,
-//       coverImage,
-//       advertisement_type,
-//       captain_name_english,
-//       captain_name_arabic,
-//       contact_number,
-//       gender,
-//       country_id,
-//       trip_type_id,
-//       boat_id,
-//       city_id,
-//       pickup_point,
-//       latitude,
-//       longitude,
-//       max_people,
-//       description_english,
-//       description_arabic,
-//       idle_hours,
-//       coupon_discount,
-//       discount,
-//       trip_time,
-//       trip_time == 0 ? trip_open_time : fixed_time,
-//       trip_close_time,
-//       minimum_hours,
-//       price_per_hour,
-//       trip_date_type,
-//       trip_date,
-//       free_to_cancel,
-//       currentTime,
-//       currentTime,
-//       destination_id,
-//     ];
-
-//     connection.beginTransaction(async (beginErr) => {
-//       if (beginErr) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: "Transaction failed to start",
-//           error: beginErr.message,
-//         });
-//       }
-
-//       try {
-//         connection.query(InsertQuery, values, async (error, resultInsert) => {
-//           if (error) {
-//             return connection.rollback(() => {
-//               response.status(200).json({ success: false, msg: error.message });
-//             });
-//           }
-
-//           const trip_id = resultInsert.insertId;
-
-//           try {
-//             // ---------- SLOT GENERATION LOGIC ----------
-//             if (trip_time == 0) {
-//               try {
-//                 const slotResult = await generateAndInsertSlots(
-//                   trip_id,
-//                   minimum_hours,
-//                   idle_hours,
-//                   trip_open_time,
-//                   trip_close_time,
-//                   trip_date_type,
-//                   trip_date
-//                 );
-//                 if (!slotResult.success) {
-//                   return connection.rollback(() => {
-//                     response.status(200).json({
-//                       success: false,
-//                       msg: "Slot generation failed",
-//                       error: slotResult.error || slotResult.msg,
-//                       key: "slot_error"
-//                     });
-//                   });
-//                 }
-//               } catch (slotErr) {
-//                 return connection.rollback(() => {
-//                   response.status(200).json({
-//                     success: false,
-//                     msg: "Slot generation failed",
-//                     error: slotErr.message,
-//                   });
-//                 });
-//               }
-//             } else if (trip_time == 1) {
-//               try {
-//                 const slotResult = await generateFixedSlots(trip_id, fixed_time);
-//                 if (!slotResult.success) {
-//                   return connection.rollback(() => {
-//                     response.status(200).json({
-//                       success: false,
-//                       msg: "Fixed slot generation failed",
-//                       error: slotResult.error || slotResult.msg,
-//                       key: "slot_error"
-//                     });
-//                   });
-//                 }
-//               } catch (slotErr) {
-//                 return connection.rollback(() => {
-//                   response.status(200).json({
-//                     success: false,
-//                     msg: "Fixed slot generation failed",
-//                     error: slotErr.message,
-//                   });
-//                 });
-//               }
-//             }
-//             // ------------------------------------------
-
-//             await Promise.all(
-//               images.map((img) => {
-//                 return new Promise((resolve, reject) => {
-//                   connection.query(
-//                     `INSERT INTO trip_image_master (trip_id, image, createtime, updatetime) 
-//                      VALUES (?, ?, NOW(), NOW())`,
-//                     [trip_id, img.filename],
-//                     (err, res) => (err ? reject(err) : resolve(res))
-//                   );
-//                 });
-//               })
-//             );
-
-//             const addonInsertPromises = [];
-//             for (const [addonType, items] of Object.entries(addonSubCategories)) {
-//               const checkedItems = items.filter(
-//                 (item) => item.checkStatus === 1 || item.checked === 1
-//               );
-
-//               checkedItems.forEach((item) => {
-//                 addonInsertPromises.push(
-//                   new Promise((resolve, reject) => {
-//                     connection.query(
-//                       `INSERT INTO trip_addon_master 
-//                        (addon_id, addon_subcategory_id, trip_id, price, createtime, updatetime) 
-//                        VALUES (?, ?, ?, ?, NOW(), NOW())`,
-//                       [
-//                         item.addon_id || 0,
-//                         item.addon_subcategory_id || item.item_id,
-//                         trip_id,
-//                         item.price || 0,
-//                       ],
-//                       (err, res) => (err ? reject(err) : resolve(res))
-//                     );
-//                   })
-//                 );
-//               });
-//             }
-//             await Promise.all(addonInsertPromises);
-
-//             if (coupon_code) {
-//               await new Promise((resolve, reject) => {
-//                 connection.query(
-//                   `INSERT INTO coupon_master (trip_id, coupon_code, start_date, end_date, createtime, updatetime) 
-//                    VALUES (?, ?, ?, ?, NOW(), NOW())`,
-//                   [trip_id, coupon_code, start_date, end_date],
-//                   (err, res) => (err ? reject(err) : resolve(res))
-//                 );
-//               });
-//             }
-
-//             connection.commit((commitErr) => {
-//               if (commitErr) {
-//                 return connection.rollback(() => {
-//                   response.status(200).json({
-//                     success: false,
-//                     msg: "Transaction commit failed",
-//                     error: commitErr.message,
-//                   });
-//                 });
-//               }
-
-//               response.status(200).json({
-//                 success: true,
-//                 msg: "Trip created successfully",
-//                 trip_id,
-//               });
-//             });
-//           } catch (insertError) {
-//             connection.rollback(() => {
-//               response.status(200).json({
-//                 success: false,
-//                 msg: "Error during insertions",
-//                 error: insertError.message,
-//               });
-//             });
-//           }
-//         });
-//       } catch (transactionError) {
-//         connection.rollback(() => {
-//           response.status(200).json({
-//             success: false,
-//             msg: "Transaction failed",
-//             error: transactionError.message,
-//           });
-//         });
-//       }
-//     });
-//   } catch (error) {
-//     response.status(200).json({
-//       success: false,
-//       msg: "Internal server error",
-//       error: error.message,
-//     });
-//   }
-// };
-
 const addTrip = async (request, response) => {
   try {
     const {
@@ -9092,7 +8722,7 @@ const addTrip = async (request, response) => {
     const addonSubCategories = {};
 
     const addonNames = Object.keys(request.body).filter(
-      (key) => key.endsWith("_arr") && key !== "image"
+      (key) => key.endsWith("_arr") && key !== "image",
     );
 
     for (const addonName of addonNames) {
@@ -9186,14 +8816,14 @@ const addTrip = async (request, response) => {
       });
     }
 
-    let newTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
+    let newTime = moment().add(3, "hours").format("YYYY-MM-DD HH:mm:ss");
 
     let normalizedTripDate = "";
     if (trip_date) {
       // remove spaces, split, then join with ", "
       normalizedTripDate = trip_date
         .split(",")
-        .map(d => d.trim())
+        .map((d) => d.trim())
         .join(", ");
     }
 
@@ -9305,7 +8935,7 @@ const addTrip = async (request, response) => {
                   trip_open_time,
                   trip_close_time,
                   trip_date_type,
-                  trip_date
+                  trip_date,
                 );
                 if (!slotResult.success) {
                   return connection.rollback(() => {
@@ -9313,7 +8943,7 @@ const addTrip = async (request, response) => {
                       success: false,
                       msg: "Slot generation failed",
                       error: slotResult.error || slotResult.msg,
-                      key: "slot_error"
+                      key: "slot_error",
                     });
                   });
                 }
@@ -9328,14 +8958,17 @@ const addTrip = async (request, response) => {
               }
             } else if (trip_time == 1) {
               try {
-                const slotResult = await generateFixedSlots(trip_id, fixed_time);
+                const slotResult = await generateFixedSlots(
+                  trip_id,
+                  fixed_time,
+                );
                 if (!slotResult.success) {
                   return connection.rollback(() => {
                     response.status(200).json({
                       success: false,
                       msg: "Fixed slot generation failed",
                       error: slotResult.error || slotResult.msg,
-                      key: "slot_error"
+                      key: "slot_error",
                     });
                   });
                 }
@@ -9358,16 +8991,18 @@ const addTrip = async (request, response) => {
                     `INSERT INTO trip_image_master (trip_id, image, createtime, updatetime) 
                      VALUES (?, ?, NOW(), NOW())`,
                     [trip_id, img.filename],
-                    (err, res) => (err ? reject(err) : resolve(res))
+                    (err, res) => (err ? reject(err) : resolve(res)),
                   );
                 });
-              })
+              }),
             );
 
             const addonInsertPromises = [];
-            for (const [addonType, items] of Object.entries(addonSubCategories)) {
+            for (const [addonType, items] of Object.entries(
+              addonSubCategories,
+            )) {
               const checkedItems = items.filter(
-                (item) => item.checkStatus === 1 || item.checked === 1
+                (item) => item.checkStatus === 1 || item.checked === 1,
               );
 
               checkedItems.forEach((item) => {
@@ -9383,9 +9018,9 @@ const addTrip = async (request, response) => {
                         trip_id,
                         item.price || 0,
                       ],
-                      (err, res) => (err ? reject(err) : resolve(res))
+                      (err, res) => (err ? reject(err) : resolve(res)),
                     );
-                  })
+                  }),
                 );
               });
             }
@@ -9397,7 +9032,7 @@ const addTrip = async (request, response) => {
                   `INSERT INTO coupon_master (trip_id, coupon_code, start_date, end_date, createtime, updatetime) 
                    VALUES (?, ?, ?, ?, NOW(), NOW())`,
                   [trip_id, coupon_code, start_date, end_date],
-                  (err, res) => (err ? reject(err) : resolve(res))
+                  (err, res) => (err ? reject(err) : resolve(res)),
                 );
               });
             }
@@ -9448,8 +9083,6 @@ const addTrip = async (request, response) => {
   }
 };
 
-
-
 // ---------------- SLOT ----------------
 const generateAndInsertSlots = async (
   trip_id,
@@ -9458,18 +9091,18 @@ const generateAndInsertSlots = async (
   trip_open_time,
   trip_close_time,
   trip_date_type,
-  trip_date
+  trip_date,
 ) => {
   return new Promise((resolve, reject) => {
     try {
       const finalTripDate = moment().format("YYYY-MM-DD");
       let startTime = moment(
         `${finalTripDate} ${trip_open_time}`,
-        "YYYY-MM-DD HH:mm:ss"
+        "YYYY-MM-DD HH:mm:ss",
       );
       let endTime = moment(
         `${finalTripDate} ${trip_close_time}`,
-        "YYYY-MM-DD HH:mm:ss"
+        "YYYY-MM-DD HH:mm:ss",
       );
 
       if (endTime.isBefore(startTime)) {
@@ -9533,7 +9166,11 @@ const generateAndInsertSlots = async (
         return resolve({ success: true, inserted: result.affectedRows, slots });
       });
     } catch (err) {
-      return reject({ success: false, msg: "Internal server error", error: err.message });
+      return reject({
+        success: false,
+        msg: "Internal server error",
+        error: err.message,
+      });
     }
   });
 };
@@ -9548,7 +9185,11 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
         [trip_id, finalTripDate, fixed_time, fixed_time],
         (err, result) => {
           if (err) {
-            return reject({ success: false, msg: "Database error", error: err });
+            return reject({
+              success: false,
+              msg: "Database error",
+              error: err,
+            });
           }
           if (result.affectedRows === 0) {
             return reject({ success: false, msg: "No slots created" });
@@ -9558,14 +9199,17 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
             msg: "Slots created successfully",
             inserted: result.affectedRows,
           });
-        }
+        },
       );
     } catch (err) {
-      return reject({ success: false, msg: "Internal server error", error: err.message });
+      return reject({
+        success: false,
+        msg: "Internal server error",
+        error: err.message,
+      });
     }
   });
 };
-
 
 // const editTrip = async (request, response) => {
 //   try {
@@ -9601,7 +9245,6 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 //       end_date
 //     } = request.body;
 //     let { description_arabic, captain_name_arabic, discount, coupon_discount } = request.body;
-
 
 //     const addonFields = {};
 //     const addonSubCategories = {};
@@ -9658,7 +9301,6 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 //       }
 //     }
 
-
 //     if (trip_time === 0) {
 //       if (!trip_close_time)
 //         return response.status(200).json({ success: false, message: `trip_close_time is required when trip_time is 0` });
@@ -9672,7 +9314,6 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 //     if (trip_date_type === 1 && !trip_date) {
 //       return response.status(200).json({ success: false, message: `trip_date is required when trip_date_type is 1` });
 //     }
-
 
 //     let getCapacity = await new Promise((resolve, reject) => {
 //       let sqlQuery = `SELECT boat_capacity FROM boat_master WHERE boat_id =? AND delete_flag = 0`
@@ -9692,7 +9333,6 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 //         key: 'capacity'
 //       });
 //     }
-
 
 //     const images = request.files ? request.files.image : request.files.image;
 //     const mainImage = request.files["mainImage"]
@@ -9741,15 +9381,15 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 //       coupon_discount = getTripDetails[0].coupon_discount;
 //     }
 
-//     const UpdateQuery = `UPDATE trip_master SET 
-//       trip_image = ?, advertisement_type = ?, captain_name_english = ?, 
-//       captain_name_arabic = ?, contact_number = ?, gender = ?, 
-//       country_id = ?, trip_type_id = ?, boat_id = ?, city_id = ?, 
-//       pickup_point = ?, latitude = ?, longitude = ?, max_people = ?, 
-//       description_english = ?, description_arabic = ?, idle_hours = ?, 
-//       coupon_discount = ?, discount = ?, trip_time = ?, 
-//       from_time = ?, to_time = ?, minimum_hours = ?, price_per_hour = ?, 
-//       trip_date = ?, dates = ?, free_to_cancel = ?, updatetime = ?, 
+//     const UpdateQuery = `UPDATE trip_master SET
+//       trip_image = ?, advertisement_type = ?, captain_name_english = ?,
+//       captain_name_arabic = ?, contact_number = ?, gender = ?,
+//       country_id = ?, trip_type_id = ?, boat_id = ?, city_id = ?,
+//       pickup_point = ?, latitude = ?, longitude = ?, max_people = ?,
+//       description_english = ?, description_arabic = ?, idle_hours = ?,
+//       coupon_discount = ?, discount = ?, trip_time = ?,
+//       from_time = ?, to_time = ?, minimum_hours = ?, price_per_hour = ?,
+//       trip_date = ?, dates = ?, free_to_cancel = ?, updatetime = ?,
 //       destination_id = ? WHERE trip_id = ? AND delete_flag = 0`;
 
 //     const values = [
@@ -9834,7 +9474,6 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 //               }
 //             }
 
-
 //             if (images && images.length > 0) {
 //               await Promise.all(
 //                 images.map((img) => {
@@ -9848,7 +9487,6 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 //                 })
 //               );
 //             }
-
 
 //             await new Promise((resolve, reject) => {
 //               connection.query(
@@ -9877,7 +9515,6 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 //             if (addonInsertPromises.length > 0) {
 //               await Promise.all(addonInsertPromises);
 //             }
-
 
 //             connection.commit((commitErr) => {
 //               if (commitErr) {
@@ -9917,35 +9554,51 @@ const generateFixedSlots = async (trip_id, fixed_time) => {
 
 // ------------------ Delete Old & Insert New Slots ------------------
 
-
 //------------------ Delete Old & Insert New Slots ------------------
-
 
 // ------------------ Slot Generators ------------------
 
-
-
-const generateAndInsertAndDeleteSlots = (trip_id, minimum_hours, idle_hours, trip_open_time, trip_close_time, trip_date_type, trip_date) => {
+const generateAndInsertAndDeleteSlots = (
+  trip_id,
+  minimum_hours,
+  idle_hours,
+  trip_open_time,
+  trip_close_time,
+  trip_date_type,
+  trip_date,
+) => {
   return new Promise((resolve, reject) => {
     // const deleteSql = "DELETE FROM slot_master WHERE trip_id = ? AND delete_flag = 0";
-    const deleteSql = "UPDATE slot_master SET delete_flag = 1 WHERE trip_id = ? AND delete_flag = 0"
+    const deleteSql =
+      "UPDATE slot_master SET delete_flag = 1 WHERE trip_id = ? AND delete_flag = 0";
     connection.query(deleteSql, [trip_id], (err) => {
       if (err) return reject(err);
 
       try {
         const finalTripDate = moment().format("YYYY-MM-DD");
-        let startTime = moment(`${finalTripDate} ${trip_open_time}`, "YYYY-MM-DD HH:mm:ss");
-        let endTime = moment(`${finalTripDate} ${trip_close_time}`, "YYYY-MM-DD HH:mm:ss");
+        let startTime = moment(
+          `${finalTripDate} ${trip_open_time}`,
+          "YYYY-MM-DD HH:mm:ss",
+        );
+        let endTime = moment(
+          `${finalTripDate} ${trip_close_time}`,
+          "YYYY-MM-DD HH:mm:ss",
+        );
 
         if (endTime.isBefore(startTime)) endTime.add(1, "day");
 
         const availableHours = endTime.diff(startTime, "hours");
         if (availableHours < minimum_hours) {
-          return resolve({ success: false, msg: ["Invalid hours for slot creation"] });
+          return resolve({
+            success: false,
+            msg: ["Invalid hours for slot creation"],
+          });
         }
 
         const slots = [];
-        while (startTime.clone().add(minimum_hours, "hours").isSameOrBefore(endTime)) {
+        while (
+          startTime.clone().add(minimum_hours, "hours").isSameOrBefore(endTime)
+        ) {
           const slotStart = startTime.clone();
           const slotEnd = slotStart.clone().add(minimum_hours, "hours");
 
@@ -9957,7 +9610,7 @@ const generateAndInsertAndDeleteSlots = (trip_id, minimum_hours, idle_hours, tri
             moment().format("YYYY-MM-DD HH:mm:ss"),
             moment().format("YYYY-MM-DD HH:mm:ss"),
             slotStart.format("HH:mm"),
-            slotEnd.format("HH:mm")
+            slotEnd.format("HH:mm"),
           ]);
 
           startTime = slotEnd.clone().add(idle_hours, "hours");
@@ -9985,7 +9638,8 @@ const generateAndInsertAndDeleteSlots = (trip_id, minimum_hours, idle_hours, tri
 const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
   return new Promise((resolve, reject) => {
     // const deleteSql = "DELETE FROM slot_master WHERE trip_id = ? AND delete_flag = 0";
-    const deleteSql = "UPDATE slot_master SET delete_flag = 1 WHERE trip_id = ? AND delete_flag = 0"
+    const deleteSql =
+      "UPDATE slot_master SET delete_flag = 1 WHERE trip_id = ? AND delete_flag = 0";
     connection.query(deleteSql, [trip_id], (err) => {
       if (err) return reject(err);
 
@@ -9994,10 +9648,14 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
         (trip_id, date, start_time, end_time, createtime, updatetime) 
         VALUES (?,?,?,?,NOW(),NOW())`;
 
-      connection.query(insertSql, [trip_id, finalTripDate, fixed_time, fixed_time], (insertErr, result) => {
-        if (insertErr) return reject(insertErr);
-        resolve({ success: true, inserted: result.affectedRows });
-      });
+      connection.query(
+        insertSql,
+        [trip_id, finalTripDate, fixed_time, fixed_time],
+        (insertErr, result) => {
+          if (insertErr) return reject(insertErr);
+          resolve({ success: true, inserted: result.affectedRows });
+        },
+      );
     });
   });
 };
@@ -10037,7 +9695,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //       end_date
 //     } = request.body;
 //     let { description_arabic, captain_name_arabic, discount, coupon_discount } = request.body;
-
 
 //     const addonFields = {};
 //     const addonSubCategories = {};
@@ -10094,7 +9751,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //       }
 //     }
 
-
 //     if (trip_time === 0) {
 //       if (!trip_close_time)
 //         return response.status(200).json({ success: false, message: `trip_close_time is required when trip_time is 0` });
@@ -10116,7 +9772,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //         .map(d => d.trim())
 //         .join(", ");
 //     }
-
 
 //     // capacity check
 //     let getCapacity = await new Promise((resolve, reject) => {
@@ -10151,7 +9806,7 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 
 //     let getTripDetails = await new Promise((resolve, reject) => {
 //       connection.query(
-//         `SELECT captain_name_arabic, discount, coupon_discount, description_arabic 
+//         `SELECT captain_name_arabic, discount, coupon_discount, description_arabic
 //          FROM trip_master WHERE trip_id =? AND delete_flag = 0`,
 //         [trip_id],
 //         (error, results) => (error ? reject(error) : resolve(results))
@@ -10167,15 +9822,15 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //     if (!discount) discount = getTripDetails[0].discount;
 //     if (!coupon_discount) coupon_discount = getTripDetails[0].coupon_discount;
 
-//     const UpdateQuery = `UPDATE trip_master SET 
-//       trip_image = ?, advertisement_type = ?, captain_name_english = ?, 
-//       captain_name_arabic = ?, contact_number = ?, gender = ?, 
-//       country_id = ?, trip_type_id = ?, boat_id = ?, city_id = ?, 
-//       pickup_point = ?, latitude = ?, longitude = ?, max_people = ?, 
-//       description_english = ?, description_arabic = ?, idle_hours = ?, 
-//       coupon_discount = ?, discount = ?, trip_time = ?, 
-//       from_time = ?, to_time = ?, minimum_hours = ?, price_per_hour = ?, 
-//       trip_date = ?, dates = ?, free_to_cancel = ?, updatetime = ?, 
+//     const UpdateQuery = `UPDATE trip_master SET
+//       trip_image = ?, advertisement_type = ?, captain_name_english = ?,
+//       captain_name_arabic = ?, contact_number = ?, gender = ?,
+//       country_id = ?, trip_type_id = ?, boat_id = ?, city_id = ?,
+//       pickup_point = ?, latitude = ?, longitude = ?, max_people = ?,
+//       description_english = ?, description_arabic = ?, idle_hours = ?,
+//       coupon_discount = ?, discount = ?, trip_time = ?,
+//       from_time = ?, to_time = ?, minimum_hours = ?, price_per_hour = ?,
+//       trip_date = ?, dates = ?, free_to_cancel = ?, updatetime = ?,
 //       destination_id = ? WHERE trip_id = ? AND delete_flag = 0`;
 
 //     const values = [
@@ -10252,7 +9907,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //               }
 //             }
 
-
 //             connection.commit((commitErr) => {
 //               if (commitErr) {
 //                 return connection.rollback(() => {
@@ -10320,7 +9974,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //     } = request.body;
 //     let { description_arabic, captain_name_arabic, discount, coupon_discount } = request.body;
 
-
 //     const addonFields = {};
 //     const addonSubCategories = {};
 //     const addonNames = Object.keys(request.body).filter(
@@ -10376,7 +10029,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //       }
 //     }
 
-
 //     if (trip_time === 0) {
 //       if (!trip_close_time)
 //         return response.status(200).json({ success: false, message: `trip_close_time is required when trip_time is 0` });
@@ -10398,7 +10050,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //         .map(d => d.trim())
 //         .join(", ");
 //     }
-
 
 //     // capacity check
 //     let getCapacity = await new Promise((resolve, reject) => {
@@ -10433,7 +10084,7 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 
 //     let getTripDetails = await new Promise((resolve, reject) => {
 //       connection.query(
-//         `SELECT captain_name_arabic, discount, coupon_discount, description_arabic 
+//         `SELECT captain_name_arabic, discount, coupon_discount, description_arabic
 //          FROM trip_master WHERE trip_id =? AND delete_flag = 0`,
 //         [trip_id],
 //         (error, results) => (error ? reject(error) : resolve(results))
@@ -10449,15 +10100,15 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //     if (!discount) discount = getTripDetails[0].discount;
 //     if (!coupon_discount) coupon_discount = getTripDetails[0].coupon_discount;
 
-//     const UpdateQuery = `UPDATE trip_master SET 
-//       trip_image = ?, advertisement_type = ?, captain_name_english = ?, 
-//       captain_name_arabic = ?, contact_number = ?, gender = ?, 
-//       country_id = ?, trip_type_id = ?, boat_id = ?, city_id = ?, 
-//       pickup_point = ?, latitude = ?, longitude = ?, max_people = ?, 
-//       description_english = ?, description_arabic = ?, idle_hours = ?, 
-//       coupon_discount = ?, discount = ?, trip_time = ?, 
-//       from_time = ?, to_time = ?, minimum_hours = ?, price_per_hour = ?, 
-//       trip_date = ?, dates = ?, free_to_cancel = ?, updatetime = ?, 
+//     const UpdateQuery = `UPDATE trip_master SET
+//       trip_image = ?, advertisement_type = ?, captain_name_english = ?,
+//       captain_name_arabic = ?, contact_number = ?, gender = ?,
+//       country_id = ?, trip_type_id = ?, boat_id = ?, city_id = ?,
+//       pickup_point = ?, latitude = ?, longitude = ?, max_people = ?,
+//       description_english = ?, description_arabic = ?, idle_hours = ?,
+//       coupon_discount = ?, discount = ?, trip_time = ?,
+//       from_time = ?, to_time = ?, minimum_hours = ?, price_per_hour = ?,
+//       trip_date = ?, dates = ?, free_to_cancel = ?, updatetime = ?,
 //       destination_id = ? WHERE trip_id = ? AND delete_flag = 0`;
 
 //     const values = [
@@ -10608,7 +10259,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //               }
 //             }
 
-
 //             connection.commit((commitErr) => {
 //               if (commitErr) {
 //                 return connection.rollback(() => {
@@ -10639,7 +10289,6 @@ const generateAndDeleteFixedSlots = (trip_id, fixed_time) => {
 //     response.status(200).json({ success: false, message: "Internal server error", error: error.message });
 //   }
 // };
-
 
 // ------------------ Edit Trip API (Clean + Stable Version) ------------------
 const editTrip = async (request, response) => {
@@ -10676,13 +10325,14 @@ const editTrip = async (request, response) => {
       end_date,
     } = request.body;
 
-    let { description_arabic, captain_name_arabic, discount, coupon_discount } = request.body;
+    let { description_arabic, captain_name_arabic, discount, coupon_discount } =
+      request.body;
 
     // Parse addon arrays (same logic as addTrip)
     const addonFields = {};
     const addonSubCategories = {};
     const addonNames = Object.keys(request.body).filter(
-      (key) => key.endsWith("_arr") && key !== "image"
+      (key) => key.endsWith("_arr") && key !== "image",
     );
 
     for (const addonName of addonNames) {
@@ -10738,16 +10388,36 @@ const editTrip = async (request, response) => {
 
     if (trip_time === 0) {
       if (!trip_close_time)
-        return response.status(200).json({ success: false, message: `trip_close_time is required when trip_time is 0` });
+        return response
+          .status(200)
+          .json({
+            success: false,
+            message: `trip_close_time is required when trip_time is 0`,
+          });
       if (!trip_open_time)
-        return response.status(200).json({ success: false, message: `trip_open_time is required when trip_time is 0` });
+        return response
+          .status(200)
+          .json({
+            success: false,
+            message: `trip_open_time is required when trip_time is 0`,
+          });
     } else if (trip_time === 1) {
       if (!fixed_time)
-        return response.status(200).json({ success: false, message: `fixed_time is required when trip_time is 1` });
+        return response
+          .status(200)
+          .json({
+            success: false,
+            message: `fixed_time is required when trip_time is 1`,
+          });
     }
 
     if (trip_date_type === 1 && !trip_date) {
-      return response.status(200).json({ success: false, message: `trip_date is required when trip_date_type is 1` });
+      return response
+        .status(200)
+        .json({
+          success: false,
+          message: `trip_date is required when trip_date_type is 1`,
+        });
     }
 
     let normalizedTripDate = "";
@@ -10763,7 +10433,7 @@ const editTrip = async (request, response) => {
       connection.query(
         `SELECT boat_capacity FROM boat_master WHERE boat_id =? AND delete_flag = 0`,
         [boat_id],
-        (err, results) => (err ? reject(err) : resolve(results))
+        (err, results) => (err ? reject(err) : resolve(results)),
       );
     });
 
@@ -10777,13 +10447,19 @@ const editTrip = async (request, response) => {
     }
 
     const images = request.files ? request.files.image : request.files.image;
-    const mainImage = request.files["mainImage"] ? request.files["mainImage"][0].filename : null;
+    const mainImage = request.files["mainImage"]
+      ? request.files["mainImage"][0].filename
+      : null;
 
     let currentTripData = await new Promise((resolve, reject) => {
-      connection.query("SELECT trip_image FROM trip_master WHERE trip_id = ?", [trip_id], (error, results) => {
-        if (error) reject(error);
-        else resolve(results[0] ? results[0].trip_image : null);
-      });
+      connection.query(
+        "SELECT trip_image FROM trip_master WHERE trip_id = ?",
+        [trip_id],
+        (error, results) => {
+          if (error) reject(error);
+          else resolve(results[0] ? results[0].trip_image : null);
+        },
+      );
     });
 
     const finalMainImage = mainImage || currentTripData;
@@ -10794,16 +10470,20 @@ const editTrip = async (request, response) => {
         `SELECT captain_name_arabic, discount, coupon_discount, description_arabic 
          FROM trip_master WHERE trip_id =? AND delete_flag = 0`,
         [trip_id],
-        (error, results) => (error ? reject(error) : resolve(results))
+        (error, results) => (error ? reject(error) : resolve(results)),
       );
     });
 
     if (getTripDetails.length == 0) {
-      return response.status(200).json({ success: false, message: "Trip not found" });
+      return response
+        .status(200)
+        .json({ success: false, message: "Trip not found" });
     }
 
-    if (!description_arabic) description_arabic = getTripDetails[0].description_arabic;
-    if (!captain_name_arabic) captain_name_arabic = getTripDetails[0].captain_name_arabic;
+    if (!description_arabic)
+      description_arabic = getTripDetails[0].description_arabic;
+    if (!captain_name_arabic)
+      captain_name_arabic = getTripDetails[0].captain_name_arabic;
     if (!discount) discount = getTripDetails[0].discount;
     if (!coupon_discount) coupon_discount = getTripDetails[0].coupon_discount;
 
@@ -10853,20 +10533,34 @@ const editTrip = async (request, response) => {
 
     connection.beginTransaction(async (beginErr) => {
       if (beginErr) {
-        return response.status(200).json({ success: false, message: "Transaction failed to start", error: beginErr.message });
+        return response
+          .status(200)
+          .json({
+            success: false,
+            message: "Transaction failed to start",
+            error: beginErr.message,
+          });
       }
 
       try {
         connection.query(UpdateQuery, values, async (error, resultUpdate) => {
           if (error) {
             return connection.rollback(() => {
-              response.status(200).json({ success: false, message: error.message, key: "1" });
+              response
+                .status(200)
+                .json({ success: false, message: error.message, key: "1" });
             });
           }
 
           if (resultUpdate.affectedRows === 0) {
             return connection.rollback(() => {
-              response.status(200).json({ success: false, message: "Trip update unsuccessful - trip not found or already deleted" });
+              response
+                .status(200)
+                .json({
+                  success: false,
+                  message:
+                    "Trip update unsuccessful - trip not found or already deleted",
+                });
             });
           }
 
@@ -10877,7 +10571,10 @@ const editTrip = async (request, response) => {
                 connection.query(
                   "SELECT trip_id FROM coupon_master WHERE trip_id = ? LIMIT 1",
                   [trip_id],
-                  (err, res) => (err ? reject(err) : resolve(res.length > 0 ? res[0].trip_id : null))
+                  (err, res) =>
+                    err
+                      ? reject(err)
+                      : resolve(res.length > 0 ? res[0].trip_id : null),
                 );
               });
 
@@ -10886,7 +10583,7 @@ const editTrip = async (request, response) => {
                   connection.query(
                     `UPDATE coupon_master SET coupon_code=?, start_date=?, end_date=?, updatetime=NOW() WHERE trip_id=?`,
                     [coupon_code, start_date, end_date, trip_id],
-                    (err, res) => (err ? reject(err) : resolve(res))
+                    (err, res) => (err ? reject(err) : resolve(res)),
                   );
                 });
               } else {
@@ -10894,7 +10591,7 @@ const editTrip = async (request, response) => {
                   connection.query(
                     `INSERT INTO coupon_master (trip_id, coupon_code, start_date, end_date, createtime, updatetime) VALUES (?,?,?,?,NOW(),NOW())`,
                     [trip_id, coupon_code, start_date, end_date],
-                    (err, res) => (err ? reject(err) : resolve(res))
+                    (err, res) => (err ? reject(err) : resolve(res)),
                   );
                 });
               }
@@ -10908,10 +10605,10 @@ const editTrip = async (request, response) => {
                     connection.query(
                       `INSERT INTO trip_image_master (trip_id, image, createtime, updatetime) VALUES (?,?,NOW(),NOW())`,
                       [trip_id, img.filename],
-                      (err, res) => (err ? reject(err) : resolve(res))
+                      (err, res) => (err ? reject(err) : resolve(res)),
                     );
                   });
-                })
+                }),
               );
             }
 
@@ -10920,15 +10617,17 @@ const editTrip = async (request, response) => {
               connection.query(
                 `UPDATE trip_addon_master SET delete_flag = 1, updatetime = NOW() WHERE trip_id = ? AND delete_flag = 0`,
                 [trip_id],
-                (err, res) => (err ? reject(err) : resolve(res))
+                (err, res) => (err ? reject(err) : resolve(res)),
               );
             });
 
             // ---------- INSERT NEW ADDONS (same logic as addTrip) ----------
             const addonInsertPromises = [];
-            for (const [addonType, items] of Object.entries(addonSubCategories)) {
+            for (const [addonType, items] of Object.entries(
+              addonSubCategories,
+            )) {
               const checkedItems = items.filter(
-                (item) => item.checkStatus === 1 || item.checked === 1
+                (item) => item.checkStatus === 1 || item.checked === 1,
               );
 
               checkedItems.forEach((item) => {
@@ -10944,9 +10643,9 @@ const editTrip = async (request, response) => {
                         trip_id,
                         item.price || 0,
                       ],
-                      (err, res) => (err ? reject(err) : resolve(res))
+                      (err, res) => (err ? reject(err) : resolve(res)),
                     );
-                  })
+                  }),
                 );
               });
             }
@@ -10957,20 +10656,38 @@ const editTrip = async (request, response) => {
 
             // Slot generation logic
             if (trip_time == 0) {
-              const slotRes = await generateAndInsertAndDeleteSlots(trip_id, minimum_hours, idle_hours, trip_open_time, trip_close_time, trip_date_type, trip_date);
+              const slotRes = await generateAndInsertAndDeleteSlots(
+                trip_id,
+                minimum_hours,
+                idle_hours,
+                trip_open_time,
+                trip_close_time,
+                trip_date_type,
+                trip_date,
+              );
               if (!slotRes.success) {
                 return connection.rollback(() => {
                   response.status(200).json({
-                    success: false, message: slotRes.msg,
-                    key: "slot_error"
+                    success: false,
+                    message: slotRes.msg,
+                    key: "slot_error",
                   });
                 });
               }
             } else if (trip_time == 1) {
-              const slotRes = await generateAndDeleteFixedSlots(trip_id, fixed_time);
+              const slotRes = await generateAndDeleteFixedSlots(
+                trip_id,
+                fixed_time,
+              );
               if (!slotRes.success) {
                 return connection.rollback(() => {
-                  response.status(200).json({ success: false, message: slotRes.msg, key: "slot_error" });
+                  response
+                    .status(200)
+                    .json({
+                      success: false,
+                      message: slotRes.msg,
+                      key: "slot_error",
+                    });
                 });
               }
             }
@@ -10978,7 +10695,13 @@ const editTrip = async (request, response) => {
             connection.commit((commitErr) => {
               if (commitErr) {
                 return connection.rollback(() => {
-                  response.status(200).json({ success: false, message: "Transaction commit failed", error: commitErr.message });
+                  response
+                    .status(200)
+                    .json({
+                      success: false,
+                      message: "Transaction commit failed",
+                      error: commitErr.message,
+                    });
                 });
               }
 
@@ -10986,60 +10709,91 @@ const editTrip = async (request, response) => {
                 success: true,
                 message: "Trip updated successfully",
                 trip_id,
-                capacity: getCapacity[0].boat_capacity
+                capacity: getCapacity[0].boat_capacity,
               });
             });
           } catch (updateError) {
             connection.rollback(() => {
-              response.status(200).json({ success: false, message: "Error during updates", error: updateError.message });
+              response
+                .status(200)
+                .json({
+                  success: false,
+                  message: "Error during updates",
+                  error: updateError.message,
+                });
             });
           }
         });
       } catch (transactionError) {
         connection.rollback(() => {
-          response.status(200).json({ success: false, message: "Transaction failed", error: transactionError.message });
+          response
+            .status(200)
+            .json({
+              success: false,
+              message: "Transaction failed",
+              error: transactionError.message,
+            });
         });
       }
     });
   } catch (error) {
-    response.status(200).json({ success: false, message: "Internal server error", error: error.message });
+    response
+      .status(200)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
-
-
-
-
-
 const checkCoupon = async (request, response) => {
-  const { trip_id } = request.query
+  const { trip_id } = request.query;
   try {
     if (!trip_id) {
-      return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: 'trip_id' })
+      return response
+        .status(200)
+        .json({
+          success: false,
+          msg: languageMessages.msg_empty_param,
+          key: "trip_id",
+        });
     }
 
     let check = await new Promise((resolve, reject) => {
-      let sql = "SELECT coupon_code, coupon_id, trip_id, start_date, end_date FROM coupon_master WHERE trip_id = ? AND delete_flag = 0"
+      let sql =
+        "SELECT coupon_code, coupon_id, trip_id, start_date, end_date FROM coupon_master WHERE trip_id = ? AND delete_flag = 0";
       connection.query(sql, [trip_id], (err, results) => {
         if (err) {
-          reject(err)
+          reject(err);
         } else {
-          resolve(results)
+          resolve(results);
         }
-      })
-    })
+      });
+    });
 
     if (check.length == 0) {
-      return response.status(200).json({ success: false, msg: languageMessages.msgDataNotFound, coupon_data: {} })
+      return response
+        .status(200)
+        .json({
+          success: false,
+          msg: languageMessages.msgDataNotFound,
+          coupon_data: {},
+        });
     }
 
-    check.forEach(item => {
-      item.start_date = moment(item.start_date).format("YYYY-MM-DD")
-      item.end_date = moment(item.end_date).format("YYYY-MM-DD")
-    })
+    check.forEach((item) => {
+      item.start_date = moment(item.start_date).format("YYYY-MM-DD");
+      item.end_date = moment(item.end_date).format("YYYY-MM-DD");
+    });
 
-    return response.status(200).json({ success: true, msg: languageMessages.msgDataFound, coupon_data: check[0] })
-
+    return response
+      .status(200)
+      .json({
+        success: true,
+        msg: languageMessages.msgDataFound,
+        coupon_data: check[0],
+      });
   } catch (error) {
     response.status(200).json({
       success: false,
@@ -11047,12 +10801,7 @@ const checkCoupon = async (request, response) => {
       error: error.message,
     });
   }
-}
-
-
-
-
-
+};
 
 const fetchViewTripAddons = async (request, response) => {
   const { trip_id, addon_id } = request.query;
@@ -11248,7 +10997,7 @@ const viewTripDetails = async (request, response) => {
             data.item_id,
             data.quantity,
             data.price,
-            data.checked
+            data.checked,
           );
           equipment_data != "NA" ? equipment.push(equipment_data) : "";
         }
@@ -11257,7 +11006,7 @@ const viewTripDetails = async (request, response) => {
             data.item_id,
             data.quantity,
             data.price,
-            data.checked
+            data.checked,
           );
           food_data != "NA" ? food.push(food_data) : "";
         }
@@ -11266,7 +11015,7 @@ const viewTripDetails = async (request, response) => {
             data.item_id,
             data.quantity,
             data.price,
-            data.checked
+            data.checked,
           );
           activity_data != "NA" ? activity.push(activity_data) : "";
         }
@@ -11275,7 +11024,7 @@ const viewTripDetails = async (request, response) => {
             data.item_id,
             data.quantity,
             data.price,
-            data.checked
+            data.checked,
           );
           destination_data != "NA" ? destination.push(destination_data) : "";
         }
@@ -11626,7 +11375,7 @@ const addSubAdmin = async (request, response) => {
           } else {
             resolve(result);
           }
-        }
+        },
       );
     });
     if (addAdmin.affectedRows == 0) {
@@ -11636,8 +11385,7 @@ const addSubAdmin = async (request, response) => {
     } else {
       const title = "Account Created SubAdmin";
       const app_name = "Aventra";
-      const app_logo =
-        "https://aventra-co.com/app/server/logo/logo.png";
+      const app_logo = "https://aventra-co.com/app/server/logo/logo.png";
       const link = "https://aventra-co.com/app/subadmin/";
       const SubAdminame = name;
       const SubAdminemail = email;
@@ -11649,7 +11397,7 @@ const addSubAdmin = async (request, response) => {
         SubAdminame,
         SubAdminemail,
         SubAdminpassword,
-        link
+        link,
       );
       if (mailRes.status === "yes") {
         return response
@@ -11828,345 +11576,202 @@ const deleteTripImage = async (request, response) => {
 };
 
 
-
-// const addUnavailability = async (request, response) => {
-//   const { user_id, date, boat_id, from_time, to_time, type } = request.body;
-
-//   try {
-//     if (!user_id) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: languageMessages.msg_empty_param,
-//         key: "user_id",
-//       });
-//     }
-//     if (!date) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: languageMessages.msg_empty_param,
-//         key: "date",
-//       });
-//     }
-//     if (!boat_id) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: languageMessages.msg_empty_param,
-//         key: "boat_id",
-//       });
-//     }
-//     if (type === "1") {
-//       if (!from_time) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: languageMessages.msg_empty_param,
-//           key: "from_time",
-//         });
-//       }
-//       if (!to_time) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: languageMessages.msg_empty_param,
-//           key: "to_time",
-//         });
-//       }
-//     }
-
-//     const addUnavailabilitySql = `
-//       INSERT INTO unavailability_master 
-//       (user_id, date, boat_id, from_time, to_time, type, createtime, updatetime)
-//       VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())
-//     `;
-
-//     // For full day (type 0), set default times
-//     const fromTime = type === "0" ? "00:00:00" : from_time;
-//     const toTime = type === "0" ? "23:59:59" : to_time;
-
-//     connection.query(
-//       addUnavailabilitySql,
-//       [user_id, date, boat_id, fromTime, toTime, type],
-//       (error, result) => {
-//         if (error) {
-//           return response.status(200).json({
-//             success: false,
-//             msg: languageMessages.internalServerError,
-//             error: error.message,
-//             key: "2",
-//           });
-//         }
-
-//         if (result.affectedRows > 0) {
-//           return response.status(200).json({
-//             success: true,
-//             msg: "Unavailability Added Successfully",
-//           });
-//         } else {
-//           return response.status(200).json({
-//             success: false,
-//             msg: "Unavailability Add Unsuccessful",
-//           });
-//         }
-//       }
-//     );
-//   } catch (error) {
-//     return response.status(200).json({
-//       success: false,
-//       msg: languageMessages.internalServerError,
-//       error: error.message,
-//       key: "2",
-//     });
-//   }
-// };
 const addUnavailability = async (request, response) => {
-  const { user_id, date, boat_id, from_time, to_time, type } = request.body;
+  const {
+    user_id,
+    date,
+    boat_id,
+    property_id,
+    entity_type, // 0 = boat, 1 = property
+    from_time,
+    to_time,
+    type, // 0 = full day, 1 = partial
+  } = request.body;
 
   try {
-    if (!user_id) {
-      return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "user_id" });
-    }
-    if (!date) {
-      return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "date" });
-    }
-    if (!boat_id) {
-      return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "boat_id" });
-    }
-    if (type === "1") {
-      if (!from_time) {
-        return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "from_time" });
-      }
-      if (!to_time) {
-        return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "to_time" });
-      }
+    // -------- Basic Validation --------
+    if (!user_id)
+      return response.status(200).json({ success: false, key: "user_id" });
+
+    if (!date)
+      return response.status(200).json({ success: false, key: "date" });
+
+    if (entity_type === undefined)
+      return response.status(200).json({ success: false, key: "entity_type" });
+
+    if (entity_type == 0 && !boat_id)
+      return response.status(200).json({ success: false, key: "boat_id" });
+
+    if (entity_type == 1 && !property_id)
+      return response.status(200).json({ success: false, key: "property_id" });
+
+    if (type == "1") {
+      if (!from_time)
+        return response.status(200).json({ success: false, key: "from_time" });
+      if (!to_time)
+        return response.status(200).json({ success: false, key: "to_time" });
     }
 
-    // ---------- Check if already unavailable ----------
-    const unavailability = await new Promise((resolve, reject) => {
-      const query = `
-        SELECT type, from_time, to_time 
-        FROM unavailability_master 
-        WHERE boat_id = ? AND date = ? AND delete_flag = 0
+    const fromTime = type == "0" ? "00:00:00" : from_time;
+    const toTime = type == "0" ? "23:59:59" : to_time;
+
+    const entityColumn = entity_type == 0 ? "boat_id" : "property_id";
+    const entityId = entity_type == 0 ? boat_id : property_id;
+
+    // -------- Check Existing Unavailability --------
+    const existing = await new Promise((resolve, reject) => {
+      const sql = `
+        SELECT type, from_time, to_time
+        FROM unavailability_master
+        WHERE ${entityColumn} = ?
+        AND entity_type = ?
+        AND date = ?
+        AND delete_flag = 0
       `;
-      connection.query(query, [boat_id, date], (err, result) => {
+      connection.query(sql, [entityId, entity_type, date], (err, result) => {
         if (err) reject(err);
         else resolve(result || []);
       });
     });
 
-    if (unavailability.length > 0) {
-      const reqStart = moment(`${date} ${from_time || "00:00:00"}`, "YYYY-MM-DD HH:mm:ss");
-      const reqEnd = moment(`${date} ${to_time || "23:59:59"}`, "YYYY-MM-DD HH:mm:ss");
+    if (existing.length > 0) {
+      const reqStart = moment(`${date} ${fromTime}`);
+      const reqEnd = moment(`${date} ${toTime}`);
 
-      for (const u of unavailability) {
+      for (const u of existing) {
         if (u.type == 0) {
           return response.status(200).json({
             success: false,
-            msg: [`This boat is already marked unavailable for the full day on ${moment(date).format("DD-MM-YYYY")}`],
-            boat_id
+            msg: "Already full day unavailable",
           });
-        } else {
-          const uStart = moment(`${date} ${u.from_time}`, "YYYY-MM-DD HH:mm:ss");
-          const uEnd = moment(`${date} ${u.to_time}`, "YYYY-MM-DD HH:mm:ss");
+        }
 
-          if (reqStart.isBefore(uEnd) && uStart.isBefore(reqEnd)) {
+        const uStart = moment(`${date} ${u.from_time}`);
+        const uEnd = moment(`${date} ${u.to_time}`);
+
+        if (reqStart.isBefore(uEnd) && uStart.isBefore(reqEnd)) {
+          return response.status(200).json({
+            success: false,
+            msg: "Time conflict with existing unavailability",
+          });
+        }
+      }
+    }
+
+    // -------- Booking Conflict Check --------
+
+    if (entity_type == 0) {
+      // ===== BOAT (TIME BASED) =====
+      const bookings = await new Promise((resolve, reject) => {
+        const sql = `
+          SELECT booking_time
+          FROM trip_booking_master
+          WHERE boat_id = ?
+          AND date = ?
+          AND delete_flag = 0
+        `;
+        connection.query(sql, [boat_id, date], (err, result) => {
+          if (err) reject(err);
+          else resolve(result || []);
+        });
+      });
+
+      if (bookings.length > 0) {
+        if (type == 0) {
+          return response.status(200).json({
+            success: false,
+            msg: "Booking exists on this date",
+          });
+        }
+
+        const reqStart = moment(`${date} ${fromTime}`);
+        const reqEnd = moment(`${date} ${toTime}`);
+
+        for (const b of bookings) {
+          const bookingMoment = moment(`${date} ${b.booking_time}`);
+          if (bookingMoment.isBetween(reqStart, reqEnd, null, "[]")) {
             return response.status(200).json({
               success: false,
-              msg: [`This boat is already unavailable from ${uStart.format("hh:mm A")} to ${uEnd.format("hh:mm A")} on ${moment(date).format("DD-MM-YYYY")}`],
-              boat_id
+              msg: `Booking exists at ${bookingMoment.format("hh:mm A")}`,
             });
           }
         }
       }
-    }
-
-    // ---------- Check booking conflicts ----------
-    const bookings = await new Promise((resolve, reject) => {
-      const query = `
-        SELECT booking_time 
-        FROM trip_booking_master 
-        WHERE boat_id = ? AND date = ? AND delete_flag = 0
-      `;
-      connection.query(query, [boat_id, date], (err, result) => {
-        if (err) reject(err);
-        else resolve(result || []);
+    } else {
+      // ===== PROPERTY (DATE RANGE BASED) =====
+      const bookings = await new Promise((resolve, reject) => {
+        const sql = `
+          SELECT checkin_date, checkout_date
+          FROM property_booking_master
+          WHERE property_id = ?
+          AND booking_status != 2
+          AND payment_status = 1
+        `;
+        connection.query(sql, [property_id], (err, result) => {
+          if (err) reject(err);
+          else resolve(result || []);
+        });
       });
-    });
 
-    if (bookings.length > 0 && type == 1) {
-      const reqStart = moment(`${date} ${from_time}`, "YYYY-MM-DD HH:mm:ss");
-      const reqEnd = moment(`${date} ${to_time}`, "YYYY-MM-DD HH:mm:ss");
+      const reqDate = moment(date, "YYYY-MM-DD");
 
-      for (const booking of bookings) {
-        const bookingTime = moment(`${date} ${booking.booking_time}`, "YYYY-MM-DD HH:mm:ss");
+      for (const b of bookings) {
+        const checkIn = moment(b.checkin_date);
+        const checkOut = moment(b.checkout_date);
 
-        if (bookingTime.isBetween(reqStart, reqEnd, null, "[]")) {
+        if (reqDate.isBetween(checkIn, checkOut, null, "[)")) {
           return response.status(200).json({
             success: false,
-            msg: [`This boat has a booking at ${bookingTime.format("hh:mm A")} on ${moment(date).format("DD-MM-YYYY")}`],
-            boat_id,
-            booking_time: bookingTime.format("YYYY-MM-DD HH:mm:ss")
+            msg: `Property already booked between ${checkIn.format(
+              "DD-MM-YYYY"
+            )} and ${checkOut.format("DD-MM-YYYY")}`,
           });
         }
       }
     }
 
-    if (bookings.length > 0 && type == 0) {
-      return response.status(200).json({
-        success: false,
-        msg: [`This boat already has a booking on ${moment(date).format("DD-MM-YYYY")}, full day unavailability not allowed`],
-        boat_id
-      });
-    }
-
-    // ---------- Insert if no conflict ----------
-    const addUnavailabilitySql = `
-      INSERT INTO unavailability_master 
-      (user_id, date, boat_id, from_time, to_time, type, createtime, updatetime)
-      VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())
+    // -------- Insert --------
+    const insertSql = `
+      INSERT INTO unavailability_master
+      (user_id, date, boat_id, property_id, entity_type,
+       from_time, to_time, type, createtime, updatetime)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
     `;
 
-    const fromTime = type === "0" ? "00:00:00" : from_time;
-    const toTime = type === "0" ? "23:59:59" : to_time;
+    connection.query(
+      insertSql,
+      [
+        user_id,
+        date,
+        entity_type == 0 ? boat_id : 0,
+        entity_type == 1 ? property_id : 0,
+        entity_type,
+        fromTime,
+        toTime,
+        type,
+      ],
+      (error) => {
+        if (error)
+          return response.status(200).json({ success: false, error: error.message || error });
 
-    connection.query(addUnavailabilitySql, [user_id, date, boat_id, fromTime, toTime, type], (error, result) => {
-      if (error) {
-        return response.status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message, key: "2" });
+        return response.status(200).json({
+          success: true,
+          msg: "Unavailability Added Successfully",
+        });
       }
-
-      if (result.affectedRows > 0) {
-        return response.status(200).json({ success: true, msg: "Unavailability Added Successfully", unavailability });
-      } else {
-        return response.status(200).json({ success: false, msg: "Unavailability Add Unsuccessful", unavailability });
-      }
-    });
-
+    );
   } catch (error) {
-    return response.status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message, key: "2" });
+    return response.status(200).json({ success: false, error: error.message || error });
   }
 };
 
-
-
-// const editUnavailability = async (request, response) => {
-//   const {
-//     user_id,
-//     date,
-//     boat_id,
-//     from_time,
-//     to_time,
-//     unavailability_id,
-//     type,
-//   } = request.body;
-
-//   try {
-//     // Required field checks
-//     if (!user_id) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: languageMessages.msg_empty_param,
-//         key: "user_id",
-//       });
-//     }
-//     if (!unavailability_id) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: languageMessages.msg_empty_param,
-//         key: "unavailability_id",
-//       });
-//     }
-//     if (!date) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: languageMessages.msg_empty_param,
-//         key: "date",
-//       });
-//     }
-//     if (!boat_id) {
-//       return response.status(200).json({
-//         success: false,
-//         msg: languageMessages.msg_empty_param,
-//         key: "boat_id",
-//       });
-//     }
-//     if (type === "1") {
-//       if (!from_time) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: languageMessages.msg_empty_param,
-//           key: "from_time",
-//         });
-//       }
-//       if (!to_time) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: languageMessages.msg_empty_param,
-//           key: "to_time",
-//         });
-//       }
-//     }
-
-//     // Set default times for full day unavailability
-//     const fromTime = type === "0" ? "00:00:00" : from_time;
-//     const toTime = type === "0" ? "23:59:59" : to_time;
-
-//     // Update query
-//     const updateSql = `
-//       UPDATE unavailability_master
-//       SET 
-//         user_id = ?, 
-//         date = ?, 
-//         boat_id = ?, 
-//         from_time = ?, 
-//         to_time = ?, 
-//         type = ?,
-//         updatetime = NOW()
-//       WHERE unavailability_id = ?
-//     `;
-
-//     const updateParams = [
-//       user_id,
-//       date,
-//       boat_id,
-//       fromTime,
-//       toTime,
-//       type,
-//       unavailability_id,
-//     ];
-
-//     connection.query(updateSql, updateParams, async (error, result) => {
-//       if (error) {
-//         return response.status(200).json({
-//           success: false,
-//           msg: languageMessages.internalServerError,
-//           error: error.message,
-//           key: "2",
-//         });
-//       }
-
-//       if (result.affectedRows > 0) {
-//         return response.status(200).json({
-//           success: true,
-//           msg: "Unavailability Updated Successfully",
-//         });
-//       } else {
-//         return response.status(200).json({
-//           success: false,
-//           msg: "No record updated. Please check the unavailability_id.",
-//         });
-//       }
-//     });
-//   } catch (error) {
-//     return response.status(200).json({
-//       success: false,
-//       msg: languageMessages.internalServerError,
-//       error: error.message,
-//       key: "2",
-//     });
-//   }
-// };
 const editUnavailability = async (request, response) => {
   const {
     user_id,
     date,
     boat_id,
+    property_id,
+    entity_type,
     from_time,
     to_time,
     unavailability_id,
@@ -12174,353 +11779,92 @@ const editUnavailability = async (request, response) => {
   } = request.body;
 
   try {
-    // -------- Required field checks --------
-    if (!user_id) {
-      return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "user_id" });
-    }
-    if (!unavailability_id) {
-      return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "unavailability_id" });
-    }
-    if (!date) {
-      return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "date" });
-    }
-    if (!boat_id) {
-      return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "boat_id" });
-    }
-    if (type === "1") {
-      if (!from_time) {
-        return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "from_time" });
-      }
-      if (!to_time) {
-        return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "to_time" });
-      }
-    }
+    if (!user_id || !date || !unavailability_id)
+      return response.status(200).json({ success: false });
 
-    // -------- Default time handling --------
-    const fromTime = type === "0" ? "00:00:00" : from_time;
-    const toTime = type === "0" ? "23:59:59" : to_time;
+    if (entity_type == 0 && !boat_id)
+      return response.status(200).json({ success: false, key: "boat_id" });
 
-    // -------- Check if already unavailable --------
-    const unavailability = await new Promise((resolve, reject) => {
-      const query = `
-        SELECT unavailability_id, type, from_time, to_time 
-        FROM unavailability_master 
-        WHERE boat_id = ? AND date = ? AND delete_flag = 0
+    if (entity_type == 1 && !property_id)
+      return response.status(200).json({ success: false, key: "property_id" });
+
+    const fromTime = type == "0" ? "00:00:00" : from_time;
+    const toTime = type == "0" ? "23:59:59" : to_time;
+
+    const entityColumn = entity_type == 0 ? "boat_id" : "property_id";
+    const entityId = entity_type == 0 ? boat_id : property_id;
+
+    const existing = await new Promise((resolve, reject) => {
+      const sql = `
+        SELECT type, from_time, to_time
+        FROM unavailability_master
+        WHERE ${entityColumn} = ?
+        AND entity_type = ?
+        AND date = ?
         AND unavailability_id != ?
+        AND delete_flag = 0
       `;
-      connection.query(query, [boat_id, date, unavailability_id], (err, result) => {
-        if (err) reject(err);
-        else resolve(result);
-      });
+      connection.query(
+        sql,
+        [entityId, entity_type, date, unavailability_id],
+        (err, result) => {
+          if (err) reject(err);
+          else resolve(result || []);
+        }
+      );
     });
 
-    if (unavailability.length > 0) {
-      const reqStart = moment(`${date} ${fromTime}`, "YYYY-MM-DD HH:mm:ss");
-      const reqEnd = moment(`${date} ${toTime}`, "YYYY-MM-DD HH:mm:ss");
+    const reqStart = moment(`${date} ${fromTime}`);
+    const reqEnd = moment(`${date} ${toTime}`);
 
-      for (const u of unavailability) {
-        if (u.type == 0) {
-          return response.status(200).json({
-            success: false,
-            msg: [`This boat is already marked unavailable for the full day on ${moment(date).format("DD-MM-YYYY")}`],
-            boat_id,
-          });
-        } else {
-          const uStart = moment(`${date} ${u.from_time}`, "YYYY-MM-DD HH:mm:ss");
-          const uEnd = moment(`${date} ${u.to_time}`, "YYYY-MM-DD HH:mm:ss");
+    for (const u of existing) {
+      if (u.type == 0)
+        return response
+          .status(200)
+          .json({ success: false, msg: "Already full day unavailable" });
 
-          if (reqStart.isBefore(uEnd) && uStart.isBefore(reqEnd)) {
-            return response.status(200).json({
-              success: false,
-              msg: [`This boat is already unavailable from ${uStart.format("hh:mm A")} to ${uEnd.format("hh:mm A")} on ${moment(date).format("DD-MM-YYYY")}`],
-              boat_id,
-            });
-          }
-        }
-      }
+      const uStart = moment(`${date} ${u.from_time}`);
+      const uEnd = moment(`${date} ${u.to_time}`);
+
+      if (reqStart.isBefore(uEnd) && uStart.isBefore(reqEnd))
+        return response
+          .status(200)
+          .json({ success: false, msg: "Time conflict exists" });
     }
 
-    // -------- Check booking conflicts --------
-    const bookings = await new Promise((resolve, reject) => {
-      const query = `
-        SELECT booking_time 
-        FROM trip_booking_master 
-        WHERE boat_id = ? AND date = ? AND delete_flag = 0
-      `;
-      connection.query(query, [boat_id, date], (err, result) => {
-        if (err) reject(err);
-        else resolve(result);
-      });
-    });
-
-    if (bookings.length > 0 && type == 1) {
-      const reqStart = moment(`${date} ${fromTime}`, "YYYY-MM-DD HH:mm:ss");
-      const reqEnd = moment(`${date} ${toTime}`, "YYYY-MM-DD HH:mm:ss");
-
-      for (const booking of bookings) {
-        const bookingTime = moment(`${date} ${booking.booking_time}`, "YYYY-MM-DD HH:mm:ss");
-
-        if (bookingTime.isBetween(reqStart, reqEnd, null, "[]")) {
-          return response.status(200).json({
-            success: false,
-            msg: [`This boat has a booking at ${bookingTime.format("hh:mm A")} on ${moment(date).format("DD-MM-YYYY")}`],
-            boat_id,
-            booking_time: bookingTime.format("YYYY-MM-DD HH:mm:ss"),
-          });
-        }
-      }
-    }
-
-    if (bookings.length > 0 && type == 0) {
-      return response.status(200).json({
-        success: false,
-        msg: [`This boat already has a booking on ${moment(date).format("DD-MM-YYYY")}, full day unavailability not allowed`],
-        boat_id,
-      });
-    }
-
-    // -------- Perform Update --------
     const updateSql = `
       UPDATE unavailability_master
-      SET 
-        user_id = ?, 
-        date = ?, 
-        boat_id = ?, 
-        from_time = ?, 
-        to_time = ?, 
-        type = ?,
-        updatetime = NOW()
-      WHERE unavailability_id = ?
+      SET user_id=?, date=?, boat_id=?, property_id=?, entity_type=?,
+          from_time=?, to_time=?, type=?, updatetime=NOW()
+      WHERE unavailability_id=?
     `;
 
-    const updateParams = [user_id, date, boat_id, fromTime, toTime, type, unavailability_id];
+    connection.query(
+      updateSql,
+      [
+        user_id,
+        date,
+        entity_type == 0 ? boat_id : 0,
+        entity_type == 1 ? property_id : 0,
+        entity_type,
+        fromTime,
+        toTime,
+        type,
+        unavailability_id,
+      ],
+      (error) => {
+        if (error) return response.status(200).json({ success: false });
 
-    connection.query(updateSql, updateParams, (error, result) => {
-      if (error) {
-        return response.status(200).json({
-          success: false,
-          msg: languageMessages.internalServerError,
-          error: error.message,
-          key: "2",
-        });
-      }
-
-      if (result.affectedRows > 0) {
         return response.status(200).json({
           success: true,
           msg: "Unavailability Updated Successfully",
         });
-      } else {
-        return response.status(200).json({
-          success: false,
-          msg: "No record updated. Please check the unavailability_id.",
-        });
       }
-    });
+    );
   } catch (error) {
-    return response.status(200).json({
-      success: false,
-      msg: languageMessages.internalServerError,
-      error: error.message,
-      key: "2",
-    });
+    return response.status(200).json({ success: false });
   }
 };
-
-
-// const sentNotification = async (request, response) => {
-//   const { subject, message_user, userType, select_arr } = request.body;
-//   try {
-//     if (!subject) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "subject" })
-//     }
-//     if (!message_user) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "message_user" })
-//     }
-//     if (!userType) {
-//       return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "userType" })
-//     }
-//     let image = request.file ? request.file.filename : null;
-//     if (userType == 'user') {
-//       if (!select_arr) {
-//         return response.status(200).json({ success: false, msg: languageMessages.msg_empty_param, key: "select_arr" })
-//       }
-//     }
-//     if (userType === "user") {
-//       if (select_arr.length > 0) {
-//         const promises = select_arr.map(user_id => {
-//           return new Promise(async (resolve) => {
-//             try {
-//               const action_data = {
-//                 user_id: 1,
-//                 other_user_id: user_id, // This should be the recipient user_id
-//                 action_id: user_id,
-//                 action: "Broadcast",
-//                 image: image
-//               };
-//               const notificationData = await new Promise((innerResolve) => {
-//                 getNotificationArrSingle(
-//                   image,
-//                   1,                    // sender_id
-//                   user_id,             // recipient_id (other_user_id)
-//                   "Broadcast",
-//                   user_id,             // action_id
-//                   subject, subject, subject, subject, subject,
-//                   message_user, message_user, message_user, message_user, message_user,
-//                   action_data,
-//                   innerResolve
-//                 );
-//               });
-//               if (notificationData) {
-//                 const notiSendStatus = await oneSignalNotificationSendCall([notificationData]);
-//                 resolve({ success: true, user_id, status: notiSendStatus });
-//               } else {
-//                 resolve({ success: false, user_id, error: "No notification data" });
-//               }
-//             } catch (error) {
-//               resolve({ success: false, user_id, error: error.message });
-//             }
-//           });
-//         });
-//         const results = await Promise.all(promises);
-//         const successful = results.filter(r => r.success).length;
-
-//         return response.status(200).json({
-//           success: true,
-//           msg: `Broadcast sent to ${successful}/${select_arr.length} users`,
-//           results: results
-//         });
-//       }
-//       else {
-//         return response.status(200).json({ success: true, msg: "Broadcast Message Sent Successfully", key: select_arr, key: "user" });
-//       }
-//     }
-//     if (userType === 'all') {
-//       var sqlSeletUser = "SELECT user_id FROM user_master WHERE delete_flag = 0 AND profile_complete = 1 AND user_type = 1 AND otp_verify = 1 order by user_id desc";
-//       connection.query(sqlSeletUser, async (error, resultUser) => {
-//         if (error) {
-//           return response.status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message });
-//         }
-//         if (resultUser.length > 0) {
-
-//           for (var data of resultUser) {
-//             const user_id_notification = 1;
-//             const other_user_id_notification = data.user_id;
-//             const action = "Broadcast";
-//             const action_id = data.user_id;
-//             const title = subject;
-//             const title_2 = subject;
-//             const title_3 = subject;
-//             const title_4 = subject;
-//             const title_5 = subject;
-//             const messages = message_user;
-//             const message_2 = message_user;
-//             const message_3 = message_user;
-//             const message_4 = message_user;
-//             const message_5 = message_user;
-//             const action_data = { user_id: user_id_notification, other_user_id: other_user_id_notification, action_id: action_id, action: action, image: image };
-//             getNotificationArrSingle(image, user_id_notification, other_user_id_notification, action, action_id, title, title_2, title_3, title_4, title_5, messages, message_2, message_3, message_4, message_5, action_data, async (notification_arr_check) => {
-//               let notification_arr_check_new = [notification_arr_check];
-//               if (notification_arr_check_new && notification_arr_check_new.length !== 0) {
-//                 const notiSendStatus = await oneSignalNotificationSendCall(notification_arr_check_new);
-//                 // return response.status(200).json({success: true,msg: "Broadcast Message Sent Successfully",notification_arr_check_new : notification_arr_check_new,notiSendStatus : notiSendStatus});
-//               }
-//             });
-//             // send notification end
-//           }
-//           return response.status(200).json({ success: true, msg: "Broadcast Message Sent Successfully" });
-
-//         } else {
-//           return response.status(200).json({ success: true, msg: "Broadcast Message Sent Successfully", key: "all" });
-//         }
-//       })
-//     }
-//     if (userType === 'allOwner') {
-//       var sqlSeletUser = "SELECT user_id FROM user_master WHERE delete_flag = 0 AND user_type = 3 order by user_id desc";
-//       connection.query(sqlSeletUser, async (error, resultUser) => {
-//         if (error) {
-//           return response.status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message });
-//         }
-//         if (resultUser.length > 0) {
-
-//           for (var data of resultUser) {
-//             const user_id_notification = 1;
-//             const other_user_id_notification = data.user_id;
-//             const action = "Broadcast";
-//             const action_id = data.user_id;
-//             const title = subject;
-//             const title_2 = subject;
-//             const title_3 = subject;
-//             const title_4 = subject;
-//             const title_5 = subject;
-//             const messages = message_user;
-//             const message_2 = message_user;
-//             const message_3 = message_user;
-//             const message_4 = message_user;
-//             const message_5 = message_user;
-//             const action_data = { user_id: user_id_notification, other_user_id: other_user_id_notification, action_id: action_id, action: action, image: image };
-//             getNotificationArrSingleOwner(image, user_id_notification, other_user_id_notification, action, action_id, title, title_2, title_3, title_4, title_5, messages, message_2, message_3, message_4, message_5, action_data, async (notification_arr_check) => {
-//               let notification_arr_check_new = [notification_arr_check];
-//               if (notification_arr_check_new && notification_arr_check_new.length !== 0) {
-//                 const notiSendStatus = await oneSignalNotificationSendCallOwner(notification_arr_check_new);
-//                 // return response.status(200).json({success: true,msg: "Broadcast Message Sent Successfully",notification_arr_check_new : notification_arr_check_new,notiSendStatus : notiSendStatus});
-//               }
-//             });
-//             // send notification end
-//           }
-//           return response.status(200).json({ success: true, msg: "Broadcast Message Sent Successfully" });
-
-//         } else {
-//           return response.status(200).json({ success: true, msg: "Broadcast Message Sent Successfully", key: "all" });
-//         }
-//       })
-//     }
-//     if (userType === 'owner') {
-//       if (select_arr.length > 0) {
-//         for (var user_id of select_arr) {
-//           const user_id_notification = 1;
-//           const other_user_id_notification = user_id;
-//           const action = "Broadcast";
-//           const action_id = user_id;
-//           const title = subject;
-//           const title_2 = subject;
-//           const title_3 = subject;
-//           const title_4 = subject;
-//           const title_5 = subject;
-//           const messages = message_user;
-//           const message_2 = message_user;
-//           const message_3 = message_user;
-//           const message_4 = message_user;
-//           const message_5 = message_user;
-//           const action_data = { user_id: user_id_notification, other_user_id: other_user_id_notification, action_id: action_id, action: action };
-//           // getNotificationArrSingle(user_id_notification,other_user_id_notification,action,action_id,title,title_2,title_3,title_4,title_5,messages,message_2,message_3,message_4,message_5,action_data,async (notification_arr_check) => {
-//           // let notification_arr_check_new = [notification_arr_check];
-//           //   if ( notification_arr_check_new && notification_arr_check_new.length !== 0) {
-//           //   const notiSendStatus = await oneSignalNotificationSendCall(notification_arr_check_new);
-//           //   return response.status(200).json({success: true,msg: "Broadcast Message Sent Successfully",notiSendStatus : notiSendStatus,notification_arr_check_new : notification_arr_check_new});
-
-//           //   }
-//           // });
-//           getNotificationArrSingleOwner(image, user_id_notification, other_user_id_notification, action, action_id, title, title_2, title_3, title_4, title_5, messages, message_2, message_3, message_4, message_5, action_data, async (notification_arr_check) => {
-//             let notification_arr_check_new = [notification_arr_check];
-//             if (notification_arr_check_new && notification_arr_check_new.length !== 0) {
-//               const notiSendStatus = await oneSignalNotificationSendCallOwner(notification_arr_check_new);
-//             }
-//           });
-//           return response.status(200).json({ success: true, msg: "Broadcast Message Sent Successfully", notiSendStatus: notiSendStatus, notification_arr_check_new: notification_arr_check_new });
-
-//           // send notification end
-//         }
-//       } else {
-//         return response.status(200).json({ success: true, msg: "Broadcast Message Sent Successfully", key: select_arr, key: "user" });
-//       }
-//     }
-
-//   } catch (error) {
-//     const record = { success: false, msg: languageMessages.internalServerError, key: error };
-//     return response.json(record);
-//   }
-// }
 
 const sentNotification = async (request, response) => {
   const { subject, message_user, userType, select_arr } = request.body;
@@ -12549,9 +11893,9 @@ const sentNotification = async (request, response) => {
       });
     }
 
-    let img_name = "ownerlogo.png"
+    let img_name = "ownerlogo.png";
     if (userType === "user" || userType === "all") {
-      img_name = "logo.png"
+      img_name = "logo.png";
     }
 
     let image = request.file ? request.file.filename : img_name;
@@ -12630,7 +11974,7 @@ const sentNotification = async (request, response) => {
                   message_user,
                   message_user,
                   action_data,
-                  innerResolve
+                  innerResolve,
                 );
               });
 
@@ -12734,7 +12078,7 @@ const sentNotification = async (request, response) => {
                         error: "No notification data",
                       });
                     }
-                  }
+                  },
                 );
               });
             });
@@ -12821,7 +12165,7 @@ const sentNotification = async (request, response) => {
                         error: "No notification data",
                       });
                     }
-                  }
+                  },
                 );
               });
             });
@@ -12879,13 +12223,13 @@ const sentNotification = async (request, response) => {
                   message_user,
                   message_user,
                   action_data,
-                  innerResolve
+                  innerResolve,
                 );
               });
 
               if (notificationData) {
                 const notiSendStatus = await oneSignalNotificationSendCallOwner(
-                  [notificationData]
+                  [notificationData],
                 );
                 resolve({ success: true, user_id, status: notiSendStatus });
               } else {
@@ -12944,7 +12288,7 @@ const viewUnavailability = async (request, response) => {
       });
     }
     var sqlSelect =
-      "SELECT unavailability_id, user_id, date, boat_id, type, from_time, to_time FROM unavailability_master WHERE unavailability_id = ? AND delete_flag = 0";
+      "SELECT unavailability_id, user_id, date, boat_id, property_id, entity_type, type, from_time, to_time FROM unavailability_master WHERE unavailability_id = ? AND delete_flag = 0";
     connection.query(sqlSelect, [unavailability_id], async (error, result) => {
       if (error) {
         return response.status(200).json({
@@ -12963,6 +12307,8 @@ const viewUnavailability = async (request, response) => {
             unavailability_id: data.unavailability_id,
             user_id: data.user_id,
             boat_id: data.boat_id,
+            property_id: data.property_id,
+            entity_type: data.entity_type,
             from_time: data.from_time,
             to_time: data.to_time,
             date: moment(data.date).format("DD-MMM-YYYY"),
@@ -12976,7 +12322,7 @@ const viewUnavailability = async (request, response) => {
         });
       }
     });
-  } catch (error) { }
+  } catch (error) {}
 };
 
 const deleteUnavailability = async (request, response) => {
@@ -13200,7 +12546,7 @@ const addAddOns = async (request, response) => {
               msg: languageMessages.internalServerError,
             });
           }
-        }
+        },
       );
     });
   } catch (error) {
@@ -13336,7 +12682,7 @@ const editAddons = async (request, response) => {
                   msg: languageMessages.internalServerError,
                 });
               }
-            }
+            },
           );
         } else {
           // If no image is provided, update only the other fields
@@ -13363,10 +12709,10 @@ const editAddons = async (request, response) => {
                   msg: languageMessages.internalServerError,
                 });
               }
-            }
+            },
           );
         }
-      }
+      },
     );
   } catch (error) {
     return response.status(200).json({
@@ -13548,9 +12894,9 @@ const addAddOnsSubCategory = async (request, response) => {
                 msg: languageMessages.internalServerError,
               });
             }
-          }
+          },
         );
-      }
+      },
     );
   } catch (error) {
     return response.status(200).json({
@@ -13653,9 +12999,9 @@ const editAddonsSubCategory = async (request, response) => {
                 msg: languageMessages.internalServerError,
               });
             }
-          }
+          },
         );
-      }
+      },
     );
   } catch (error) {
     return response.status(200).json({
@@ -13980,12 +13326,12 @@ const viewTripDetailsForTesting = async (request, response) => {
         });
         return equipment
           ? {
-            equipment_id: item_id,
-            name: equipment.equipment_name,
-            quantity: quantity,
-            price: price,
-            checked: checked,
-          }
+              equipment_id: item_id,
+              name: equipment.equipment_name,
+              quantity: quantity,
+              price: price,
+              checked: checked,
+            }
           : "NA";
       } catch (error) {
         console.error("Error in getEquipmentData:", error);
@@ -14004,12 +13350,12 @@ const viewTripDetailsForTesting = async (request, response) => {
         });
         return food
           ? {
-            food_id: item_id,
-            name: food.food_name,
-            quantity: quantity,
-            price: price,
-            checked: checked,
-          }
+              food_id: item_id,
+              name: food.food_name,
+              quantity: quantity,
+              price: price,
+              checked: checked,
+            }
           : "NA";
       } catch (error) {
         console.error("Error in getFoodData:", error);
@@ -14028,12 +13374,12 @@ const viewTripDetailsForTesting = async (request, response) => {
         });
         return activity
           ? {
-            activity_id: item_id,
-            name: activity.activity_name,
-            quantity: quantity,
-            price: price,
-            checked: checked,
-          }
+              activity_id: item_id,
+              name: activity.activity_name,
+              quantity: quantity,
+              price: price,
+              checked: checked,
+            }
           : "NA";
       } catch (error) {
         console.error("Error in getActivityData:", error);
@@ -14053,12 +13399,12 @@ const viewTripDetailsForTesting = async (request, response) => {
         });
         return destination
           ? {
-            destination_id: item_id,
-            name: destination.destination_name,
-            quantity: quantity,
-            price: price,
-            checked: checked,
-          }
+              destination_id: item_id,
+              name: destination.destination_name,
+              quantity: quantity,
+              price: price,
+              checked: checked,
+            }
           : "NA";
       } catch (error) {
         console.error("Error in getDestination:", error);
@@ -14080,7 +13426,7 @@ const viewTripDetailsForTesting = async (request, response) => {
               data.item_id,
               data.quantity,
               data.price,
-              data.checked
+              data.checked,
             );
             if (equipment_data !== "NA") equipment.push(equipment_data);
           } else if (data.type == 1) {
@@ -14088,7 +13434,7 @@ const viewTripDetailsForTesting = async (request, response) => {
               data.item_id,
               data.quantity,
               data.price,
-              data.checked
+              data.checked,
             );
             if (food_data !== "NA") food.push(food_data);
           } else if (data.type == 2) {
@@ -14096,7 +13442,7 @@ const viewTripDetailsForTesting = async (request, response) => {
               data.item_id,
               data.quantity,
               data.price,
-              data.checked
+              data.checked,
             );
             if (activity_data !== "NA") activity.push(activity_data);
           } else if (data.type == 3) {
@@ -14104,7 +13450,7 @@ const viewTripDetailsForTesting = async (request, response) => {
               data.item_id,
               data.quantity,
               data.price,
-              data.checked
+              data.checked,
             );
             if (destination_data !== "NA") destination.push(destination_data);
           }
@@ -14584,6 +13930,2501 @@ const getRatingById = async (request, response) => {
   }
 };
 
+//====================================== phase two ===================================================
+
+const addAdvertisementPropertyByAdmin = async (request, response) => {
+  try {
+    const {
+      property_id,
+      user_id,
+      guard_name_english,
+      guard_name_arabic,
+      guard_number,
+      gender,
+      country_id,
+      city_id,
+      destination_id,
+      address,
+      latitude,
+      longitude,
+      max_adult,
+      max_child,
+      description_english,
+      description_arabic,
+      description_french,
+      description_italian,
+      description_korean,
+
+      one_day_price,
+      one_day_active,
+      weekday_price,
+      weekday_active,
+      weekend_price,
+      weekend_active,
+      full_week_price,
+      full_week_active,
+
+      discount_percentage,
+      coupon_code,
+      coupon_discount,
+      start_date, end_date,
+      free_cancel_days,
+      pet_friendly,
+
+      amenity_arr,
+    } = request.body;
+
+    /* ---------------- REQUIRED FIELDS ---------------- */
+
+    const requiredFields = [
+      "property_id",
+      "user_id", // owner id required
+      "destination_id",
+      "guard_name_english",
+      "max_adult",
+      "max_child",
+      "address",
+      "latitude",
+      "longitude",
+    ];
+
+    for (let field of requiredFields) {
+      if (!request.body[field]) {
+        return response.status(200).json({
+          success: false,
+          msg: languageMessages.msg_empty_param,
+          key: field,
+        });
+      }
+    }
+
+    /* ---------------- CHECK OWNER EXISTS ---------------- */
+
+    const checkOwner = await new Promise((resolve, reject) => {
+      const query = `
+        SELECT user_id, active_flag 
+        FROM user_master 
+        WHERE user_id = ?
+        AND delete_flag = 0
+        AND user_type IN (2,3)   
+      `;
+      connection.query(query, [user_id], (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      });
+    });
+
+    if (checkOwner.length === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: "Owner not found",
+      });
+    }
+
+    if (checkOwner[0].active_flag === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: "Owner account is deactivated",
+      });
+    }
+
+    /* ---------------- IMAGE VALIDATION ---------------- */
+
+    const images = request.files?.image;
+    const coverImage = request.files?.coverImage
+      ? request.files.coverImage[0].filename
+      : null;
+
+    if (!coverImage) {
+      return response.status(200).json({
+        success: false,
+        msg: "Cover image is required",
+      });
+    }
+
+    if (!images || images.length === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: "At least one side image is required",
+      });
+    }
+
+    /* ---------------- PRICE VALIDATION ---------------- */
+
+    if (one_day_active == 1 && !one_day_price) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "one_day_price",
+      });
+    }
+
+    if (weekday_active == 1 && !weekday_price) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "weekday_price",
+      });
+    }
+
+    if (weekend_active == 1 && !weekend_price) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "weekend_price",
+      });
+    }
+
+    if (full_week_active == 1 && !full_week_price) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "full_week_price",
+      });
+    }
+
+    /* ---------------- TIME ---------------- */
+
+    let newTime = moment().add(3, "hours").format("YYYY-MM-DD HH:mm:ss");
+    const random_booking_id = await generateOTP(10);
+
+    /* ---------------- TRANSACTION ---------------- */
+
+    connection.beginTransaction(async (err) => {
+      if (err) {
+        return response.status(200).json({
+          success: false,
+          msg: "Transaction failed",
+          error: err.message,
+        });
+      }
+
+      try {
+        const insertQuery = `
+          INSERT INTO property_advertisement_master
+          (
+            property_id, user_id, 
+            guard_name_english, guard_name_arabic, guard_number, gender,
+            country_id, city_id, destination_id,
+            address, latitude, longitude,
+            max_adult, max_child,
+            description_english, description_arabic,
+            description_french, description_italian, description_korean,
+            one_day_price, one_day_active,
+            weekday_price, weekday_active,
+            weekend_price, weekend_active,
+            full_week_price, full_week_active,
+            discount_percentage, coupon_code, coupon_discount, start_date, end_date,
+            free_cancel_days, pet_friendly,
+            createtime, updatetime
+          )
+          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, ?,?)
+        `;
+
+        const values = [
+          property_id,
+          user_id,
+          guard_name_english,
+          guard_name_arabic,
+          guard_number,
+          gender,
+          country_id,
+          city_id,
+          destination_id,
+          address,
+          latitude,
+          longitude,
+          max_adult || 0,
+          max_child || 0,
+          description_english,
+          description_arabic,
+          description_french,
+          description_italian,
+          description_korean,
+          one_day_price,
+          one_day_active || 0,
+          weekday_price,
+          weekday_active || 0,
+          weekend_price,
+          weekend_active || 0,
+          full_week_price,
+          full_week_active || 0,
+          discount_percentage || 0,
+          coupon_code,
+          coupon_discount || 0,
+          start_date || null, end_date || null,
+          free_cancel_days || 0,
+          pet_friendly || 0,
+          newTime,
+          newTime,
+        ];
+
+        connection.query(insertQuery, values, async (error, result) => {
+          if (error) {
+            return connection.rollback(() => {
+              response.status(200).json({
+                success: false,
+                msg: error.message,
+              });
+            });
+          }
+
+          const property_ad_id = result.insertId;
+
+          /* INSERT AMENITIES + IMAGES (same as your original API) */
+
+          // Amenities
+          if (amenity_arr) {
+            const amenities = Array.isArray(amenity_arr)
+              ? amenity_arr
+              : JSON.parse(amenity_arr);
+
+            for (let amenity_id of amenities) {
+              await new Promise((resolve, reject) => {
+                connection.query(
+                  `INSERT INTO property_advertisement_amenity 
+                   (property_ad_id, amenity_id, createtime, updatetime)
+                   VALUES (?,?,?,?)`,
+                  [property_ad_id, amenity_id, newTime, newTime],
+                  (err, res) => (err ? reject(err) : resolve(res)),
+                );
+              });
+            }
+          }
+
+          // Cover Image
+          await new Promise((resolve, reject) => {
+            connection.query(
+              `INSERT INTO property_image_master 
+               (property_ad_id, image_path, is_cover, createtime, updatetime)
+               VALUES (?,?,?,?,?)`,
+              [property_ad_id, coverImage, 1, newTime, newTime],
+              (err, res) => (err ? reject(err) : resolve(res)),
+            );
+          });
+
+          // Side Images
+          for (let img of images) {
+            await new Promise((resolve, reject) => {
+              connection.query(
+                `INSERT INTO property_image_master 
+                 (property_ad_id, image_path, is_cover, createtime, updatetime)
+                 VALUES (?,?,?,?,?)`,
+                [property_ad_id, img.filename, 0, newTime, newTime],
+                (err, res) => (err ? reject(err) : resolve(res)),
+              );
+            });
+          }
+
+          connection.commit((commitErr) => {
+            if (commitErr) {
+              return connection.rollback(() => {
+                response.status(200).json({
+                  success: false,
+                  msg: commitErr.message,
+                });
+              });
+            }
+
+            return response.status(200).json({
+              success: true,
+              msg: "Advertisement added successfully by admin",
+              property_ad_id,
+            });
+          });
+        });
+      } catch (err) {
+        connection.rollback(() => {
+          response.status(200).json({
+            success: false,
+            msg: err.message,
+          });
+        });
+      }
+    });
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message,
+    });
+  }
+}
+
+const editAdvertisementPropertyByAdmin = async (request, response) => {
+  try {
+    const {
+      property_ad_id,
+      property_id,
+      user_id,
+      guard_name_english,
+      guard_name_arabic,
+      guard_number,
+      gender,
+      country_id,
+      city_id,
+      destination_id,
+      address,
+      latitude,
+      longitude,
+      max_adult,
+      max_child,
+      description_english,
+      description_arabic,
+      description_french,
+      description_italian,
+      description_korean,
+      one_day_price,
+      one_day_active,
+      weekday_price,
+      weekday_active,
+      weekend_price,
+      weekend_active,
+      full_week_price,
+      full_week_active,
+      discount_percentage,
+      coupon_code,
+      coupon_discount,
+      start_date, end_date,
+      free_cancel_days,
+      pet_friendly,
+      amenity_arr,
+    } = request.body;
+
+    /* ---------------- REQUIRED FIELDS ---------------- */
+
+    const requiredFields = [
+      "property_ad_id",
+      "property_id",
+      "user_id",
+      "destination_id",
+      "guard_name_english",
+      "max_adult",
+      "max_child",
+      "address",
+      "latitude",
+      "longitude",
+    ];
+
+    for (let field of requiredFields) {
+      if (!request.body[field]) {
+        return response.status(200).json({
+          success: false,
+          msg: languageMessages.msg_empty_param,
+          key: field,
+        });
+      }
+    }
+
+    /* ---------------- CHECK OWNER EXISTS ---------------- */
+
+    const checkOwner = await new Promise((resolve, reject) => {
+      connection.query(
+        `SELECT user_id, active_flag 
+         FROM user_master 
+         WHERE user_id = ?
+         AND delete_flag = 0
+         AND user_type IN (2,3)`,
+        [user_id],
+        (error, result) => (error ? reject(error) : resolve(result)),
+      );
+    });
+
+    if (checkOwner.length === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: "Owner not found",
+      });
+    }
+
+    if (checkOwner[0].active_flag === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: "Owner account is deactivated",
+      });
+    }
+
+    /* ---------------- PRICE VALIDATION ---------------- */
+
+    if (one_day_active == 1 && !one_day_price)
+      return response
+        .status(200)
+        .json({ success: false, key: "one_day_price" });
+
+    if (weekday_active == 1 && !weekday_price)
+      return response
+        .status(200)
+        .json({ success: false, key: "weekday_price" });
+
+    if (weekend_active == 1 && !weekend_price)
+      return response
+        .status(200)
+        .json({ success: false, key: "weekend_price" });
+
+    if (full_week_active == 1 && !full_week_price)
+      return response
+        .status(200)
+        .json({ success: false, key: "full_week_price" });
+
+    /* ---------------- TIME ---------------- */
+
+    let newTime = moment().add(3, "hours").format("YYYY-MM-DD HH:mm:ss");
+
+    /* ---------------- TRANSACTION ---------------- */
+
+    connection.beginTransaction(async (err) => {
+      if (err) {
+        return response.status(200).json({
+          success: false,
+          msg: "Transaction failed",
+          error: err.message,
+        });
+      }
+
+      try {
+        /* -------- UPDATE MAIN TABLE -------- */
+
+        const updateQuery = `
+          UPDATE property_advertisement_master
+          SET
+            property_id = ?,
+            user_id = ?,
+            guard_name_english = ?,
+            guard_name_arabic = ?,
+            guard_number = ?,
+            gender = ?,
+            country_id = ?,
+            city_id = ?,
+            destination_id = ?,
+            address = ?,
+            latitude = ?,
+            longitude = ?,
+            max_adult = ?,
+            max_child = ?,
+            description_english = ?,
+            description_arabic = ?,
+            description_french = ?,
+            description_italian = ?,
+            description_korean = ?,
+            one_day_price = ?,
+            one_day_active = ?,
+            weekday_price = ?,
+            weekday_active = ?,
+            weekend_price = ?,
+            weekend_active = ?,
+            full_week_price = ?,
+            full_week_active = ?,
+            discount_percentage = ?,
+            coupon_code = ?,
+            coupon_discount = ?,
+            start_date = ?, end_date = ?,
+            free_cancel_days = ?,
+            pet_friendly = ?,
+            updatetime = ?
+          WHERE property_ad_id = ?
+        `;
+
+        const values = [
+          property_id,
+          user_id,
+          guard_name_english,
+          guard_name_arabic,
+          guard_number,
+          gender,
+          country_id,
+          city_id,
+          destination_id,
+          address,
+          latitude,
+          longitude,
+          max_adult || 0,
+          max_child || 0,
+          description_english,
+          description_arabic,
+          description_french,
+          description_italian,
+          description_korean,
+          one_day_price,
+          one_day_active || 0,
+          weekday_price,
+          weekday_active || 0,
+          weekend_price,
+          weekend_active || 0,
+          full_week_price,
+          full_week_active || 0,
+          discount_percentage || 0,
+          coupon_code,
+          coupon_discount || 0, start_date, end_date,
+          free_cancel_days || 0,
+          pet_friendly || 0,
+          newTime,
+          property_ad_id,
+        ];
+
+        connection.query(updateQuery, values, async (error) => {
+          if (error) {
+            return connection.rollback(() => {
+              response.status(200).json({ success: false, msg: error.message });
+            });
+          }
+
+          /* -------- DELETE OLD AMENITIES -------- */
+
+          await new Promise((resolve, reject) => {
+            connection.query(
+              `DELETE FROM property_advertisement_amenity WHERE property_ad_id = ?`,
+              [property_ad_id],
+              (err) => (err ? reject(err) : resolve()),
+            );
+          });
+
+          /* -------- INSERT NEW AMENITIES -------- */
+
+          if (amenity_arr) {
+            const amenities = Array.isArray(amenity_arr)
+              ? amenity_arr
+              : JSON.parse(amenity_arr);
+
+            for (let amenity_id of amenities) {
+              await new Promise((resolve, reject) => {
+                connection.query(
+                  `INSERT INTO property_advertisement_amenity
+                   (property_ad_id, amenity_id, createtime, updatetime)
+                   VALUES (?,?,?,?)`,
+                  [property_ad_id, amenity_id, newTime, newTime],
+                  (err) => (err ? reject(err) : resolve()),
+                );
+              });
+            }
+          }
+
+          /* -------- IMAGE UPDATE (Optional) -------- */
+
+          const images = request.files?.image;
+          const coverImage = request.files?.coverImage
+            ? request.files.coverImage[0].filename
+            : null;
+
+          if (coverImage || images) {
+            await new Promise((resolve, reject) => {
+              connection.query(
+                `DELETE FROM property_image_master WHERE property_ad_id = ?`,
+                [property_ad_id],
+                (err) => (err ? reject(err) : resolve()),
+              );
+            });
+
+            if (coverImage) {
+              await new Promise((resolve, reject) => {
+                connection.query(
+                  `INSERT INTO property_image_master
+                   (property_ad_id, image_path, is_cover, createtime, updatetime)
+                   VALUES (?,?,?,?,?)`,
+                  [property_ad_id, coverImage, 1, newTime, newTime],
+                  (err) => (err ? reject(err) : resolve()),
+                );
+              });
+            }
+
+            if (images) {
+              for (let img of images) {
+                await new Promise((resolve, reject) => {
+                  connection.query(
+                    `INSERT INTO property_image_master
+                     (property_ad_id, image_path, is_cover, createtime, updatetime)
+                     VALUES (?,?,?,?,?)`,
+                    [property_ad_id, img.filename, 0, newTime, newTime],
+                    (err) => (err ? reject(err) : resolve()),
+                  );
+                });
+              }
+            }
+          }
+
+          /* -------- COMMIT -------- */
+
+          connection.commit((commitErr) => {
+            if (commitErr) {
+              return connection.rollback(() => {
+                response.status(200).json({
+                  success: false,
+                  msg: commitErr.message,
+                });
+              });
+            }
+
+            return response.status(200).json({
+              success: true,
+              msg: "Advertisement updated successfully by admin",
+            });
+          });
+        });
+      } catch (err) {
+        connection.rollback(() => {
+          response.status(200).json({
+            success: false,
+            msg: err.message,
+          });
+        });
+      }
+    });
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message,
+    });
+  }
+}
+
+const getAllAmenities = async (request, response) => {
+  try {
+    let getSql = await new Promise((resolve, reject) => {
+      let sql =
+        "SELECT amenity_name, amenity_icon, amenity_id from amenity_master WHERE delete_flag = 0 ORDER BY amenity_id DESC";
+      connection.query(sql, (err, res) => {
+        if (err) reject(err);
+        resolve(res);
+      });
+    });
+
+    if (getSql.length == 0) {
+      return response
+        .status(200)
+        .json({
+          success: true,
+          msg: languageMessages.msgDataNotFound,
+          data: [],
+        });
+    }
+
+    return response
+      .status(200)
+      .json({
+        success: true,
+        msg: languageMessages.msgDataFound,
+        data: getSql,
+      });
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message || error,
+    });
+  }
+};
+
+const getAllProperty = async (request, response) => {
+  const { user_id } = request.query;
+  try {
+    let getSql = await new Promise((resolve, reject) => {
+      let sql =
+        "SELECT * from property_master WHERE delete_flag = 0 AND user_id = ? ORDER BY property_id DESC";
+      connection.query(sql, [user_id], (err, res) => {
+        if (err) reject(err);
+        resolve(res);
+      });
+    });
+
+    if (getSql.length == 0) {
+      return response
+        .status(200)
+        .json({
+          success: true,
+          msg: languageMessages.msgDataNotFound,
+          data: [],
+        });
+    }
+
+    getSql.forEach(item => {
+      item.createtime = moment(item.createtime).format("DD-MM-YYYY hh:mm A")
+    })
+
+    return response
+      .status(200)
+      .json({
+        success: true,
+        msg: languageMessages.msgDataFound,
+        data: getSql,
+      });
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message || error,
+    });
+  }
+};
+
+const ViewPropertyAdvertisement = async (request, response) => {
+  try {
+    const { property_ad_id } = request.query;
+
+    if (!property_ad_id) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "property_ad_id",
+      });
+    }
+
+    const query = `
+      SELECT 
+        pam.*,
+        pim.property_image_id,
+        pim.image_path,
+        pim.is_cover,
+        prm.property_name_english,
+        prm.property_name_arabic,
+        d.destination_english, c.city_name, cn.country_name, pam.user_id,
+        u.name, u.f_name,
+        am.amenity_id,
+        am.amenity_name
+      FROM property_advertisement_master pam
+      LEFT JOIN property_image_master pim 
+        ON pam.property_ad_id = pim.property_ad_id
+      LEFT JOIN property_advertisement_amenity paa
+        ON pam.property_ad_id = paa.property_ad_id
+      LEFT JOIN amenity_master am
+        ON paa.amenity_id = am.amenity_id
+        AND am.delete_flag = 0
+        AND am.status = 1
+      LEFT JOIN property_master prm
+        ON prm.property_id = pam.property_id
+      LEFT JOIN destination_master d 
+        ON d.destination_id = pam.destination_id
+      LEFT JOIN country_master cn
+        ON cn.country_id = pam.country_id
+      LEFT JOIN city_master c
+        ON c.city_id = pam.city_id
+      LEFT JOIN user_master u
+        ON u.user_id = pam.user_id
+      WHERE pam.property_ad_id = ?
+        AND pam.delete_flag = 0
+    `;
+
+    connection.query(query, [property_ad_id], (error, results) => {
+      if (error) {
+        return response.status(200).json({
+          success: false,
+          msg: error.message,
+        });
+      }
+
+      if (results.length === 0) {
+        return response.status(200).json({
+          success: false,
+          msg: ["Advertisement not found", ""],
+        });
+      }
+
+      // ----------- BUILD SINGLE OBJECT -------------
+
+      const row = results[0]
+
+      let prices = [];
+
+if (row.weekday_active == 1 && row.weekday_price) {
+  prices.push(parseFloat(row.weekday_price));
+}
+
+if (row.weekend_active == 1 && row.weekend_price) {
+  prices.push(parseFloat(row.weekend_price));
+}
+
+if (row.full_week_active == 1 && row.full_week_price) {
+  prices.push(parseFloat(row.full_week_price));
+}
+
+let lowest_price = prices.length > 0 ? Math.min(...prices) : null;
+
+      const adData = {
+        property_ad_id: row.property_ad_id,
+        property_id: row.property_id,
+        user_id: row.user_id,
+        random_booking_id: row.random_booking_id,
+
+        user_id: row.user_id,
+        name: row.name,
+        f_name: row.name,
+
+        guard_name_english: row.guard_name_english,
+        guard_name_arabic: row.guard_name_arabic,
+        guard_number: row.guard_number,
+        gender: row.gender,
+
+        property_name_english: row.property_name_english,
+        property_name_arabic: row.property_name_arabic,
+
+        country_id: row.country_id,
+        city_id: row.city_id,
+        destination_id: row.destination_id,
+        country_name : row.country_name,
+        destination_name: row.destination_english,
+        city_name: row.city_name,
+
+
+        address: row.address,
+        latitude: row.latitude,
+        longitude: row.longitude,
+
+        max_adult: row.max_adult,
+        max_child: row.max_child,
+
+        description_english: row.description_english,
+        description_arabic: row.description_arabic,
+        description_french: row.description_french,
+        description_italian: row.description_italian,
+        description_korean: row.description_korean,
+
+        lowest_price: lowest_price,
+        one_day_price: row.one_day_price,
+        one_day_active: row.one_day_active,
+        weekday_price: row.weekday_price,
+        weekday_active: row.weekday_active,
+        weekend_price: row.weekend_price,
+        weekend_active: row.weekend_active,
+        full_week_price: row.full_week_price,
+        full_week_active: row.full_week_active,
+        end_date: row.end_date,
+        start_date: row.start_date,
+        end_date_formatted: row.end_date ? moment(row.end_date).format("DD-MM-YYYY") : "NA",
+        start_date_formatted: row.start_date ? moment(row.start_date).format("DD-MM-YYYY") : "NA",
+
+        discount_percentage: row.discount_percentage,
+        coupon_code: row.coupon_code,
+        coupon_discount: row.coupon_discount,
+        free_cancel_days: row.free_cancel_days,
+        pet_friendly: row.pet_friendly,
+
+        images: [],
+        amenities: [],
+        amenity_names: [],
+        amenity_names_string: "",
+      };
+
+      // --------- LOOP FOR IMAGES & AMENITIES ---------
+
+      results.forEach((r) => {
+        // Images
+        if (r.property_image_id) {
+          const imageExists = adData.images.some(
+            (img) => img.property_image_id === r.property_image_id,
+          );
+
+          if (!imageExists) {
+            adData.images.push({
+              property_image_id: r.property_image_id,
+              image_path: r.image_path,
+              is_cover: r.is_cover,
+            });
+          }
+        }
+
+        // Amenities
+        if (r.amenity_id) {
+          if (!adData.amenities.includes(r.amenity_id)) {
+            adData.amenities.push(r.amenity_id);
+            adData.amenity_names.push(r.amenity_name);
+          }
+        }
+      });
+
+      // Create comma separated amenity string
+      adData.amenity_names_string = adData.amenity_names.join(", ");
+
+      return response.status(200).json({
+        success: true,
+        msg: "Advertisement fetched successfully",
+        data: adData, // ðŸ‘ˆ single object
+      });
+    });
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message,
+    });
+  }
+}
+
+const addProperty = async (request, response) => {
+    const {user_id, property_name_english, property_type, property_address, no_of_rooms, no_of_halls, no_of_washroom, outdoor_seating, pool} = request.body
+    try{
+        const requiredFields = {
+            user_id,
+            property_name_english,
+            property_type,
+            property_address,
+            no_of_rooms,
+            no_of_halls,
+            no_of_washroom,
+            outdoor_seating,
+            pool
+        };
+
+        for (const [key, value] of Object.entries(requiredFields)) {
+            if (
+                value === undefined ||
+                value === null ||
+                value === "" ||
+                (typeof value === "number" && isNaN(value))
+            ) {
+                return response.status(200).json({
+                    success: false,
+                    msg: languageMessages.msg_empty_param,
+                    key: key
+                });
+            }
+        }
+
+        const CheckUser = await new Promise((resolve, reject) => {
+            const query = `SELECT user_id, active_flag 
+                     FROM user_master 
+                     WHERE user_id = ? AND delete_flag = 0 AND user_type IN (2,3)`;
+            connection.query(query, [user_id], (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            });
+        });
+
+        if (CheckUser.length === 0) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.msgUserNotFound
+            });
+        }
+
+        if (CheckUser[0].active_flag === 0) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.accountdeactivated,
+                active_status: 0
+            });
+        }
+        let kuwaitTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss")
+
+        const values = [user_id, property_name_english, property_type, property_address, no_of_rooms, no_of_halls, no_of_washroom, outdoor_seating, pool, kuwaitTime, kuwaitTime]
+
+        let addQuery = await new Promise((resolve, reject) => {
+            let sql = "INSERT INTO property_master(user_id, property_name_english, property_type, property_address, no_of_rooms, no_of_halls, no_of_washroom, outdoor_seating, pool, createtime, updatetime) Values(?,?,?,?,?,?,?,?,?,?,?)"
+            connection.query(sql, values, (err, result) => {
+                if(err){
+                    reject(err)
+                } else {
+                    resolve(result)
+                }
+            })
+        })
+
+        if(addQuery.affectedRows > 0){
+            return response.status(200).json({ success:true, msg: languageMessages.propertAddedSuccess })
+        }
+
+    } catch (error) {
+        return response.status(200).json({
+            success: false,
+            msg: languageMessages.internalServerError,
+            error: error.message || error
+        });
+    }
+}
+
+const editProperty = async (request, response) => {
+    const {
+        property_id,
+        property_type,
+        user_id,
+        property_name_english,
+        property_address,
+        no_of_rooms,
+        no_of_halls,
+        no_of_washroom,
+        outdoor_seating,
+        pool
+    } = request.body;
+
+    try {
+
+        const requiredFields = {
+            property_id,
+            property_type,
+            user_id,
+            property_name_english,
+            property_address,
+            no_of_rooms,
+            no_of_halls,
+            no_of_washroom,
+            outdoor_seating,
+            pool
+        };
+
+        for (const [key, value] of Object.entries(requiredFields)) {
+            if (
+                value === undefined ||
+                value === null ||
+                value === "" ||
+                (typeof value === "number" && isNaN(value))
+            ) {
+                return response.status(200).json({
+                    success: false,
+                    msg: languageMessages.msg_empty_param,
+                    key: key
+                });
+            }
+        }
+
+        // âœ… Check user
+        const CheckUser = await new Promise((resolve, reject) => {
+            const query = `SELECT user_id, active_flag 
+                           FROM user_master 
+                           WHERE user_id = ? 
+                           AND delete_flag = 0 
+                           AND user_type IN (2,3)`;
+            connection.query(query, [user_id], (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            });
+        });
+
+        if (CheckUser.length === 0) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.msgUserNotFound
+            });
+        }
+
+        if (CheckUser[0].active_flag === 0) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.accountdeactivated,
+                active_status: 0
+            });
+        }
+
+        // âœ… Check property exists
+        const checkProperty = await new Promise((resolve, reject) => {
+            const query = `SELECT property_id 
+                           FROM property_master 
+                           WHERE property_id = ? 
+                           AND delete_flag = 0`;
+            connection.query(query, [property_id], (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            });
+        });
+
+        if (checkProperty.length === 0) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.propertyNotFound
+            });
+        }
+
+        let kuwaitTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
+
+        const values = [
+            property_name_english,
+            property_address,
+            property_type,
+            no_of_rooms,
+            no_of_halls,
+            no_of_washroom,
+            outdoor_seating,
+            pool,
+            kuwaitTime,
+            property_id
+        ];
+
+        const updateQuery = await new Promise((resolve, reject) => {
+            let sql = `UPDATE property_master 
+                       SET property_name_english = ?, 
+                           property_address = ?,
+                           property_type = ?,
+                           no_of_rooms = ?, 
+                           no_of_halls = ?, 
+                           no_of_washroom = ?, 
+                           outdoor_seating = ?, 
+                           pool = ?, 
+                           updatetime = ?
+                       WHERE property_id = ?`;
+            connection.query(sql, values, (err, result) => {
+                if (err) reject(err);
+                else resolve(result);
+            });
+        });
+
+        if (updateQuery.affectedRows > 0) {
+            return response.status(200).json({
+                success: true,
+                msg: languageMessages.propertyUpdateSuccess
+            });
+        }
+
+    } catch (error) {
+        return response.status(200).json({
+            success: false,
+            msg: languageMessages.internalServerError,
+            error: error.message || error
+        });
+    }
+}
+
+const deleteProperty = async (request, response) => {
+    const { property_id } = request.body;
+
+    try {
+
+        if (!property_id) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.msg_empty_param,
+                key: "property_id"
+            });
+        }
+
+        // âœ… Check property exists
+        const checkProperty = await new Promise((resolve, reject) => {
+            const query = `SELECT property_id 
+                           FROM property_master 
+                           WHERE property_id = ? 
+                           AND delete_flag = 0`;
+            connection.query(query, [property_id], (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            });
+        });
+
+        if (checkProperty.length === 0) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.propertyNotFound
+            });
+        }
+
+        let kuwaitTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
+
+        const deleteQuery = await new Promise((resolve, reject) => {
+            let sql = `UPDATE property_master 
+                       SET delete_flag = 1, 
+                           updatetime = ? 
+                       WHERE property_id = ?`;
+            connection.query(sql, [kuwaitTime, property_id], (err, result) => {
+                if (err) reject(err);
+                else resolve(result);
+            });
+        });
+
+        if (deleteQuery.affectedRows > 0) {
+            return response.status(200).json({
+                success: true,
+                msg: languageMessages.propertyDeleteSuccess
+            });
+        }
+
+    } catch (error) {
+        return response.status(200).json({
+            success: false,
+            msg: languageMessages.internalServerError,
+            error: error.message || error
+        });
+    }
+}
+
+
+
+
+const getAllOwnerAdvertisements = async (request, response) => {
+  try {
+
+    const { user_id } = request.query
+
+    if (!user_id) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "user_id"
+      });
+    }
+
+    const CheckUser = await new Promise((resolve, reject) => {
+            const query = `SELECT user_id, active_flag 
+                           FROM user_master 
+                           WHERE user_id = ? 
+                           AND delete_flag = 0 
+                           AND user_type IN (2,3)`;
+            connection.query(query, [user_id], (error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            });
+        });
+
+        if (CheckUser.length === 0) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.msgUserNotFound
+            });
+        }
+
+        if (CheckUser[0].active_flag === 0) {
+            return response.status(200).json({
+                success: false,
+                msg: languageMessages.accountdeactivated,
+                active_status: 0
+            });
+        }
+
+    const query = `
+    SELECT 
+  pam.*,
+  pim.property_image_id,
+  pim.image_path,
+  pim.is_cover,
+  prm.property_name_english,
+  prm.property_name_arabic,
+  am.amenity_id,
+  am.amenity_name
+FROM property_advertisement_master pam
+LEFT JOIN property_image_master pim 
+  ON pam.property_ad_id = pim.property_ad_id
+LEFT JOIN property_advertisement_amenity paa
+  ON pam.property_ad_id = paa.property_ad_id
+LEFT JOIN amenity_master am
+  ON paa.amenity_id = am.amenity_id
+LEFT JOIN property_master prm
+  ON prm.property_id = pam.property_id
+  AND am.delete_flag = 0
+  AND am.status = 1
+WHERE pam.user_id = ?
+  AND pam.delete_flag = 0
+ORDER BY pam.property_ad_id DESC
+    `;
+
+    connection.query(query, [user_id], (error, results) => {
+
+      if (error) {
+        return response.status(200).json({
+          success: false,
+          msg: error.message
+        });
+      }
+
+      if (results.length === 0) {
+        return response.status(200).json({
+          success: true,
+          msg: "No advertisements found",
+          data: []
+        });
+      }
+
+      // ----------- GROUP DATA PROPERLY --------------
+
+      const adsMap = {};
+
+results.forEach(row => {
+
+  if (!adsMap[row.property_ad_id]) {
+
+    let prices = [];
+
+    if (row.one_day_active == 1 && row.one_day_price) {
+  prices.push(parseFloat(row.one_day_price));
+}
+
+if (row.weekday_active == 1 && row.weekday_price) {
+  prices.push(parseFloat(row.weekday_price));
+}
+
+if (row.weekend_active == 1 && row.weekend_price) {
+  prices.push(parseFloat(row.weekend_price));
+}
+
+if (row.full_week_active == 1 && row.full_week_price) {
+  prices.push(parseFloat(row.full_week_price));
+}
+
+let lowest_price = prices.length > 0 ? Math.min(...prices) : null;
+
+    adsMap[row.property_ad_id] = {
+      property_ad_id: row.property_ad_id,
+      property_id: row.property_id,
+      user_id: row.user_id,
+      random_booking_id: row.random_booking_id,
+
+      guard_name_english: row.guard_name_english,
+      guard_name_arabic: row.guard_name_arabic,
+      guard_number: row.guard_number,
+      gender: row.gender,
+      property_name_english: row.property_name_english,
+      property_name_arabic: [row.property_name_english, row.property_name_arabic],
+
+      country_id: row.country_id,
+      city_id: row.city_id,
+      destination_id: row.destination_id,
+
+      address: row.address,
+      latitude: row.latitude,
+      longitude: row.longitude,
+
+      max_adult: row.max_adult,
+      max_child: row.max_child,
+      createtime : moment(row.createtime).format("DD-MM-YYYY hh:mm A"),
+
+      description_english: row.description_english,
+      description_arabic: row.description_arabic,
+      description_french: row.description_french,
+      description_italian: row.description_italian,
+      description_korean: row.description_korean,
+
+      lowest_price: lowest_price,
+      one_day_price: row.one_day_price,
+      one_day_active: row.one_day_active,
+      weekday_price: row.weekday_price,
+      weekday_active: row.weekday_active,
+      weekend_price: row.weekend_price,
+      weekend_active: row.weekend_active,
+      full_week_price: row.full_week_price,
+      full_week_active: row.full_week_active,
+      active_label: "0 = Inactive(check box not selected), 1=active(check box selected",
+
+      discount_percentage: row.discount_percentage,
+      coupon_code: row.coupon_code,
+      coupon_discount: row.coupon_discount,
+      free_cancel_days: row.free_cancel_days,
+      pet_friendly: row.pet_friendly,
+      pet_friendly_label: "0 = no,m 1 = yes",
+
+      images: [],
+      amenities: [],
+      amenity_names: [],
+      amenity_names_string: ""
+    };
+  }
+
+  /* --------- IMAGES (NO DUPLICATE) --------- */
+
+  if (row.property_image_id) {
+
+    const imageExists = adsMap[row.property_ad_id].images
+      .some(img => img.property_image_id === row.property_image_id);
+
+    if (!imageExists) {
+      adsMap[row.property_ad_id].images.push({
+        property_image_id: row.property_image_id,
+        image_path: row.image_path,
+        is_cover: row.is_cover
+      });
+    }
+  }
+
+  /* --------- AMENITIES (NO DUPLICATE) --------- */
+
+  if (row.amenity_id) {
+
+    if (!adsMap[row.property_ad_id].amenities.includes(row.amenity_id)) {
+
+      adsMap[row.property_ad_id].amenities.push(row.amenity_id);
+      adsMap[row.property_ad_id].amenity_names.push(row.amenity_name);
+    }
+  }
+
+});
+
+
+/* --------- CREATE COMMA SEPARATED STRING --------- */
+
+Object.values(adsMap).forEach(ad => {
+  ad.amenity_names_string = ad.amenity_names.join(", ");
+});
+
+
+      return response.status(200).json({
+        success: true,
+        msg: "Owner advertisements fetched successfully",
+        data: Object.values(adsMap)
+      });
+
+    });
+
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message
+    });
+  }
+}
+
+const viewPropertyById = async(request, response) => {
+  const {property_id} = request.query 
+  try{
+     if (!property_id) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "property_id"
+      });
+    }
+
+    let getData = await new Promise((resolve, reject) => {
+      let sql = "SELECT property_id, property_name_english, user_id, property_type, property_address, no_of_rooms, no_of_halls, no_of_washroom, outdoor_seating, pool, createtime FROM property_master WHERE property_id = ? AND delete_flag = 0"
+      connection.query(sql, [property_id], (err, res) => {
+        if(err) reject(err)
+          resolve(res)
+      })
+    })
+
+    if(getData.length == 0){
+      return response.status(200).json({ success:true, msg: languageMessages.msgDataNotFound, data:{} })
+    }
+
+    return response.status(200).json({ success:true, msg: languageMessages.msgDataFound, data: getData[0]})
+
+
+
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message
+    });
+  }
+}
+
+
+
+const getUnavailability = async (request, response) => {
+  const { user_id, entity_type } = request.query;
+
+  try {
+    if (!user_id)
+      return response.status(200).json({
+        success: false,
+        key: "user_id",
+      });
+
+    if (entity_type === undefined)
+      return response.status(200).json({
+        success: false,
+        key: "entity_type",
+      });
+
+    // ---------------------------------------------------
+    // STEP 1: Get Owner + Staff IDs
+    // ---------------------------------------------------
+
+    const staffUsers = await new Promise((resolve, reject) => {
+      const sql = `
+        SELECT user_id
+        FROM user_master
+        WHERE owner_id = ?
+        AND delete_flag = 0
+      `;
+      connection.query(sql, [user_id], (err, result) => {
+        if (err) reject(err);
+        else resolve(result || []);
+      });
+    });
+
+    // Include owner himself
+    const userIds = [Number(user_id)];
+
+    staffUsers.forEach((u) => {
+      userIds.push(u.user_id);
+    });
+
+    // ---------------------------------------------------
+    // STEP 2: Build Query Based On Entity Type
+    // ---------------------------------------------------
+
+    let joinQuery = "";
+    let selectNameField = "";
+
+    if (entity_type == 0) {
+      // BOAT
+      joinQuery = `
+        JOIN boat_master bm ON um.boat_id = bm.boat_id
+      `;
+      selectNameField = "bm.boat_name_english AS entity_name";
+    } else {
+      // PROPERTY
+      joinQuery = `
+        JOIN property_master pm ON um.property_id = pm.property_id
+      `;
+      selectNameField = "pm.property_name_english AS entity_name";
+    }
+
+    const sql = `
+      SELECT 
+        um.unavailability_id,
+        um.date,
+        um.from_time,
+        um.to_time,
+        um.type,
+        um.entity_type,
+        um.createtime,
+        ${selectNameField}
+      FROM unavailability_master um
+      ${joinQuery}
+      WHERE um.user_id IN (?)
+      AND um.entity_type = ?
+      AND um.delete_flag = 0
+      ORDER BY um.unavailability_id DESC
+    `;
+
+    const unavailability = await new Promise((resolve, reject) => {
+      connection.query(
+        sql,
+        [userIds, entity_type],
+        (err, result) => {
+          if (err) reject(err);
+          else resolve(result || []);
+        }
+      );
+    });
+
+    // ---------------------------------------------------
+    // STEP 3: Format Response
+    // ---------------------------------------------------
+
+    const formatted = unavailability.map((item) => ({
+      ...item,
+      date: moment(item.date).format("DD-MM-YYYY"),
+      createtime: moment(item.createtime).format("DD-MM-YYYY hh:mm A"),
+    }));
+
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.msgDataFound,
+      unavailability: formatted,
+    });
+
+  } catch (error) {
+    console.log("GET UNAVAILABILITY ERROR:", error);
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message || error,
+    });
+  }
+}
+
+const getAllPropertyBooking = async (request, response) => {
+  try{
+    let getProperty = await new Promise((resolve, reject) => {
+      let sql = "SELECT pb.property_booking_id, pb.property_ad_id, pa.guard_name_english AS guard_name, pb.property_id, pb.user_id, pb.pricing_type, pb.checkin_date, pb.checkout_date, pb.total_nights AS no_of_days, pb.total_amount, pb.booking_status, pb.payment_status, pb.transaction_id, pb.max_child, pb.max_adult, pb.createtime, u.name AS user_name, u.f_name, p.property_name_english, um.name AS owner_name FROM property_booking_master pb JOIN property_advertisement_master pa ON pa.property_ad_id = pb.property_ad_id JOIN property_master p ON p.property_id = pb.property_id JOIN user_master u ON u.user_id = pb.user_id JOIN user_master um ON um.user_id = pa.user_id WHERE pb.delete_flag = 0 AND p.delete_flag = 0 AND pa.delete_flag = 0 AND u.delete_flag = 0 AND um.delete_flag = 0 ORDER BY property_booking_id DESC"
+
+      connection.query(sql, (err, res) => {
+        if(err) {
+          reject(err)
+        } else {
+          resolve(res)
+        }
+      })
+    })
+
+    if(getProperty.length == 0){
+      return response.status(200).json({ success:true, msg: languageMessages.msgDataNotFound, data: [] })
+    }
+
+    getProperty.forEach(item => {
+      item.pricing_type_label = "0=one day, 1=weekday, 2=weekend, 3=fullweek"
+      item.booking_status_label = ` 0: "Pending",
+    1: "Ongoing",
+    2: "Completed",
+    3 "Cancelled"`
+    item.payment_status_label = ` 0: "Pending",
+    1: "Completed",
+    2: "Failed"`
+      item.checkin_date = moment(item.checkin_date).format("DD-MM-YYYY")
+      item.checkout_date = moment(item.checkout_date).format("DD-MM-YYYY")
+      item.createtime = moment(item.createtime).format("DD-MM-YYYY hh:mm A")
+    })
+
+    return response.status(200).json({ success:true, msg: languageMessages.msgDataFound, data: getProperty })
+
+  } catch (error) {
+    console.log("GET UNAVAILABILITY ERROR:", error);
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message || error,
+    });
+  }
+}
+
+const getAllPropertyAdvertisements = async (request, response) => {
+  try {
+
+    const query = `
+      SELECT 
+        pam.*,
+        pim.property_image_id,
+        pim.image_path,
+        pim.is_cover,
+        prm.property_name_english,
+        prm.property_name_arabic,
+
+        d.destination_english,
+        c.city_name,
+        cn.country_name,
+
+        am.amenity_id,
+        am.amenity_name
+
+      FROM property_advertisement_master pam
+
+      LEFT JOIN property_image_master pim 
+        ON pam.property_ad_id = pim.property_ad_id
+
+      LEFT JOIN property_advertisement_amenity paa
+        ON pam.property_ad_id = paa.property_ad_id
+
+      LEFT JOIN amenity_master am
+        ON paa.amenity_id = am.amenity_id
+        AND am.delete_flag = 0
+        AND am.status = 1
+
+      LEFT JOIN property_master prm
+        ON prm.property_id = pam.property_id
+
+      LEFT JOIN destination_master d 
+        ON d.destination_id = pam.destination_id
+
+      LEFT JOIN country_master cn
+        ON cn.country_id = pam.country_id
+
+      LEFT JOIN city_master c
+        ON c.city_id = pam.city_id
+
+      WHERE pam.delete_flag = 0
+      ORDER BY pam.property_ad_id DESC
+    `;
+
+    connection.query(query, (error, results) => {
+
+      if (error) {
+        return response.status(200).json({
+          success: false,
+          msg: error.message
+        });
+      }
+
+      if (results.length === 0) {
+        return response.status(200).json({
+          success: true,
+          msg: "No advertisements found",
+          data: []
+        });
+      }
+
+      // ✅ FIX: use Map instead of object
+      const adsMap = new Map();
+
+      results.forEach(row => {
+
+        if (!adsMap.has(row.property_ad_id)) {
+
+          adsMap.set(row.property_ad_id, {
+
+            property_ad_id: row.property_ad_id,
+            property_id: row.property_id,
+            user_id: row.user_id,
+            random_booking_id: row.random_booking_id,
+
+            guard_name_english: row.guard_name_english,
+            guard_name_arabic: row.guard_name_arabic,
+            guard_number: row.guard_number,
+            gender: row.gender,
+
+            property_name_english: row.property_name_english,
+            property_name_arabic: row.property_name_arabic,
+
+            country_id: row.country_id,
+            city_id: row.city_id,
+            destination_id: row.destination_id,
+
+            country_name: row.country_name,
+            city_name: row.city_name,
+            destination_name: row.destination_english,
+
+            address: row.address,
+            latitude: row.latitude,
+            longitude: row.longitude,
+
+            max_adult: row.max_adult,
+            max_child: row.max_child,
+
+            createtime: row.createtime 
+              ? moment(row.createtime).format("DD-MM-YYYY hh:mm A")
+              : null,
+
+            description_english: row.description_english,
+            description_arabic: row.description_arabic,
+            description_french: row.description_french,
+            description_italian: row.description_italian,
+            description_korean: row.description_korean,
+
+            one_day_price: row.one_day_price,
+            one_day_active: row.one_day_active,
+            weekday_price: row.weekday_price,
+            weekday_active: row.weekday_active,
+            weekend_price: row.weekend_price,
+            weekend_active: row.weekend_active,
+            full_week_price: row.full_week_price,
+            full_week_active: row.full_week_active,
+
+            discount_percentage: row.discount_percentage,
+            coupon_code: row.coupon_code,
+            coupon_discount: row.coupon_discount,
+            free_cancel_days: row.free_cancel_days,
+            pet_friendly: row.pet_friendly,
+
+            images: [],
+            amenities: [],
+            amenity_names: [],
+            amenity_names_string: ""
+          });
+        }
+
+        const ad = adsMap.get(row.property_ad_id);
+
+        /* -------- IMAGES (NO DUPLICATE) -------- */
+
+        if (row.property_image_id) {
+
+          const imageExists = ad.images
+            .some(img => img.property_image_id === row.property_image_id);
+
+          if (!imageExists) {
+            ad.images.push({
+              property_image_id: row.property_image_id,
+              image_path: row.image_path,
+              is_cover: row.is_cover
+            });
+          }
+        }
+
+        /* -------- AMENITIES (NO DUPLICATE) -------- */
+
+        if (row.amenity_id) {
+
+          if (!ad.amenities.includes(row.amenity_id)) {
+
+            ad.amenities.push(row.amenity_id);
+            ad.amenity_names.push(row.amenity_name);
+          }
+        }
+
+      });
+
+      /* -------- CREATE COMMA SEPARATED STRING -------- */
+
+      const finalData = Array.from(adsMap.values());
+
+      finalData.forEach(ad => {
+        ad.amenity_names_string = ad.amenity_names.join(", ");
+      });
+
+      return response.status(200).json({
+        success: true,
+        msg: "Owner advertisements fetched successfully",
+        data: finalData // ✅ same structure
+      });
+
+    });
+
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message
+    });
+  }
+};
+
+const getPropertyAds = async (request, response) => {
+  const {user_id} = request.query 
+  try {
+
+    const query = `
+      SELECT 
+        pam.*,
+        pim.property_image_id,
+        pim.image_path,
+        pim.is_cover,
+        prm.property_name_english,
+        prm.property_name_arabic,
+
+        d.destination_english,
+        c.city_name,
+        cn.country_name,
+
+        am.amenity_id,
+        am.amenity_name
+
+      FROM property_advertisement_master pam
+
+      LEFT JOIN property_image_master pim 
+        ON pam.property_ad_id = pim.property_ad_id
+
+      LEFT JOIN property_advertisement_amenity paa
+        ON pam.property_ad_id = paa.property_ad_id
+
+      LEFT JOIN amenity_master am
+        ON paa.amenity_id = am.amenity_id
+        AND am.delete_flag = 0
+        AND am.status = 1
+
+      LEFT JOIN property_master prm
+        ON prm.property_id = pam.property_id
+
+      LEFT JOIN destination_master d 
+        ON d.destination_id = pam.destination_id
+
+      LEFT JOIN country_master cn
+        ON cn.country_id = pam.country_id
+
+      LEFT JOIN city_master c
+        ON c.city_id = pam.city_id
+
+      WHERE pam.delete_flag = 0 AND pam.user_id = ?
+      ORDER BY pam.property_ad_id DESC
+    `;
+
+    connection.query(query, [user_id], (error, results) => {
+
+      if (error) {
+        return response.status(200).json({
+          success: false,
+          msg: error.message
+        });
+      }
+
+      if (results.length === 0) {
+        return response.status(200).json({
+          success: true,
+          msg: "No advertisements found",
+          data: []
+        });
+      }
+
+      const adsMap = {};
+
+      results.forEach(row => {
+
+        if (!adsMap[row.property_ad_id]) {
+
+          adsMap[row.property_ad_id] = {
+
+            property_ad_id: row.property_ad_id,
+            property_id: row.property_id,
+            user_id: row.user_id,
+            random_booking_id: row.random_booking_id,
+
+            guard_name_english: row.guard_name_english,
+            guard_name_arabic: row.guard_name_arabic,
+            guard_number: row.guard_number,
+            gender: row.gender,
+
+            property_name_english: row.property_name_english,
+            property_name_arabic: row.property_name_arabic,
+
+            country_id: row.country_id,
+            city_id: row.city_id,
+            destination_id: row.destination_id,
+
+            country_name: row.country_name,
+            city_name: row.city_name,
+            destination_name: row.destination_english,
+
+            address: row.address,
+            latitude: row.latitude,
+            longitude: row.longitude,
+
+            max_adult: row.max_adult,
+            max_child: row.max_child,
+
+            createtime: row.createtime 
+              ? moment(row.createtime).format("DD-MM-YYYY hh:mm A")
+              : null,
+
+            description_english: row.description_english,
+            description_arabic: row.description_arabic,
+            description_french: row.description_french,
+            description_italian: row.description_italian,
+            description_korean: row.description_korean,
+
+            one_day_price: row.one_day_price,
+            one_day_active: row.one_day_active,
+            weekday_price: row.weekday_price,
+            weekday_active: row.weekday_active,
+            weekend_price: row.weekend_price,
+            weekend_active: row.weekend_active,
+            full_week_price: row.full_week_price,
+            full_week_active: row.full_week_active,
+
+            discount_percentage: row.discount_percentage,
+            coupon_code: row.coupon_code,
+            coupon_discount: row.coupon_discount,
+            free_cancel_days: row.free_cancel_days,
+            pet_friendly: row.pet_friendly,
+
+            images: [],
+            amenities: [],
+            amenity_names: [],
+            amenity_names_string: ""
+          };
+        }
+
+        /* -------- IMAGES (NO DUPLICATE) -------- */
+
+        if (row.property_image_id) {
+
+          const imageExists = adsMap[row.property_ad_id].images
+            .some(img => img.property_image_id === row.property_image_id);
+
+          if (!imageExists) {
+            adsMap[row.property_ad_id].images.push({
+              property_image_id: row.property_image_id,
+              image_path: row.image_path,
+              is_cover: row.is_cover
+            });
+          }
+        }
+
+        /* -------- AMENITIES (NO DUPLICATE) -------- */
+
+        if (row.amenity_id) {
+
+          if (!adsMap[row.property_ad_id].amenities.includes(row.amenity_id)) {
+
+            adsMap[row.property_ad_id].amenities.push(row.amenity_id);
+            adsMap[row.property_ad_id].amenity_names.push(row.amenity_name);
+          }
+        }
+
+      });
+
+      /* -------- CREATE COMMA SEPARATED STRING -------- */
+
+      Object.values(adsMap).forEach(ad => {
+        ad.amenity_names_string = ad.amenity_names.join(", ");
+      });
+
+      return response.status(200).json({
+        success: true,
+        msg: "Owner advertisements fetched successfully",
+        data: Object.values(adsMap)
+      });
+
+    });
+
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message
+    });
+  }
+}
+
+const addPropertyType = async (request, response) => {
+  try {
+    console.log("API HIT");
+    console.log("BODY:", request.body);
+    console.log("FILES:", request.files);
+    
+    const { property_type_name, property_type_name_arabic } = request.body;
+
+    let property_type_image =
+      request.files?.property_type_image?.[0]?.filename || null;
+  
+    let vector_image =
+      request.files?.vector_image?.[0]?.filename || null;
+
+
+    if (!property_type_image) {
+      return response.status(400).json({
+        success: false,
+        msg: "property_type_image required"
+      });
+    }
+
+    if (!vector_image) {
+      return response.status(400).json({
+        success: false,
+        msg: "vector_image required"
+      });
+    }
+
+    if (!property_type_name || !property_type_name_arabic) {
+      return response.status(400).json({
+        success: false,
+        msg: "Missing required fields"
+      });
+    }
+
+    let kuwaitTime = moment()
+      .utcOffset("+03:00")
+      .format("YYYY-MM-DD HH:mm:ss");
+
+    const values = [
+      property_type_name,
+      property_type_name_arabic,
+      property_type_image,
+      vector_image,
+      kuwaitTime,
+      kuwaitTime
+    ];
+ 
+    const sql = `
+      INSERT INTO property_type_master
+      (
+        property_type_name,
+        property_type_name_arabic,
+        property_type_image,
+        vector_image,
+        createtime,
+        updatetime
+      )
+      VALUES (?,?,?,?,?,?)
+    `;
+
+    console.log("SQL:", sql);
+    console.log("VALUES:", values);
+
+    const result = await new Promise((resolve, reject) => {
+      connection.query(sql, values, (err, res) => {
+        if (err) {
+          console.log("SQL ERROR:", err);
+          reject(err);
+        } else resolve(res);
+      });
+    });
+
+    if (result.affectedRows > 0) {
+      return response.status(200).json({
+        success: true,
+        msg: "Property type added successfully"
+      });
+    } else {
+      return response.status(200).json({
+        success: false,
+        msg: "Insert failed"
+      });
+    }
+
+  } catch (error) {
+    console.log("FINAL ERROR:", error);
+
+    return response.status(500).json({
+      success: false,
+      msg: "Internal Server Error",
+      error: error.message
+    });
+  }
+};
+
+const deletePropertyType = async (request, response) => {
+
+  const { property_type_id } = request.body;
+
+  try {
+
+    if (!property_type_id) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "property_type_id"
+      });
+    }
+
+    const checkType = await new Promise((resolve, reject) => {
+
+      const sql = `
+        SELECT property_type_id
+        FROM property_type_master
+        WHERE property_type_id = ?
+        AND delete_flag = 0
+      `;
+
+      connection.query(sql, [property_type_id], (err, res) => {
+
+        if (err) reject(err);
+        else resolve(res);
+
+      });
+
+    });
+
+    if (checkType.length === 0) {
+
+      return response.status(200).json({
+        success: false,
+        msg: "Property type not found"
+      });
+
+    }
+
+    let kuwaitTime = moment().add(3, 'hours').format("YYYY-MM-DD HH:mm:ss");
+
+    const deleteQuery = await new Promise((resolve, reject) => {
+
+      const sql = `
+        UPDATE property_type_master
+        SET delete_flag = 1,
+            updatetime = ?
+        WHERE property_type_id = ?
+      `;
+
+      connection.query(sql, [kuwaitTime, property_type_id], (err, res) => {
+
+        if (err) reject(err);
+        else resolve(res);
+
+      });
+
+    });
+
+    if (deleteQuery.affectedRows > 0) {
+
+      return response.status(200).json({
+        success: true,
+        msg: "Property type deleted successfully"
+      });
+
+    }
+
+  } catch (error) {
+
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message || error
+    });
+
+  }
+}
+
+const editPropertyType = async (request, response) => {
+  try {
+    const {
+      property_type_id,
+      property_type_name,
+      property_type_name_arabic
+    } = request.body;
+
+    // ✅ 1. Validate required fields
+    const requiredFields = {
+      property_type_id,
+      property_type_name,
+      property_type_name_arabic
+    };
+
+    for (const [key, value] of Object.entries(requiredFields)) {
+      if (!value) {
+        return response.status(200).json({
+          success: false,
+          msg: languageMessages.msg_empty_param,
+          key: key
+        });
+      }
+    }
+
+    // ✅ 2. Check property type exists
+    const checkType = await new Promise((resolve, reject) => {
+      const sql = `
+        SELECT property_type_id
+        FROM property_type_master
+        WHERE property_type_id = ?
+        AND delete_flag = 0
+      `;
+
+      connection.query(sql, [property_type_id], (err, res) => {
+        if (err) {
+          console.log("CHECK ERROR:", err);
+          reject(err);
+        } else resolve(res);
+      });
+    });
+
+    if (checkType.length === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: "Property type not found"
+      });
+    }
+
+    // ✅ 3. Safe file handling
+    let property_type_image = null;
+    let vector_image = null;
+
+    if (request.files) {
+      property_type_image =
+        request.files.property_type_image?.[0]?.filename || null;
+
+      vector_image =
+        request.files.vector_image?.[0]?.filename || null;
+    }
+
+    // ✅ 4. Kuwait time
+    let kuwaitTime = moment()
+      .utcOffset("+03:00")
+      .format("YYYY-MM-DD HH:mm:ss");
+
+    // ✅ 5. Dynamic update fields (SAFE WAY)
+    let updateFieldsArr = [
+      "property_type_name = ?",
+      "property_type_name_arabic = ?",
+      "updatetime = ?"
+    ];
+
+    let values = [
+      property_type_name,
+      property_type_name_arabic,
+      kuwaitTime
+    ];
+
+    if (property_type_image) {
+      updateFieldsArr.push("property_type_image = ?");
+      values.push(property_type_image);
+    }
+
+    if (vector_image) {
+      updateFieldsArr.push("vector_image = ?");
+      values.push(vector_image);
+    }
+
+    values.push(property_type_id);
+
+    const sql = `
+      UPDATE property_type_master
+      SET ${updateFieldsArr.join(", ")}
+      WHERE property_type_id = ?
+    `;
+
+    console.log("FINAL SQL:", sql);
+    console.log("VALUES:", values);
+
+    // ✅ 6. Execute update query
+    const updateQuery = await new Promise((resolve, reject) => {
+      connection.query(sql, values, (err, res) => {
+        if (err) {
+          console.log("UPDATE ERROR:", err);
+          reject(err);
+        } else resolve(res);
+      });
+    });
+
+    // ✅ 7. Handle response properly
+    if (updateQuery.affectedRows > 0) {
+      return response.status(200).json({
+        success: true,
+        msg: "Property type updated successfully"
+      });
+    } else {
+      return response.status(200).json({
+        success: false,
+        msg: "No changes made"
+      });
+    }
+
+  } catch (error) {
+    console.log("FINAL ERROR:", error);
+
+    return response.status(500).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message || error
+    });
+  }
+};
+
+const getAllPropertyTypes = async (request, response) => {
+  try {
+
+    const getSql = await new Promise((resolve, reject) => {
+
+      const sql = `
+        SELECT property_type_id,
+               property_type_name,
+               property_type_name_arabic, property_type_image, vector_image,
+               createtime
+        FROM property_type_master
+        WHERE delete_flag = 0
+        ORDER BY property_type_id DESC
+      `;
+
+      connection.query(sql, (err, res) => {
+        if (err) reject(err);
+        resolve(res);
+      });
+
+    });
+
+    if (getSql.length === 0) {
+      return response.status(200).json({
+        success: true,
+        msg: languageMessages.msgDataNotFound,
+        data: []
+      });
+    }
+
+    getSql.forEach(item => {
+      item.createtime = moment(item.createtime).format("DD-MM-YYYY hh:mm A")
+    });
+
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.msgDataFound,
+      data: getSql
+    });
+
+  } catch (error) {
+
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message || error
+    });
+
+  }
+}
+
+const fetchUserPropertyBookingDetails = async (request, response) => {
+  let { user_id } = request.query;
+
+  try {
+    if (!user_id) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msg_empty_param,
+        key: "user_id",
+      });
+    }
+
+    user_id = decode(user_id);
+
+    const fetchPropertyBooking = await new Promise((resolve, reject) => {
+
+      let query = `
+        SELECT 
+          pbm.property_booking_id,
+          pbm.booking_random_id,
+          pbm.property_ad_id,
+          pbm.property_id,
+          pbm.checkin_date,
+          pbm.checkout_date,
+          pbm.total_nights,
+          pbm.max_child,
+          pbm.max_adult,
+          pbm.total_amount,
+          pbm.transaction_id,
+          pbm.booking_status,
+          pbm.cancle_status,
+          pbm.createtime,
+
+          pam.property_ad_id,
+          pm.property_name_english
+
+        FROM property_booking_master pbm
+
+        LEFT JOIN property_advertisement_master pam 
+          ON pbm.property_ad_id = pam.property_ad_id
+
+        LEFT JOIN property_master pm 
+          ON pbm.property_id = pm.property_id
+
+        WHERE pbm.delete_flag = 0
+          AND pbm.user_id = ?
+
+        ORDER BY pbm.createtime DESC
+      `;
+
+      connection.query(query, [user_id], (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      });
+
+    });
+
+    if (fetchPropertyBooking.length === 0) {
+      return response.status(200).json({
+        success: false,
+        msg: languageMessages.msgDataNotFound,
+        property_booking_arr: [],
+      });
+    }
+
+    let property_booking_arr = [];
+
+    for (let data of fetchPropertyBooking) {
+
+      let current_date = moment().format("YYYY-MM-DD");
+      let checkin_date = moment(data.checkin_date).format("YYYY-MM-DD");
+      let checkout_date = moment(data.checkout_date).format("YYYY-MM-DD");
+
+      let status = 0;
+
+      // âœ… Status logic (same pattern as trip)
+      if (current_date < checkin_date) {
+        status = 0; // upcoming
+      } 
+      else if (current_date >= checkin_date && current_date < checkout_date) {
+        status = 1; // ongoing
+      } 
+      else if (current_date >= checkout_date) {
+        status = 2; // completed
+      }
+
+      property_booking_arr.push({
+        property_booking_id: data.property_booking_id,
+        booking_random_id: data.booking_random_id,
+
+        property_ad_id: data.property_ad_id,
+        property_id: data.property_id,
+
+        property_name_english: data.property_name_english,
+
+        checkin_date: moment(data.checkin_date).format("DD-MM-YYYY"),
+        checkout_date: moment(data.checkout_date).format("DD-MM-YYYY"),
+
+        total_nights: data.total_nights,
+        total_amount: data.total_amount,
+
+        max_adult: data.max_adult,
+        max_child: data.max_child,
+        
+        transaction_id: data.transaction_id,
+
+        status: data.cancle_status == 0 ? status : 3,
+
+        booking_status: data.cancle_status == 0 ? data.booking_status : 3,
+        booking_status_label: "0=pending, 1=ongoing, 2=completed, 3=canceled",
+
+        cancle_status: data.cancle_status,
+
+        createtime: moment(data.createtime).format("DD-MM-YYYY hh:mm A"),
+      });
+    }
+
+    return response.status(200).json({
+      success: true,
+      msg: languageMessages.msgDataFound,
+      property_booking_arr: property_booking_arr,
+    });
+
+  } catch (error) {
+    return response.status(200).json({
+      success: false,
+      msg: languageMessages.internalServerError,
+      error: error.message,
+      key: "2",
+    });
+  }
+}
+
 module.exports = {
   getContactUsDetails,
   sendReply,
@@ -14722,5 +16563,22 @@ module.exports = {
   EditFAQ,
   getRatingById,
   fetchBookingByuser,
-  checkCoupon
+  checkCoupon,
+  addAdvertisementPropertyByAdmin,
+  editAdvertisementPropertyByAdmin,
+  getAllAmenities,
+  getAllProperty,
+  ViewPropertyAdvertisement,
+  addProperty, editProperty, deleteProperty,   
+  getAllOwnerAdvertisements,
+  viewPropertyById,
+  getUnavailability,
+  getAllPropertyBooking,
+  getAllPropertyAdvertisements,
+  getPropertyAds,
+  addPropertyType,
+  deletePropertyType,
+  editPropertyType,
+  getAllPropertyTypes,
+  fetchUserPropertyBookingDetails
 };

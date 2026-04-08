@@ -18,12 +18,12 @@ router.post(
   "/forgot_password_resend_otp",
   upload.none(),
   UserController.forgotPasswordResendOtp
-);
+)
 router.post(
   "/forgot_password_otp_verify",
   upload.none(),
   UserController.forgotPasswordOtpVerify
-);
+)
 router.post(
   "/forgot_change_password",
   upload.none(),
@@ -53,7 +53,7 @@ router.get(
   "/fetch_trip_according_destination_activity",
   ManageAllController.fetchTripByDestinationActivity
 );
-router.post("/change_password", upload.none(), UserController.changePassword);
+router.post("/change_password", upload.none(), UserController.changePassword)
 router.post(
   "/delete_user_account",
   upload.none(),
@@ -83,12 +83,13 @@ router.post(
   upload.none(),
   ManageAllController.deleteSingleNotification
 );
-router.post("/add_rating", upload.none(), ManageAllController.addRating);
-router.get("/get_destination", ManageAllController.getAllDestination);
+router.post("/add_rating", upload.none(), ManageAllController.addRating)
+router.post("/add_property_rating", upload.none(), ManageAllController.addPropertyRating)
+router.get("/get_destination", ManageAllController.getAllDestination)
 router.get(
   "/get_activity_by_destinations",
   ManageAllController.getAllActivitiesByDestination
-);
+)
 router.get("/get_activity", ManageAllController.getAllActivity);
 router.get("/get_pickup_point", ManageAllController.getPickupPoint);
 router.get("/get_addons", ManageAllController.getAddons);
@@ -103,12 +104,21 @@ router.post(
   "/cancel_trip",
   upload.none(),
   ManageAllController.cancelTripStatus
-);
-router.get("/get_all_pickup_points", ManageAllController.getAllPickupPoints);
+)
+
+router.post(
+  "/cancel_property_status",
+  upload.none(),
+  ManageAllController.cancelPropertyBooking
+)
+router.get("/get_all_pickup_points", ManageAllController.getAllPickupPoints)
+router.get("/get_all_property_pickup_points", ManageAllController.getAllPropertyPickupPoints)
 router.get("/check_availability_slots", ManageAllController.checkAvailableSlots);
 router.get("/downloadApp", ManageAllController.downloadApp);
 router.get("/deepLink", ManageAllController.shareTrip);
-router.get("/update_booking_status", ManageAllController.updateBookingStatus);
+router.get("/update_booking_status", ManageAllController.updateBookingStatus)
+router.get("/update_property_ongoing_status", ManageAllController.updatePropertyBookingToOngoing)
+router.get("/update_property_completed_status", ManageAllController.updatePropertyBookingToCompleted)
 router.get("/get_user_trip_history", ManageAllController.getHistoryUser);
 router.post(
   "/file_upload_user",
@@ -118,12 +128,10 @@ router.post(
 router.get(
   "/get_available_slot_status",
   ManageAllController.getAvailableSlotStatus
-);
-router.get(
-  "/check_coupon_discount",
-  upload.none(),
-  ManageAllController.checkCouponDiscount
-);
+)
+
+router.get("/check_coupon_discount", upload.none(), ManageAllController.checkCouponDiscount)
+router.get("/check_property_coupon_discount", upload.none(), ManageAllController.checkPropertyCouponDiscount)
 router.get("/get_admin_number", ManageAllController.getAdminNumber);
 router.post(
   "/user_chat_status",
@@ -131,9 +139,28 @@ router.post(
   ManageAllController.userChatStatus
 );
 router.get("/get_active_status", ManageAllController.getActiveStatus);
-router.get("/get_all_ratings_user", ManageAllController.getAllRatingUser);
+router.get("/get_all_ratings_user", ManageAllController.getAllRatingUser)
+router.get("/get_all_ratings_property", ManageAllController.getAllPropertyRatingUser)
 router.get("/get_trip_status", ManageAllController.getTripStatus);
-router.post("/send_reminder_emails", upload.none(), ManageAllController.sendReminderEmails);
+router.get("/payment_hide_show", ManageAllController.paymentHideShow);
+router.post("/send_reminder_emails", upload.none(), ManageAllController.sendReminderEmails)
+
+//======================== phase two ==============================
+router.get("/view_property_advertisements", ManageAllController.ViewPropertyAdvertisement)
+router.get("/get_all_boat_advertisement", ManageAllController.getAllBoatAdvertisements)
+router.get("/getall_advertisements", ManageAllController.getAllAdvertisements)
+router.post("/property_booking", upload.none(), ManageAllController.propertyBooking)
+router.get("/get_user_property_booking", ManageAllController.getUserPropertyBookings)
+router.get("/get_property_history_booking", ManageAllController.getUserPropertyHistoryBookings)
+router.get("/view_property_booking_by_bookingid", ManageAllController.viewPropertyBooking)
+router.get("/get_all_property_type", ManageAllController.getAllPropertyType)
+router.get("/get_advertisement_city_property_type", ManageAllController.getPropertyByCityAndType)
+router.get(
+  "/get_property_type_by_city_id",
+  ManageAllController.getAllPropertyTypeByCity
+)
+router.get("/get_booking_status", ManageAllController.getNotificationBookingStatus)
+router.get("/get_all_city_by_property_type", ManageAllController.getAllCityByPropertyType)
 
 
 module.exports = router;

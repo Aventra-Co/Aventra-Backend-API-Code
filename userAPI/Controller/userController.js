@@ -751,7 +751,8 @@ const otpVerify = async (request, response) => {
       error: error.message,
     });
   }
-};
+}
+
 //Otp Resend....
 const otpResend = async (request, response) => {
   const { user_id } = request.body;
@@ -1592,10 +1593,10 @@ const editProfile = async (request, response) => {
         key: "mobile",
       });
     }
-    const image = request.file ? request.file.filename : null;
+    
     const userCheck = await new Promise((resolve, reject) => {
       let query =
-        "SELECT user_id , active_flag FROM user_master WHERE user_id = ? AND delete_flag = 0";
+        "SELECT user_id , image, active_flag FROM user_master WHERE user_id = ? AND delete_flag = 0";
       connection.query(query, [user_id], async (error, result) => {
         if (error) {
           reject(error);
@@ -1618,6 +1619,10 @@ const editProfile = async (request, response) => {
         active_status: 0,
       });
     }
+
+
+    const image = request.file ? request.file.filename : userCheck[0].image;
+
     let UpdateResult = await new Promise((resolve, reject) => {
       let updateQuery =
         "UPDATE user_master SET mobile = ?, f_name = ?, l_name = ?, name = ?, email = ? , dob = ?, country_id = ?, city_id = ?,image = ? WHERE user_id = ? AND delete_flag = 0";

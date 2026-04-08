@@ -121,7 +121,7 @@ const signIn = async (request, response) => {
                         const action = "welcome";
                         const action_id = user_id;
                         const title = "Welcome!";
-                        const message = "Welcome to MyBoat";
+                        const message = "Welcome to Aventra";
                         const action_data = { user_id: user_id, other_user_id: user_id, action_id, action };
 
                         // Use existing notification functions exactly as they are
@@ -842,9 +842,124 @@ const changeMobile = async (request, response) => {
         return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: error.message, key: '2' })
     }
 }
+
+
+// const addStaff = async (request, response) => {
+
+//     const { user_id, username, fullname, role_id, email, user_type, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, view_boat, manage_boat, manage_property, view_property, password } = request.body;
+//     try {
+//         if (!user_id) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'user_id' })
+//         }
+//         if (!username) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'username' })
+//         }
+//         if (!fullname) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'fullname' })
+//         }
+//         if (!role_id) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'role_id' })
+//         }
+//         if (!email) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'email' })
+//         }
+//         if (!password) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'password' })
+//         }
+//         if (!user_type) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'user_type' })
+//         }
+//         if (!view_home) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_home' })
+//         }
+//         if (!manage_home) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'manage_home' })
+//         }
+//         if (!view_my_add) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_my_add' })
+//         }
+//         if (!manage_my_add) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'manage_my_add' })
+//         }
+//         if (!chat) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'chat' })
+//         }
+//         if (!view_boat) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_boat' })
+//         }
+//         if (!manage_boat) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'manage_boat' })
+//         }
+//         if (!view_unavailability) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_unavailability' })
+//         }
+//         if (!manage_unavailability) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'manage_unavailability' })
+//         }
+//         if (!view_my_wallet) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_my_wallet' })
+//         }
+//         if (!view_history) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_history' })
+//         }
+//         if (!view_property) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_property' })
+//         }
+//         if (!manage_property) {
+//             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'manage_property' })
+//         }
+
+//         let otp_verify = 1
+//         let profile_complete = 1
+//         // var owner_id = (user_id
+//         const staff_id = request.file ? request.file.filename : null;
+//         let checkUser = "SELECT mobile FROM user_master WHERE f_name = ? AND delete_flag = 0 AND owner_id = ?";
+//         connection.query(checkUser, [username, user_id], async (error, result) => {
+//             if (error) {
+//                 return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: error.message })
+//             }
+//             if (result.length > 0) {
+//                 return response.status(200).json({ success: false, msg: languageMessage.usernameNotRegistered, key: 'username' })
+//             }
+//             const new_pass = await hashPassword(password);
+//             let InsertData = "INSERT INTO user_master(password,owner_id ,f_name , l_name, name, role_id, user_type, email, staff_id, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history , manage_boat,view_boat, createtime, updatetime,otp_verify, profile_complete, staff_add_by, manage_property, view_property) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1?,?)";
+//             let value = [new_pass, user_id, username, fullname, fullname, role_id, user_type, email, staff_id, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat, createtime, updatetime, otp_verify, profile_complete, manage_property, view_property]
+//             connection.query(InsertData, value, async (InsertError, InsertResult) => {
+//                 if (InsertError) {
+//                     return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: InsertError.message })
+//                 }
+//                 if (InsertResult.affectedRow == 0) {
+//                     return response.status(200).json({ success: false, msg: languageMessage.StaffAddError, key: '1' })
+//                 } else {
+//                     const title = "Account Created Safff";
+//                     const app_name = "Aventra";
+//                     const app_logo = "https://aventra-co.com/app/server/logo/logo.png";
+//                     const mailRes = await mailerAccountStaffCreate(
+//                         app_name,
+//                         fullname,
+//                         title,
+//                         username,
+//                         email,
+//                         password,
+//                         app_logo
+//                     );
+//                     if (mailRes.status === "yes") {
+//                         return response.status(200).json({ success: true, msg: languageMessage.StaffAdded })
+//                     } else {
+//                         return response.status(200).json({ success: false, msg: languageMessage.StaffAddError, key: '2' })
+//                     }
+//                 }
+//             })
+//         })
+//     }
+//     catch (error) {
+//         return response.status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message, key: '2' })
+//     }
+// }
+
 const addStaff = async (request, response) => {
 
-    const { user_id, username, fullname, role_id, email, user_type, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, view_boat, manage_boat, password } = request.body;
+    const { user_id, username, fullname, role_id, email, user_type, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, view_boat, manage_boat, manage_property, view_property, password } = request.body;
     try {
         if (!user_id) {
             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'user_id' })
@@ -900,11 +1015,19 @@ const addStaff = async (request, response) => {
         if (!view_history) {
             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_history' })
         }
+        if (!view_property) {
+            return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_property' })
+        }
+        if (!manage_property) {
+            return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'manage_property' })
+        }
 
         let otp_verify = 1
         let profile_complete = 1
-        // var owner_id = (user_id
+        const createtime = new Date()   // ✅ Fix 1: was undefined
+        const updatetime = new Date()   // ✅ Fix 2: was undefined
         const staff_id = request.file ? request.file.filename : null;
+
         let checkUser = "SELECT mobile FROM user_master WHERE f_name = ? AND delete_flag = 0 AND owner_id = ?";
         connection.query(checkUser, [username, user_id], async (error, result) => {
             if (error) {
@@ -914,16 +1037,21 @@ const addStaff = async (request, response) => {
                 return response.status(200).json({ success: false, msg: languageMessage.usernameNotRegistered, key: 'username' })
             }
             const new_pass = await hashPassword(password);
-            let InsertData = "INSERT INTO user_master(password,owner_id ,f_name , l_name, name, role_id, user_type, email, staff_id, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history , manage_boat,view_boat, createtime, updatetime,otp_verify, profile_complete, staff_add_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)";
-            let value = [new_pass, user_id, username, fullname, fullname, role_id, user_type, email, staff_id, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat, createtime, updatetime, otp_verify, profile_complete]
+
+            // ✅ Fix 3: "1?" → "?" for staff_add_by placeholder (27 placeholders)
+            let InsertData = "INSERT INTO user_master(password, owner_id, f_name, l_name, name, role_id, user_type, email, staff_id, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat, createtime, updatetime, otp_verify, profile_complete, staff_add_by, manage_property, view_property) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+
+            // ✅ Fix 4: added user_id for staff_add_by (now 27 values)
+            let value = [new_pass, user_id, username, fullname, fullname, role_id, user_type, email, staff_id, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat, createtime, updatetime, otp_verify, profile_complete, user_id, manage_property, view_property]
+
             connection.query(InsertData, value, async (InsertError, InsertResult) => {
                 if (InsertError) {
                     return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: InsertError.message })
                 }
-                if (InsertResult.affectedRow == 0) {
+                if (InsertResult.affectedRows == 0) {  // ✅ Fix 5: affectedRow → affectedRows
                     return response.status(200).json({ success: false, msg: languageMessage.StaffAddError, key: '1' })
                 } else {
-                    const title = "Account Created Safff";
+                    const title = "Account Created Staff";  // ✅ Fix 6: "Safff" → "Staff"
                     const app_name = "Aventra";
                     const app_logo = "https://aventra-co.com/app/server/logo/logo.png";
                     const mailRes = await mailerAccountStaffCreate(
@@ -945,9 +1073,10 @@ const addStaff = async (request, response) => {
         })
     }
     catch (error) {
-        return response.status(200).json({ success: false, msg: languageMessages.internalServerError, error: error.message, key: '2' })
+        return response.status(200).json({ success: false, msg: languageMessage.internalServerError, error: error.message, key: '2' })  // ✅ Fix 7: languageMessages → languageMessage
     }
 }
+
 // get all staff details.
 const getAllStaff = async (request, response) => {
     const { owner_id } = request.query;
@@ -1007,7 +1136,7 @@ const getAllStaff = async (request, response) => {
 }
 // edit staff details
 const editStaffDetails = async (request, response) => {
-    const { staff_id, username, fullname, role_id, email, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat } = request.body;
+    const { staff_id, username, fullname, role_id, email, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat, view_property, manage_property } = request.body;
     try {
         if (!staff_id) {
             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'staff_id' });
@@ -1058,6 +1187,12 @@ const editStaffDetails = async (request, response) => {
         if (!view_history) {
             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_history' })
         }
+        if (!manage_property) {
+            return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'manage_property' })
+        }
+        if (!view_property) {
+            return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'view_property' })
+        }
         const userCheck = await new Promise((resolve, reject) => {
             let query = "SELECT user_id , staff_id, active_flag FROM user_master WHERE user_id = ? AND user_type = 2 AND delete_flag = 0";
             connection.query(query, [staff_id], async (error, result) => {
@@ -1097,8 +1232,8 @@ const editStaffDetails = async (request, response) => {
             image = userCheck[0].staff_id;
         }
         let Update = await new Promise((resolve, reject) => {
-            let updateStaff = "UPDATE user_master SET f_name = ?, l_name = ?, name = ?, staff_id = ?, role_id = ?, email = ?, view_home = ?, manage_home = ?, view_my_add = ?, manage_my_add = ?, chat = ?, view_unavailability = ?, manage_unavailability = ?, view_my_wallet = ?, view_history = ?, manage_boat = ?, view_boat = ? WHERE user_id = ?";
-            let value = [username, fullname, fullname, image, role_id, email, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat, staff_id]
+            let updateStaff = "UPDATE user_master SET f_name = ?, l_name = ?, name = ?, staff_id = ?, role_id = ?, email = ?, view_home = ?, manage_home = ?, view_my_add = ?, manage_my_add = ?, chat = ?, view_unavailability = ?, manage_unavailability = ?, view_my_wallet = ?, view_history = ?, manage_boat = ?, view_boat = ?, manage_property = ?, view_property = ? WHERE user_id = ?";
+            let value = [username, fullname, fullname, image, role_id, email, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat, manage_property, view_property, staff_id]
             connection.query(updateStaff, value, async (error, info) => {
                 if (error) {
                     reject(error)
@@ -1169,7 +1304,7 @@ const viewProfile = async (request, response) => {
             return response.status(200).json({ success: false, msg: languageMessage.msg_empty_param, key: 'user_id' });
         }
         const userCheck = await new Promise((resolve, reject) => {
-            let query = "SELECT user_id ,role_id,staff_id, active_flag, email, mobile, f_name, l_name, name, image, notification_send_status, view_home, manage_home, view_my_add, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat FROM user_master WHERE user_id = ? AND delete_flag = 0";
+            let query = "SELECT user_id ,role_id,staff_id, active_flag, email, mobile, f_name, l_name, name, image, notification_send_status, view_home, manage_home, view_my_add, manage_property, view_property, manage_my_add, chat, view_unavailability, manage_unavailability, view_my_wallet, view_history, manage_boat, view_boat FROM user_master WHERE user_id = ? AND delete_flag = 0";
             connection.query(query, [user_id], async (error, result) => {
                 if (error) {
                     reject(error);
@@ -1198,6 +1333,8 @@ const viewProfile = async (request, response) => {
             manage_home: userCheck[0].manage_home,
             view_my_add: userCheck[0].view_my_add,
             manage_my_add: userCheck[0].manage_my_add,
+            manage_property: userCheck[0].manage_property,
+            view_property: userCheck[0].view_property,
             chat: userCheck[0].chat,
             view_unavailability: userCheck[0].view_unavailability,
             manage_unavailability: userCheck[0].manage_unavailability,
